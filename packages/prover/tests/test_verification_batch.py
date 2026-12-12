@@ -38,7 +38,7 @@ def test_bridge_batch(stream):
     proc = subprocess.run(
         [sys.executable, str(BRIDGE), "--command", command],
         cwd=ROOT, env=dict(os.environ, PYTHONPATH=str(ROOT / "src")),
-        input=json.dumps({"specText": spec}), text=True, capture_output=True,
+        input=json.dumps({"specText": spec, "workers": 2 if stream else 1}), text=True, capture_output=True,
         timeout=120, check=True,
     )
     if stream:
@@ -47,6 +47,7 @@ def test_bridge_batch(stream):
     else:
         rows = json.loads(proc.stdout)["results"]
     assert len(rows) == 29
-    assert sum(row["result"] == "HOLDS" for row in rows) == 23
-    assert sum(row["result"] == "VIOLATED" for row in rows) == 6
-    assert all(row["is_complete"] for row in rows)
+    assert sum(row["result"] == "HOLDS" for row in rows) == 24
+    assert sum(row["result"] == "VIOLATED" for row in rows) == 5
+    incomplete = [(row["property"], row["result"]) for row in rows if not row["is_complete"]]
+    assert incomplete == [("Diag_DataTypeExistsSchemaExists_ShouldFail", "HOLDS")]

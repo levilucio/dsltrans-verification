@@ -1,0 +1,9 @@
+change,checked,detected_by,probe,symbolic,complete,extra_clause
+reverse endpoints,12,D00 D01 D02 D03 D04 D05 D06 D07 D08 D09 D11 D12,D01,VIOLATED,False,
+split relay,12,D01 D02 D03 D05 D06 D07 D08 D09 D11 D12,D01,VIOLATED,False,
+omit connector containment,12,D00 D01 D02 D03 D04 D05 D06 D07 D08 D09 D11 D12,D01,VIOLATED,False,
+duplicate connectors,12,,D01,HOLDS,False,fail
+omit ownership,10,U01 U02 U04 U05 U06 U07 U08 U10 U11,U04,VIOLATED,False,
+omit instructor access,10,U02 U04 U05 U06 U07 U08 U10 U11,U04,VIOLATED,False,
+omit student access,10,U03 U04 U05 U07 U08 U10 U11,U04,VIOLATED,False,
+ignore enrollment,10,,U10,HOLDS,False,fail

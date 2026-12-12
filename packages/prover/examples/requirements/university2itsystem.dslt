@@ -1,0 +1,853 @@
+// =============================================================================
+// University2ITSystem Transformation
+// =============================================================================
+// Transforms a University domain model into an IT System access control model.
+//
+// Complexity: Medium
+// Layers: 4
+// Rules: ~10
+//
+// =============================================================================
+// Source Metamodel: University
+// =============================================================================
+
+metamodel UniversityDomain {
+    // Attributes are commented out to fit the decidable fragment,
+    // which requires attributes to be either ignored or mapped to finite domains
+    // We don't need attributes for our structural properties anyway.
+    // class University { name: String }
+    // class Department { name: String }
+    // class Person { name: String }
+    class University { }
+    class Department { }
+    class Person { }
+    // class Professor extends Person { tenured: Bool }
+    // class Student extends Person { year: Int }
+    class Professor extends Person { }
+    class Student extends Person { }
+    // class Course { title: String, credits: Int }
+    class Course { }
+
+    containment assoc depts: University[1] -- Department[0..*]
+    containment assoc members: Department[1] -- Person[0..*]
+    containment assoc courses: Department[1] -- Course[0..*]
+
+    assoc teaches: Professor[1] -- Course[0..*]
+    assoc enrolled: Student[0..*] -- Course[0..*]
+}
+
+// =============================================================================
+// Target Metamodel: ITSystem
+// =============================================================================
+
+metamodel ITSystem {
+    // Attributes are commented out for the decidable fragment
+    // class System { name: String }
+    // class UserGroup { name: String }
+    // class Account { username: String }
+    class System { }
+    class UserGroup { }
+    class Account { }
+    class StaffAccount extends Account { }
+    // class StudentAccount extends Account { }
+    class StudentAccount extends Account { }
+    // class Resource { name: String }
+    class Resource { }
+    class AccessRecord { }
+
+    containment assoc groups: System[1] -- UserGroup[0..*]
+    containment assoc accounts: UserGroup[1] -- Account[0..*]
+    containment assoc resources: UserGroup[1] -- Resource[0..*]
+
+    assoc owner: Resource[0..*] -- StaffAccount[1]
+    containment assoc accessLogs: Resource[1] -- AccessRecord[0..*]
+    assoc grantedTo: AccessRecord[0..*] -- Account[1]
+}
+
+// =============================================================================
+// Transformation: University2ITSystem
+// =============================================================================
+
+transformation University2ITSystem : UniversityDomain -> ITSystem {
+
+    // Layer 1: Root
+    layer CreateSystem {
+        rule Univ2System {
+            match {
+                any u : University
+            }
+            apply {
+                sys : System
+            }
+        }
+    }
+
+    // Layer 2: Groups
+    layer CreateGroups {
+        rule Dept2Group {
+            match {
+                any u : University
+                any d : Department
+                direct depts : depts -- u.d
+            }
+            apply {
+                sys : System
+                grp : UserGroup
+                sysGroup : groups -- sys.grp
+            }
+            backward {
+                sys <--trace-- u
+            }
+        }
+    }
+
+    // Layer 3: Accounts and Resources
+    layer CreateAccountsAndResources {
+        rule Prof2StaffAccount {
+            match {
+                any u : University
+                any d : Department
+                any p : Professor
+                direct depts : depts -- u.d
+                direct deptMember : members -- d.p
+            }
+            apply {
+                grp : UserGroup
+                acc : StaffAccount
+                accLink : accounts -- grp.acc
+            }
+            backward {
+                grp <--trace-- u
+                grp <--trace-- d
+            }
+        }
+
+        rule Student2StudentAccount {
+            match {
+                any u : University
+                any d : Department
+                any s : Student
+                direct depts : depts -- u.d
+                direct deptMember : members -- d.s
+            }
+            apply {
+                grp : UserGroup
+                acc : StudentAccount
+                accLink : accounts -- grp.acc
+            }
+            backward {
+                grp <--trace-- u
+                grp <--trace-- d
+            }
+        }
+
+        rule Course2Resource {
+            match {
+                any u : University
+                any d : Department
+                any c : Course
+                direct depts : depts -- u.d
+                direct deptCourse : courses -- d.c
+            }
+            apply {
+                grp : UserGroup
+                res : Resource
+                resLink : resources -- grp.res
+            }
+            backward {
+                grp <--trace-- u
+                grp <--trace-- d
+            }
+        }
+    }
+
+    // Layer 4: Resource Ownership
+    layer MapOwnership {
+        rule Teaches2Owner {
+            match {
+                any u : University
+                any d : Department
+                any p : Professor
+                any c : Course
+                direct depts : depts -- u.d
+                direct deptMember : members -- d.p
+                direct deptCourse : courses -- d.c
+                direct profTeaches : teaches -- p.c
+            }
+            apply {
+                acc : StaffAccount
+                res : Resource
+                ownerLink : owner -- res.acc
+            }
+            backward {
+                acc <--trace-- u
+                acc <--trace-- d
+                acc <--trace-- p
+                res <--trace-- u
+                res <--trace-- d
+                res <--trace-- c
+            }
+        }
+    }
+
+    // Layer 5: Access Records
+    layer MapAccess {
+        rule Enrolled2Access {
+            match {
+                any u : University
+                any d : Department
+                any s : Student
+                any c : Course
+                direct depts : depts -- u.d
+                direct deptMember : members -- d.s
+                direct deptCourse : courses -- d.c
+                direct studentEnrolled : enrolled -- s.c
+            }
+            apply {
+                acc : StudentAccount
+                res : Resource
+                ar : AccessRecord
+                logLink : accessLogs -- res.ar
+                grantedLink : grantedTo -- ar.acc
+            }
+            backward {
+                acc <--trace-- u
+                acc <--trace-- d
+                acc <--trace-- s
+                res <--trace-- u
+                res <--trace-- d
+                res <--trace-- c
+            }
+        }
+
+        // Professors also get access records to their courses
+        rule Teaches2Access {
+            match {
+                any u : University
+                any d : Department
+                any p : Professor
+                any c : Course
+                direct depts : depts -- u.d
+                direct deptMember : members -- d.p
+                direct deptCourse : courses -- d.c
+                direct profTeaches : teaches -- p.c
+            }
+            apply {
+                acc : StaffAccount
+                res : Resource
+                ar : AccessRecord
+                logLink : accessLogs -- res.ar
+                grantedLink : grantedTo -- ar.acc
+            }
+            backward {
+                acc <--trace-- u
+                acc <--trace-- d
+                acc <--trace-- p
+                res <--trace-- u
+                res <--trace-- d
+                res <--trace-- c
+            }
+        }
+    }
+}
+
+// =============================================================================
+
+// The professor teaching a course shall own its resource in the same department group.
+property U01Ownership {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+    }
+}
+
+// The instructor shall have a staff grant on the resource they own.
+property U02Instructor {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+    }
+}
+
+// An enrolled student shall have a grant on the course resource in the student's department.
+property U03Enrollment {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : members -- d.s
+        direct i5 : enrolled -- s.c
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        accs : StudentAccount
+        grantsc : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : accounts -- gd.accs
+        o4 : accessLogs -- rc.grantsc
+        o5 : grantedTo -- grantsc.accs
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+    }
+}
+
+// Instructor and enrolled student shall have distinct grants to the same course resource owned by the instructor.
+property U04SharedCourse {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : members -- d.s
+        direct i5 : enrolled -- s.c
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        accs : StudentAccount
+        grantsc : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        o6 : accounts -- gd.accs
+        o7 : accessLogs -- rc.grantsc
+        o8 : grantedTo -- grantsc.accs
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+    }
+}
+
+// Two students enrolled together shall each receive their own grant alongside the instructor's grant.
+property U05Cohort {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        any t : Student
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : members -- d.s
+        direct i5 : enrolled -- s.c
+        direct i6 : members -- d.t
+        direct i7 : enrolled -- t.c
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        accs : StudentAccount
+        grantsc : AccessRecord
+        acct : StudentAccount
+        granttc : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        o6 : accounts -- gd.accs
+        o7 : accessLogs -- rc.grantsc
+        o8 : grantedTo -- grantsc.accs
+        o9 : accounts -- gd.acct
+        o10 : accessLogs -- rc.granttc
+        o11 : grantedTo -- granttc.acct
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+        acct <--trace-- t
+        granttc <--trace-- t
+        granttc <--trace-- c
+    }
+}
+
+// One professor teaching two courses shall use the same staff account to own and access both resources.
+property U06SharedInstructor {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any k : Course
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : courses -- d.k
+        direct i5 : teaches -- p.k
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        rk : Resource
+        grantpk : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        o6 : resources -- gd.rk
+        o7 : owner -- rk.accp
+        o8 : accessLogs -- rk.grantpk
+        o9 : grantedTo -- grantpk.accp
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        rk <--trace-- k
+        grantpk <--trace-- p
+        grantpk <--trace-- k
+    }
+}
+
+// A student taking two courses from different professors shall use one account for both grants, each tied to the correct owner and course.
+property U07SharedStudent {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        any q : Professor
+        any k : Course
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : members -- d.s
+        direct i5 : enrolled -- s.c
+        direct i6 : members -- d.q
+        direct i7 : courses -- d.k
+        direct i8 : teaches -- q.k
+        direct i9 : enrolled -- s.k
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        accs : StudentAccount
+        grantsc : AccessRecord
+        accq : StaffAccount
+        rk : Resource
+        grantqk : AccessRecord
+        grantsk : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        o6 : accounts -- gd.accs
+        o7 : accessLogs -- rc.grantsc
+        o8 : grantedTo -- grantsc.accs
+        o9 : accounts -- gd.accq
+        o10 : resources -- gd.rk
+        o11 : owner -- rk.accq
+        o12 : accessLogs -- rk.grantqk
+        o13 : grantedTo -- grantqk.accq
+        o14 : accessLogs -- rk.grantsk
+        o15 : grantedTo -- grantsk.accs
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+        accq <--trace-- q
+        rk <--trace-- k
+        grantqk <--trace-- q
+        grantqk <--trace-- k
+        grantsk <--trace-- s
+        grantsk <--trace-- k
+    }
+}
+
+// Two students sharing two courses shall each have a separate grant for each course, alongside both instructors' ownership and access.
+property U08Roster {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        any t : Student
+        any q : Professor
+        any k : Course
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : members -- d.s
+        direct i5 : enrolled -- s.c
+        direct i6 : members -- d.t
+        direct i7 : enrolled -- t.c
+        direct i8 : members -- d.q
+        direct i9 : courses -- d.k
+        direct i10 : teaches -- q.k
+        direct i11 : enrolled -- s.k
+        direct i12 : enrolled -- t.k
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        accs : StudentAccount
+        grantsc : AccessRecord
+        acct : StudentAccount
+        granttc : AccessRecord
+        accq : StaffAccount
+        rk : Resource
+        grantqk : AccessRecord
+        grantsk : AccessRecord
+        granttk : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        o6 : accounts -- gd.accs
+        o7 : accessLogs -- rc.grantsc
+        o8 : grantedTo -- grantsc.accs
+        o9 : accounts -- gd.acct
+        o10 : accessLogs -- rc.granttc
+        o11 : grantedTo -- granttc.acct
+        o12 : accounts -- gd.accq
+        o13 : resources -- gd.rk
+        o14 : owner -- rk.accq
+        o15 : accessLogs -- rk.grantqk
+        o16 : grantedTo -- grantqk.accq
+        o17 : accessLogs -- rk.grantsk
+        o18 : grantedTo -- grantsk.accs
+        o19 : accessLogs -- rk.granttk
+        o20 : grantedTo -- granttk.acct
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+        acct <--trace-- t
+        granttc <--trace-- t
+        granttc <--trace-- c
+        accq <--trace-- q
+        rk <--trace-- k
+        grantqk <--trace-- q
+        grantqk <--trace-- k
+        grantsk <--trace-- s
+        grantsk <--trace-- k
+        granttk <--trace-- t
+        granttk <--trace-- k
+    }
+}
+
+// A visiting student enrolled across departments shall receive access to the host resource through their home account.
+property U09Visiting {
+    precondition {
+        any uni : University
+        any d : Department
+        any other : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        direct i0 : depts -- uni.d
+        direct i1 : depts -- uni.other
+        direct i2 : members -- d.p
+        direct i3 : courses -- d.c
+        direct i4 : teaches -- p.c
+        direct i5 : members -- other.s
+        direct i6 : enrolled -- s.c
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        gother : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        accs : StudentAccount
+        grantsc : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : groups -- sys.gother
+        o2 : accounts -- gd.accp
+        o3 : resources -- gd.rc
+        o4 : owner -- rc.accp
+        o5 : accessLogs -- rc.grantpc
+        o6 : grantedTo -- grantpc.accp
+        o7 : accounts -- gother.accs
+        o8 : accessLogs -- rc.grantsc
+        o9 : grantedTo -- grantsc.accs
+        sys <--trace-- uni
+        gd <--trace-- d
+        gother <--trace-- other
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+    }
+}
+
+// Two distinct students assigned to different courses shall each be granted their own course, with the right instructor, resource and account.
+property U10Separate {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        any q : Professor
+        any k : Course
+        any t : Student
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : members -- d.s
+        direct i5 : enrolled -- s.c
+        direct i6 : members -- d.q
+        direct i7 : courses -- d.k
+        direct i8 : teaches -- q.k
+        direct i9 : members -- d.t
+        direct i10 : enrolled -- t.k
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        accs : StudentAccount
+        grantsc : AccessRecord
+        accq : StaffAccount
+        rk : Resource
+        grantqk : AccessRecord
+        acct : StudentAccount
+        granttk : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        o6 : accounts -- gd.accs
+        o7 : accessLogs -- rc.grantsc
+        o8 : grantedTo -- grantsc.accs
+        o9 : accounts -- gd.accq
+        o10 : resources -- gd.rk
+        o11 : owner -- rk.accq
+        o12 : accessLogs -- rk.grantqk
+        o13 : grantedTo -- grantqk.accq
+        o14 : accounts -- gd.acct
+        o15 : accessLogs -- rk.granttk
+        o16 : grantedTo -- granttk.acct
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+        accq <--trace-- q
+        rk <--trace-- k
+        grantqk <--trace-- q
+        grantqk <--trace-- k
+        acct <--trace-- t
+        granttk <--trace-- t
+        granttk <--trace-- k
+    }
+}
+
+// When an instructor teaches two courses with a shared student and a different second student in each, the four student grants and two instructor grants shall use the correct shared accounts.
+property U11Team {
+    precondition {
+        any uni : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        any t : Student
+        any k : Course
+        any v : Student
+        direct i0 : depts -- uni.d
+        direct i1 : members -- d.p
+        direct i2 : courses -- d.c
+        direct i3 : teaches -- p.c
+        direct i4 : members -- d.s
+        direct i5 : enrolled -- s.c
+        direct i6 : members -- d.t
+        direct i7 : enrolled -- t.c
+        direct i8 : courses -- d.k
+        direct i9 : teaches -- p.k
+        direct i10 : enrolled -- s.k
+        direct i11 : members -- d.v
+        direct i12 : enrolled -- v.k
+    }
+    postcondition {
+        sys : System
+        gd : UserGroup
+        accp : StaffAccount
+        rc : Resource
+        grantpc : AccessRecord
+        accs : StudentAccount
+        grantsc : AccessRecord
+        acct : StudentAccount
+        granttc : AccessRecord
+        rk : Resource
+        grantpk : AccessRecord
+        grantsk : AccessRecord
+        accv : StudentAccount
+        grantvk : AccessRecord
+        o0 : groups -- sys.gd
+        o1 : accounts -- gd.accp
+        o2 : resources -- gd.rc
+        o3 : owner -- rc.accp
+        o4 : accessLogs -- rc.grantpc
+        o5 : grantedTo -- grantpc.accp
+        o6 : accounts -- gd.accs
+        o7 : accessLogs -- rc.grantsc
+        o8 : grantedTo -- grantsc.accs
+        o9 : accounts -- gd.acct
+        o10 : accessLogs -- rc.granttc
+        o11 : grantedTo -- granttc.acct
+        o12 : resources -- gd.rk
+        o13 : owner -- rk.accp
+        o14 : accessLogs -- rk.grantpk
+        o15 : grantedTo -- grantpk.accp
+        o16 : accessLogs -- rk.grantsk
+        o17 : grantedTo -- grantsk.accs
+        o18 : accounts -- gd.accv
+        o19 : accessLogs -- rk.grantvk
+        o20 : grantedTo -- grantvk.accv
+        sys <--trace-- uni
+        gd <--trace-- d
+        accp <--trace-- p
+        rc <--trace-- c
+        grantpc <--trace-- p
+        grantpc <--trace-- c
+        accs <--trace-- s
+        grantsc <--trace-- s
+        grantsc <--trace-- c
+        acct <--trace-- t
+        granttc <--trace-- t
+        granttc <--trace-- c
+        rk <--trace-- k
+        grantpk <--trace-- p
+        grantpk <--trace-- k
+        grantsk <--trace-- s
+        grantsk <--trace-- k
+        accv <--trace-- v
+        grantvk <--trace-- v
+        grantvk <--trace-- k
+    }
+}

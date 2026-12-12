@@ -9,6 +9,7 @@ from run_cegar.py to validate counterexamples.
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import sys
 import time
 from pathlib import Path
@@ -17,14 +18,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from dsltrans.parser import parse_dsltrans_file
 from dsltrans.abstraction import AbstractionPolicy, synthesize_abstract_spec_for_property
-from dsltrans.inheritance_flattening import flatten_spec_for_property, lift_counterexample
+from dsltrans.inheritance_flattening import (
+    flatten_spec_for_property, lift_counterexample, spec_property_needs_flattening,
+)
 from dsltrans.cutoff import (
     check_fragment, build_fragment, get_relevant_rules, 
     layer_indices_for_rules, minimal_satisfying_layer_indices, compute_cutoff_bound
 )
 from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier
 from run_cegar import (
-    verification_batch,
+    map_properties,
     MAX_FALLBACK_K,
     _cegar_confirm_violated,
     _verify_with_fragment_isolated,
@@ -215,8 +218,9 @@ def verify_property_hybrid(
         spec = abstract_result.abstract_spec
         prop = spec.properties[0]
 
-    flat_bundle = flatten_spec_for_property(spec, prop)
-    if not flat_bundle.applied:
+    # The full set of flattened variants was discarded after checking
+    # .applied. Expand only the selected baseline fragment below.
+    if not spec_property_needs_flattening(spec, prop):
         return _verify_property_hybrid_atomic(
             spec,
             prop,
@@ -451,9 +455,17 @@ def verify_property_hybrid(
         "message": "",
     }
 
-@verification_batch()
+
+def _verify_job(job):
+    spec, prop, mode, timeout, cap = job
+    return verify_property_hybrid(
+        spec, prop, dependency_mode=mode, timeout_ms=timeout, fallback_k_cap=cap
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--workers", type=int, choices=range(1, 9), default=1)
     parser.add_argument("--timeout", type=int, default=600_000)
     parser.add_argument("--dependency-mode", default="trace_attr_aware")
     parser.add_argument("--fallback-k-cap", type=int, default=MAX_FALLBACK_K)
@@ -480,16 +492,12 @@ def main() -> int:
             spec = parse_dsltrans_file(path)
             if not spec.transformations or not spec.properties:
                 continue
-            full_trans = spec.transformations[0]
-            
-            for prop in spec.properties:
-                outcome = verify_property_hybrid(
-                    spec,
-                    prop,
-                    dependency_mode=args.dependency_mode,
-                    timeout_ms=args.timeout,
-                    fallback_k_cap=args.fallback_k_cap,
-                )
+            jobs = (
+                (replace(spec, properties=(prop,)), prop, args.dependency_mode, args.timeout, args.fallback_k_cap)
+                for prop in spec.properties
+            )
+            outcomes = map_properties(_verify_job, jobs, args.workers)
+            for prop, outcome in zip(spec.properties, outcomes, strict=True):
                 if outcome.get("skipped"):
                     violations = outcome.get("fragment_violations", [])
                     print(f"  {spec_name} / {prop.name}: Not in fragment! Violations: {violations}", flush=True)

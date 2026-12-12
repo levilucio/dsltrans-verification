@@ -150,7 +150,31 @@ def verification_batch():
             _batch_pool.reset(token)
 
 
+_property_worker = False
+
+
+def _init_property_worker():
+    global _property_worker
+    _property_worker = True
+
+
+def map_properties(function, jobs, workers=1):
+    """Run each complete proof in one process, yielding in specification order.
+
+    All CEGAR iterations execute in the worker. Only Python input data and
+    results cross process boundaries. No Z3 contexts or solvers are shared.
+    """
+    if not 1 <= workers <= 8:
+        raise ValueError("workers must be between 1 and 8")
+    with multiprocessing.get_context("spawn").Pool(
+        workers, initializer=_init_property_worker, maxtasksperchild=100
+    ) as pool:
+        yield from pool.imap(function, jobs)
+
+
 def _verify_with_fragment_isolated(**kwargs):
+    if _property_worker:
+        return _verify_with_fragment(**kwargs)
     # Standalone calls retain per-call process isolation.
     with verification_batch():
         return _batch_pool.get().apply(_verify_with_fragment, kwds=kwargs)

@@ -6,6 +6,7 @@ Expects PYTHONPATH to include dsltrans-prover/src so "dsltrans" is importable.
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import json
 import re
 import sys
@@ -20,7 +21,6 @@ from dsltrans.xmi_io import load_xmi_model, save_xmi_model
 from dsltrans.concrete_property_checker import check_properties_concrete
 from dsltrans.model import Property
 from dsltrans.abstraction import (
-    AbstractionPolicy,
     make_default_abstraction_policy,
     synthesize_abstract_spec_for_property,
 )
@@ -29,7 +29,7 @@ from dsltrans.abstraction import (
 _PROVER_SCRIPTS = Path.cwd() / "scripts"
 if str(_PROVER_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_PROVER_SCRIPTS))
-from run_cegar import verification_batch
+from run_cegar import map_properties
 from run_hybrid_cegar_stress import verify_property_hybrid
 
 DEFAULT_FALLBACK_K_CAP = 250
@@ -125,7 +125,6 @@ def _run_hybrid_with_cap_retries(
     dependency_mode: str,
     timeout_ms: int,
     payload: dict,
-    abstraction_policy: AbstractionPolicy | None = None,
 ) -> dict:
     caps = _resolved_fallback_caps(payload)
     attempts = []
@@ -138,7 +137,6 @@ def _run_hybrid_with_cap_retries(
             dependency_mode=dependency_mode,
             timeout_ms=timeout_ms,
             fallback_k_cap=cap,
-            abstraction_policy=abstraction_policy,
         )
         attempts.append(cap)
         final_result = hybrid
@@ -230,142 +228,66 @@ def _run_explore(payload: dict) -> dict:
     }
 
 
-@verification_batch()
-def _run_smt_direct(payload: dict) -> dict:
-    spec, prep_meta, abstraction_policy = _prepare_spec_for_proof(payload)
-    trans = _ensure_single_transformation(spec)
-    if abstraction_policy is None:
-        # Server-side fragment enforcement only applies directly when no
-        # per-property concrete-to-proof abstraction is needed.
-        for prop in spec.properties:
-            if isinstance(prop, Property):
-                in_frag, violations = check_fragment(trans, prop)
-                if not in_frag:
-                    msg = "; ".join(v.reason for v in violations[:5])
-                    raise ValueError(
-                        f"Prover only accepts in-fragment specs. Property {prop.name!r} is outside the verifiable fragment: {msg}"
-                    )
-
-    timeout_ms = int(payload.get("timeoutMs", 180000))
-    dependency_mode = str(payload.get("dependencyMode", "trace_attr_aware"))
-    rows = []
-    for prop in spec.properties:
-        hybrid = _run_hybrid_with_cap_retries(
-            spec,
-            prop,
-            dependency_mode=dependency_mode,
-            timeout_ms=timeout_ms,
-            payload=payload,
-            abstraction_policy=abstraction_policy,
-        )
-        if hybrid.get("skipped"):
-            violations = hybrid.get("fragment_violations", [])
-            reason = hybrid.get("skip_reason", "not_in_fragment")
-            msg = "; ".join(str(v) for v in violations) if violations else reason
-            raise ValueError(
-                f"Prover only accepts in-fragment specs. Property {prop.name!r} "
-                f"is outside the verifiable fragment: {msg}"
-            )
-        rows.append(
-            {
-                "property": hybrid["property"],
-                "result": hybrid["result"],
-                "K": hybrid.get("K"),
-                "bound_used": hybrid["bound_used"],
-                "is_complete": hybrid["is_complete"],
-                "cegar_iters": hybrid.get("cegar_iters", 0),
-                "time_ms": hybrid["time_ms"],
-                "message": hybrid.get("message", ""),
-                "fallback_k_cap_used": hybrid.get("fallback_k_cap_used"),
-                "fallback_k_cap_attempts": hybrid.get("fallback_k_cap_attempts", []),
-            }
-        )
-    return {"mode": "hybrid", "results": rows, "proofPreparation": prep_meta}
-
-
-@verification_batch()
-def _run_smt_direct_stream(payload: dict) -> None:
-    spec, prep_meta, abstraction_policy = _prepare_spec_for_proof(payload)
-    trans = _ensure_single_transformation(spec)
-    if abstraction_policy is None:
-        for prop in spec.properties:
-            if isinstance(prop, Property):
-                in_frag, violations = check_fragment(trans, prop)
-                if not in_frag:
-                    msg = "; ".join(v.reason for v in violations[:5])
-                    raise ValueError(
-                        f"Prover only accepts in-fragment specs. Property {prop.name!r} is outside the verifiable fragment: {msg}"
-                    )
-
-    timeout_ms = int(payload.get("timeoutMs", 180000))
-    dependency_mode = str(payload.get("dependencyMode", "trace_attr_aware"))
-    total = len(spec.properties)
-    rows = []
-    print(json.dumps({"event": "start", "mode": "hybrid", "total": total, "proofPreparation": prep_meta}), flush=True)
-
-    for idx, prop in enumerate(spec.properties, start=1):
-        hybrid = _run_hybrid_with_cap_retries(
-            spec,
-            prop,
-            dependency_mode=dependency_mode,
-            timeout_ms=timeout_ms,
-            payload=payload,
-            abstraction_policy=abstraction_policy,
-        )
-        if hybrid.get("skipped"):
-            violations = hybrid.get("fragment_violations", [])
-            reason = hybrid.get("skip_reason", "not_in_fragment")
-            msg = "; ".join(str(v) for v in violations) if violations else reason
-            raise ValueError(
-                f"Prover only accepts in-fragment specs. Property {prop.name!r} "
-                f"is outside the verifiable fragment: {msg}"
-            )
-        row = {
-            "property": hybrid["property"],
-            "result": hybrid["result"],
-            "K": hybrid.get("K"),
-            "bound_used": hybrid["bound_used"],
-            "is_complete": hybrid["is_complete"],
-            "cegar_iters": hybrid.get("cegar_iters", 0),
-            "time_ms": hybrid["time_ms"],
-            "message": hybrid.get("message", ""),
-            "fallback_k_cap_used": hybrid.get("fallback_k_cap_used"),
-            "fallback_k_cap_attempts": hybrid.get("fallback_k_cap_attempts", []),
-        }
-        rows.append(row)
-        print(
-            json.dumps(
-                {
-                    "event": "property_result",
-                    "mode": "hybrid",
-                    "completed": idx,
-                    "remaining": total - idx,
-                    "total": total,
-                    "result": row,
-                }
-            ),
-            flush=True,
-        )
-
-    print(
-        json.dumps(
-            {
-                "event": "complete",
-                "mode": "hybrid",
-                "completed": total,
-                "remaining": 0,
-                "total": total,
-                "results": rows,
-                "proofPreparation": prep_meta,
-            }
-        ),
-        flush=True,
+def _prove_job(job):
+    spec, prop, mode, timeout, caps = job
+    result = _run_hybrid_with_cap_retries(
+        spec, prop, dependency_mode=mode, timeout_ms=timeout,
+        payload={"autoFallbackKCaps": list(caps)},
     )
+    if result.get("skipped"):
+        violations = result.get("fragment_violations", [])
+        reason = result.get("skip_reason", "not_in_fragment")
+        msg = "; ".join(str(v) for v in violations) if violations else reason
+        raise ValueError(f"Property {prop.name!r} is outside the verifiable fragment: {msg}")
+    return {
+        "property": result["property"],
+        "result": result["result"],
+        "K": result.get("K"),
+        "bound_used": result["bound_used"],
+        "is_complete": result["is_complete"],
+        "cegar_iters": result.get("cegar_iters", 0),
+        "time_ms": result["time_ms"],
+        "message": result.get("message", ""),
+        "fallback_k_cap_used": result.get("fallback_k_cap_used"),
+        "fallback_k_cap_attempts": result.get("fallback_k_cap_attempts", []),
+    }
+
+
+def _proof_batch(payload):
+    specs, metadata = _prepare_spec_for_proof(payload)
+    timeout = int(payload.get("timeoutMs", 180000))
+    mode = str(payload.get("dependencyMode", "trace_attr_aware"))
+    caps = _resolved_fallback_caps(payload)
+    workers = int(payload.get("workers", 1))
+    jobs = ((spec, spec.properties[0], mode, timeout, caps) for spec in specs)
+    return metadata, len(specs), map_properties(_prove_job, jobs, workers)
+
+
+def _run_smt_direct(payload: dict) -> dict:
+    metadata, _, results = _proof_batch(payload)
+    return {"mode": "hybrid", "results": list(results), "proofPreparation": metadata}
+
+
+def _run_smt_direct_stream(payload: dict) -> None:
+    metadata, total, results = _proof_batch(payload)
+    shared = {"mode": "hybrid", "total": total}
+    print(json.dumps({**shared, "event": "start", "proofPreparation": metadata}), flush=True)
+    rows = []
+    for idx, row in enumerate(results, start=1):
+        rows.append(row)
+        print(json.dumps({
+            **shared, "event": "property_result", "completed": idx,
+            "remaining": total - idx, "result": row,
+        }), flush=True)
+    print(json.dumps({
+        **shared, "event": "complete", "completed": total, "remaining": 0,
+        "results": rows, "proofPreparation": metadata,
+    }), flush=True)
 
 
 def _prepare_spec_for_proof(payload: dict):
     """
-    Returns a fragment-valid spec for proof commands.
+    Validate once and keep the exact spec used for each property and cap retry.
     If payload spec is out-of-fragment but appears concrete, auto-derive an
     abstract proof spec and use that for SMT-direct/hybrid verification.
     """
@@ -382,21 +304,22 @@ def _prepare_spec_for_proof(payload: dict):
             violations_by_property[prop.name] = [v.reason for v in violations]
 
     if not needs_abstraction:
-        return spec, {
+        return [replace(spec, properties=(prop,)) for prop in spec.properties], {
             "applied": False,
             "reason": "input_spec_already_fragment_valid",
             "sourceTransformation": trans.name,
             "proofTransformation": trans.name,
             "violationsBeforeAbstraction": {},
-        }, None
+        }
 
     policy = make_default_abstraction_policy(spec)
     policy_name = "generic_auto"
+    prepared = []
 
     proof_trans_name = policy.transformation_renames.get(trans.name, trans.name)
     for prop in spec.properties:
         if not isinstance(prop, Property):
-            continue
+            raise ValueError("Automatic abstraction requires atomic properties")
         proof_spec = synthesize_abstract_spec_for_property(spec, policy, prop.name).abstract_spec
         proof_trans = _ensure_single_transformation(proof_spec)
         proof_prop = proof_spec.properties[0]
@@ -408,7 +331,9 @@ def _prepare_spec_for_proof(payload: dict):
                 f"Property {prop.name!r} remains outside the fragment: {msg}"
             )
 
-    return spec, {
+        prepared.append(proof_spec)
+
+    return prepared, {
         "applied": True,
         "policy": policy_name,
         "mode": "per_property",
@@ -418,7 +343,7 @@ def _prepare_spec_for_proof(payload: dict):
         "violationsBeforeAbstraction": violations_by_property,
         "metamodelMapping": policy.metamodel_renames,
         "transformationMapping": policy.transformation_renames,
-    }, policy
+    }
 
 
 def _run_cutoff(payload: dict) -> dict:

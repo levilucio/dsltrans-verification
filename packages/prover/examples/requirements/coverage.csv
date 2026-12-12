@@ -1,0 +1,25 @@
+property,requirement,pre_nodes,pre_links,post_nodes,post_links,traces,concrete_matches,concrete,symbolic,complete,cutoff,bound_used
+D00Hop,Each dependency between distinct components shall yield a directed connector linking their deployed nodes in the same deployment.,4,5,4,5,6,1,holds,HOLDS,True,144,12
+D01Relay,A request forwarded through a relay shall keep both directed hops through the same deployed relay.,6,9,6,9,10,1,holds,HOLDS,False,,42
+D02Duplex,A request and its return channel shall remain two opposite connectors between the same two nodes.,5,8,5,8,9,2,holds,HOLDS,True,162,20
+D03Parallel,Two distinct dependencies from the same sender to the same receiver shall remain separately traceable connectors.,5,8,5,8,9,2,holds,HOLDS,True,162,20
+D04FanOut,"When one publisher feeds three subscribers, the deployment shall retain all three deliveries from one publisher.",8,13,8,13,14,6,holds,HOLDS,False,,104
+D05FanIn,"When three producers feed one collector, all three connectors shall terminate at that collector.",8,13,8,13,14,6,holds,HOLDS,False,,104
+D06Feedback,A three-stage feedback loop shall close on the original node after all three directed hops.,7,12,7,12,13,3,holds,HOLDS,False,,60
+D07Diamond,"Two branches through distinct processors shall rejoin at the same sink, preserving both two-hop paths.",9,16,9,16,17,2,holds,HOLDS,False,,136
+D08Bypass,A two-stage processing chain and its direct bypass shall share the original endpoints.,7,12,7,12,13,1,holds,HOLDS,False,,60
+D09Failover,Both paths through a redundant pair and the directed primary-to-standby handoff shall survive together.,10,19,10,19,20,1,holds,HOLDS,False,,168
+D10Loopback,A component that depends on itself shall receive a connector from its deployed node back to that node.,3,4,3,4,4,1,violated,VIOLATED,True,126,4
+D11Cascade,A request crossing five successive interfaces shall retain the order of its six components and all five handoffs.,12,21,12,21,22,1,holds,HOLDS,False,,372
+D12TwoStage,Two independent branches shall rejoin at a common relay and split again before reaching the same final sink. Both joins shall preserve identity.,16,31,16,31,32,4,holds,HOLDS,False,,798
+U01Ownership,The professor teaching a course shall own its resource in the same department group.,4,4,4,4,4,1,holds,HOLDS,True,384,4
+U02Instructor,The instructor shall have a staff grant on the resource they own.,4,4,5,6,6,1,holds,HOLDS,True,540,5
+U03Enrollment,An enrolled student shall have a grant on the course resource in the student's department.,5,6,6,6,7,1,holds,HOLDS,False,,5
+U04SharedCourse,Instructor and enrolled student shall have distinct grants to the same course resource owned by the instructor.,5,6,7,9,9,1,holds,HOLDS,False,,5
+U05Cohort,Two students enrolled together shall each receive their own grant alongside the instructor's grant.,6,8,9,12,12,2,holds,HOLDS,False,,6
+U06SharedInstructor,One professor teaching two courses shall use the same staff account to own and access both resources.,5,6,7,10,9,2,holds,HOLDS,False,,10
+U07SharedStudent,"A student taking two courses from different professors shall use one account for both grants, each tied to the correct owner and course.",7,10,11,16,15,2,holds,HOLDS,False,,14
+U08Roster,"Two students sharing two courses shall each have a separate grant for each course, alongside both instructors' ownership and access.",8,13,14,21,20,4,holds,HOLDS,False,,16
+U09Visiting,A visiting student enrolled across departments shall receive access to the host resource through their home account.,6,7,8,10,10,1,violated,VIOLATED,False,,10
+U10Separate,"Two distinct students assigned to different courses shall each be granted their own course, with the right instructor, resource and account.",8,11,12,17,16,2,holds,HOLDS,False,,16
+U11Team,"When an instructor teaches two courses with a shared student and a different second student in each, the four student grants and two instructor grants shall use the correct shared accounts.",8,13,14,21,20,2,holds,HOLDS,False,,14

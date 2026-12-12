@@ -50,14 +50,27 @@ The current focus is on keeping the theory, implementation, and evaluation artif
 
 The direct verifier enables `optimize_target_slots` by default. To compare a result with the unrestricted encoding, pass `optimize_target_slots=False` to `SMTDirectConfig` or `verify_direct`. Both paths retain the configured cutoffs, containment policy and solver limits.
 
-For structural postconditions the encoder counts potential fresh creations per target class. If each creation fits in a distinct slot, the encoder assigns a slot to each rule, injective source binding and fresh apply element. This choice uses the fact that fresh creations cannot alias and that a consistent renaming of target objects preserves structural observations. A class with insufficient capacity keeps every slot choice. Postcondition expressions can observe numeric indices, so they disable the optimization for the entire check.
+For structural postconditions the encoder counts potential fresh creations per target class. If each creation fits in a distinct slot, the encoder assigns a slot to each rule, injective source binding and fresh apply element. This choice uses the fact that fresh creations cannot alias and that a consistent renaming of target objects preserves structural observations. A class with insufficient capacity keeps every slot choice. Postcondition constraints can observe numeric indices, so they disable slot assignment and source symmetry reduction.
 
 The encoder also discards backward candidates that lack a required earlier trace producer. Postcondition joins keep the original indices of supported slots. The solver still checks actual firings, trace visibility and target closure. Counterexample numbering and the refinement path can change.
 
-The CEGAR CLI, hybrid stress runner and both proof commands in the web bridge reuse one spawned process per batch. The worker recycles after 100 tasks and constructs a fresh solver for each verification. Standalone fragment checks retain process isolation. The two confirmation passes for successful hybrid checks remain enabled.
+For structural properties with repeated source types, existential counterexample search can rename the source world and the pre-match together. Every injective match can use slots 0, 1, … within each type. This reduction requires unobservable indices. Rule guards, attribute assignments, match filters and pre/post constraints disable it. Use `canonical_pre_bindings=False` for differential tests. This reduction applies to symbolic search over possible worlds. The concrete checker still visits every pre-match on its fixed input.
+
+For classes with dedicated creation slots, the firing literal also determines existence. Traces use earlier producers directly. Only target association cells with potential producers receive SMT variables. Other cells are false by target closure. Inheritance pruning now retains contributing producers and their dependencies when no single rule can supply a joint witness.
+
+The hybrid runner and Python bridge reuse one spawned process by default. Use `--workers 3` on the hybrid runner, or send `"workers": 3` in the Python bridge JSON for `smt_direct` or `smt_direct_stream`. The range is 1–8. Each property and its refinements run in one worker with fresh solvers. Workers recycle after 100 tasks. Both confirmation passes remain enabled. Streaming preserves specification order, so an early slow job can delay subsequent results. More workers use more memory. The bridge reuses the validated abstraction on cap retries.
+
+## Requirements and stress tests
+
+The [requirements benchmark](examples/requirements/README.md) maps 24 English statements to executable graph properties, checks concrete witnesses and tests eight seeded transformation changes. It distinguishes complete checks from bounded searches. Run from this directory.
+
+```bash
+PYTHONPATH=src python scripts/run_requirements.py
+PYTHONPATH=src python scripts/run_hybrid_cegar_stress.py --workers 3 --specs bpmn2petri_concrete.dslt --out /tmp/hybrid.md
+```
 
 Run the differential and bridge tests from this directory with the development dependencies installed.
 
 ```bash
-PYTHONPATH=src python -m pytest -q tests/test_target_slots.py tests/test_verification_batch.py
+PYTHONPATH=src python -m pytest -q tests/
 ```

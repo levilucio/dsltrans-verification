@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from itertools import product
 from typing import Iterable
 
 from .concrete_model import ConcreteModel, TraceLink
@@ -42,7 +41,7 @@ def _candidate_ids(mm: Metamodel, model: ConcreteModel, class_name: str) -> list
 
 def _links_hold(
     model: ConcreteModel,
-    links: tuple[MatchLink | ApplyLink, ...],
+    links: Iterable[MatchLink | ApplyLink],
     binding: dict[ElementId, str],
 ) -> bool:
     for link in links:
@@ -65,22 +64,45 @@ def _find_bindings(
     elements: tuple[MatchElement | ApplyElement, ...],
     links: tuple[MatchLink | ApplyLink, ...],
     constraint_expr,
+    *,
+    allowed=None,
+    first_only=False,
 ) -> list[dict[ElementId, str]]:
     per_element_candidates: list[list[str]] = []
     ids = [e.id for e in elements]
     for e in elements:
-        per_element_candidates.append(_candidate_ids(mm, model, str(e.class_type)))
+        candidates = _candidate_ids(mm, model, str(e.class_type))
+        if allowed is not None and e.id in allowed:
+            candidates = [node for node in candidates if node in allowed[e.id]]
+        per_element_candidates.append(candidates)
     if any(len(cands) == 0 for cands in per_element_candidates):
         return []
 
     out: list[dict[ElementId, str]] = []
-    for combo in product(*per_element_candidates):
-        if len(set(combo)) != len(combo):
-            continue
-        binding = {elem_id: node_id for elem_id, node_id in zip(ids, combo)}
-        if not _links_hold(model, links, binding):
-            continue
+    # Extend partial injections in declaration order. Check an edge as
+    # soon as both endpoints are bound, before expanding the remaining graph.
+    positions = {key: i for i, key in enumerate(ids)}
+    ready = [[] for _ in ids]
+    for link in links:
+        if link.source not in positions or link.target not in positions:
+            return []
+        ready[max(positions[link.source], positions[link.target])].append(link)
 
+    def visit(i, partial, used):
+        if i == len(ids):
+            yield dict(partial)
+            return
+        for node in per_element_candidates[i]:
+            if node in used:
+                continue
+            partial[ids[i]] = node
+            if _links_hold(model, ready[i], partial):
+                used.add(node)
+                yield from visit(i + 1, partial, used)
+                used.remove(node)
+            del partial[ids[i]]
+
+    for binding in visit(0, {}, set()):
         names = {e.id: e.name for e in elements}
         env = _build_expr_env(mm, model, binding, names)
         evaluator = RuntimeExprEvaluator(env=env)
@@ -98,6 +120,8 @@ def _find_bindings(
         if constraint_expr is not None and not bool(evaluator.eval(constraint_expr)):
             continue
         out.append(binding)
+        if first_only:
+            break
     return out
 
 
@@ -134,31 +158,33 @@ def check_property_concrete(
             message="precondition pattern never found in input model",
         )
 
-    trace_pairs = {(t.source_id, t.target_id) for t in traces}
+    traced = {}
+    for link in traces:
+        traced.setdefault(link.source_id, set()).add(link.target_id)
     post = prop.postcondition
-    post_bindings = _find_bindings(
-        transformation.target_metamodel,
-        target_model,
-        post.elements,
-        post.links,
-        post.constraint,
-    )
-
     expected_violated = _is_expected_violated(prop)
-
+    # A post witness needs all incoming traces. Restrict its candidate nodes
+    # before search, so repeated classes do not yield a Cartesian product.
+    shared_witness = None
     for pre_binding in pre_bindings:
-        witnessed = False
-        for post_binding in post_bindings:
-            ok = True
-            for post_elem, pre_elem in post.trace_links:
-                src_id = pre_binding.get(pre_elem)
-                tgt_id = post_binding.get(post_elem)
-                if src_id is None or tgt_id is None or (src_id, tgt_id) not in trace_pairs:
-                    ok = False
-                    break
-            if ok:
-                witnessed = True
-                break
+        if shared_witness is None:
+            allowed = {}
+            for tgt, src in post.trace_links:
+                targets = traced.get(pre_binding.get(src), set())
+                allowed[tgt] = allowed[tgt] & targets if tgt in allowed else targets
+            witnessed = bool(_find_bindings(
+                transformation.target_metamodel,
+                target_model,
+                post.elements,
+                post.links,
+                post.constraint,
+                allowed=allowed,
+                first_only=True,
+            ))
+            if not post.trace_links:
+                shared_witness = witnessed
+        else:
+            witnessed = shared_witness
 
         if expected_violated:
             # Post must NEVER be found. If witnessed → transformation bug.

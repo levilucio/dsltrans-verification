@@ -609,6 +609,14 @@ def _prune_flat_transformation_for_property(
             if _rule_matches_property_topology(rule, flat_prop):
                 target_rules.add(rule.id)
 
+    if not target_rules:
+        # A joint postcondition can be assembled by several different layers.
+        # Failing to embed it in one rule does not imply an empty target.
+        types, links, traces = _property_needs(flat_prop)
+        for rid, (created, linked, traced, _, _) in rule_signatures.items():
+            if created & types or linked & links or traced & traces:
+                target_rules.add(rid)
+
     kept_rule_ids: set[RuleId] = set()
     support_types: dict[ClassId, int] = {}
     support_traces: dict[tuple[ClassId, ClassId], int] = {}
