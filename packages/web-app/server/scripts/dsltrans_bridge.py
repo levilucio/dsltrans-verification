@@ -29,6 +29,7 @@ from dsltrans.abstraction import (
 _PROVER_SCRIPTS = Path.cwd() / "scripts"
 if str(_PROVER_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_PROVER_SCRIPTS))
+from run_cegar import verification_batch
 from run_hybrid_cegar_stress import verify_property_hybrid
 
 DEFAULT_FALLBACK_K_CAP = 250
@@ -229,6 +230,7 @@ def _run_explore(payload: dict) -> dict:
     }
 
 
+@verification_batch()
 def _run_smt_direct(payload: dict) -> dict:
     spec, prep_meta, abstraction_policy = _prepare_spec_for_proof(payload)
     trans = _ensure_single_transformation(spec)
@@ -281,6 +283,7 @@ def _run_smt_direct(payload: dict) -> dict:
     return {"mode": "hybrid", "results": rows, "proofPreparation": prep_meta}
 
 
+@verification_batch()
 def _run_smt_direct_stream(payload: dict) -> None:
     spec, prep_meta, abstraction_policy = _prepare_spec_for_proof(payload)
     trans = _ensure_single_transformation(spec)

@@ -45,3 +45,19 @@ PYTHONPATH=src pytest tests/
 ## Current Focus
 
 The current focus is on keeping the theory, implementation, and evaluation artifacts aligned: theorem-backed claims should be stated only for theorem-valid runs in the positive/traceability fragment, while heuristic or capped runs should be reported explicitly as incomplete evidence.
+
+## Target allocation and worker reuse
+
+The direct verifier enables `optimize_target_slots` by default. To compare a result with the unrestricted encoding, pass `optimize_target_slots=False` to `SMTDirectConfig` or `verify_direct`. Both paths retain the configured cutoffs, containment policy and solver limits.
+
+For structural postconditions the encoder counts potential fresh creations per target class. If each creation fits in a distinct slot, the encoder assigns a slot to each rule, injective source binding and fresh apply element. This choice uses the fact that fresh creations cannot alias and that a consistent renaming of target objects preserves structural observations. A class with insufficient capacity keeps every slot choice. Postcondition expressions can observe numeric indices, so they disable the optimization for the entire check.
+
+The encoder also discards backward candidates that lack a required earlier trace producer. Postcondition joins keep the original indices of supported slots. The solver still checks actual firings, trace visibility and target closure. Counterexample numbering and the refinement path can change.
+
+The CEGAR CLI, hybrid stress runner and both proof commands in the web bridge reuse one spawned process per batch. The worker recycles after 100 tasks and constructs a fresh solver for each verification. Standalone fragment checks retain process isolation. The two confirmation passes for successful hybrid checks remain enabled.
+
+Run the differential and bridge tests from this directory with the development dependencies installed.
+
+```bash
+PYTHONPATH=src python -m pytest -q tests/test_target_slots.py tests/test_verification_batch.py
+```

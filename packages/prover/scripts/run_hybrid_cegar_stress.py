@@ -24,6 +24,7 @@ from dsltrans.cutoff import (
 )
 from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier
 from run_cegar import (
+    verification_batch,
     MAX_FALLBACK_K,
     _cegar_confirm_violated,
     _verify_with_fragment_isolated,
@@ -450,6 +451,7 @@ def verify_property_hybrid(
         "message": "",
     }
 
+@verification_batch()
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--timeout", type=int, default=600_000)

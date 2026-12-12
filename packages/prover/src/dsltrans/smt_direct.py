@@ -711,6 +711,9 @@ class SMTDirectConfig:
     # Enable verbose output
     verbose: bool = False
 
+    # Disable for differential checks against the full target-slot encoding.
+    optimize_target_slots: bool = True
+
 
 # -----------------------------------------------------------------------------
 # Result Types
@@ -1215,6 +1218,7 @@ class SMTRuleEncoder:
         trace_consumer_pairs: Optional[Set[Tuple[str, str]]] = None,
         prune_unconsumed_trace_producers: bool = False,
         eager_target_world_closure: bool = True,
+        optimize_target_slots: bool = False,
     ):
         self.transformation = transformation
         self.model = model_encoder
@@ -1258,12 +1262,69 @@ class SMTRuleEncoder:
             self._init_trace_state_vars()
         
         # Encode all rules (or only relevant ones if property slicing)
+        self.optimize_target_slots = optimize_target_slots
+        self._next_slot = Counter()
+        self._fixed_classes = self._canonical_classes() if optimize_target_slots else set()
         self._encode_all_rules()
         self._finalize_created_target_constraints()
         if self.eager_target_world_closure:
             self._finalize_target_world_constraints()
         if self.trace_consumer_pairs is not None:
             self._finalize_trace_state_constraints()
+
+    def _canonical_classes(self) -> set[str]:
+        """Reserve one slot per potential fresh (rule, binding, apply) creation.
+
+        Distinct creations cannot alias. A class-wise permutation can therefore
+        realize these slots whenever they all fit, including for partial firings.
+        Count exactly the injective bindings admitted by _encode_rule.
+        """
+        required = Counter()
+        for rule in self.transformation.all_rules:
+            if self.relevant_rules is not None and rule.id not in self.relevant_rules:
+                continue
+            count = 1
+            seen = Counter()
+            for me in rule.match_elements:
+                name = self._get_class_name(me.class_type)
+                count *= max(0, self._source_bound_for(name) - seen[name])
+                seen[name] += 1
+            reused = {bl.apply_element for bl in rule.backward_links}
+            for ae in rule.apply_elements:
+                if ae.id not in reused:
+                    required[self._get_class_name(ae.class_type)] += count
+        return {cls for cls, count in required.items() if count <= self._target_bound_for(cls)}
+
+    def _creation_slots(self, cls: str):
+        if cls not in self._fixed_classes:
+            return range(self._target_bound_for(cls))
+        idx = self._next_slot[cls]
+        if idx >= self._target_bound_for(cls):
+            raise ValueError(f"Underestimated creation count for {cls}")
+        self._next_slot[cls] += 1
+        return (idx,)
+
+    def _reuse_slots(self, rule, ae, match_ids, elem_map, layer_idx):
+        """Keep only slots with support for every required earlier trace."""
+        cls = self._get_class_name(ae.class_type)
+        slots = range(self._target_bound_for(cls))
+        # Attribute translation can report unsupported expressions. Do not
+        # skip that validation even when a candidate is unreachable.
+        if not self.optimize_target_slots or ae.attribute_bindings:
+            return slots
+        sources = []
+        for mid in match_ids:
+            me = rule.match_element_by_id.get(mid)
+            if me is None:
+                return slots
+            sources.append((self._get_class_name(me.class_type), elem_map[me.name]))
+        return [
+            j for j in slots
+            if all(
+                any(layer < layer_idx for layer, _ in self.trace_producers.get((src, cls, i, j), ()))
+                for src, i in sources
+            )
+        ]
 
     def _source_bound_for(self, cls_name: str) -> int:
         return self.model.source_bound_for(cls_name)
@@ -1551,7 +1612,7 @@ class SMTRuleEncoder:
                 cls_name = self._get_class_name(ae.class_type)
                 if ae.id in backward_apply_ids:
                     slot_choices: List[Tuple[int, z3.BoolRef]] = []
-                    for tgt_idx in range(self._target_bound_for(cls_name)):
+                    for tgt_idx in self._reuse_slots(rule, ae, bl_by_apply[ae.id], elem_map, layer_idx):
                         choice_var = z3.Bool(
                             f"reuse_{rule.name}_{ae.name}_{binding_str}_{tgt_idx}"
                         )
@@ -1559,7 +1620,7 @@ class SMTRuleEncoder:
                     backward_apply_choices[ae.id] = slot_choices
                 else:
                     slot_choices: List[Tuple[int, z3.BoolRef]] = []
-                    for tgt_idx in range(self._target_bound_for(cls_name)):
+                    for tgt_idx in self._creation_slots(cls_name):
                         choice_var = z3.Bool(
                             f"choose_{rule.name}_{ae.name}_{binding_str}_{tgt_idx}"
                         )
@@ -1633,8 +1694,7 @@ class SMTRuleEncoder:
                             )
                             if value_z3 is not None:
                                 candidate_parts.append(tgt_attr_vars[tgt_idx] == value_z3)
-                        tgt_n = self._target_bound_for(tgt_cls)
-                        for other_idx in range(tgt_n):
+                        for other_idx, _ in backward_apply_choices[ae.id]:
                             if other_idx == tgt_idx:
                                 continue
                             other_parts: List[z3.BoolRef] = []
@@ -1654,7 +1714,9 @@ class SMTRuleEncoder:
                         candidate = z3.And(candidate_parts) if candidate_parts else z3.BoolVal(False)
                         self.solver.add(choice_var == candidate)
                         choice_vars.append(choice_var)
-                    if choice_vars:
+                    if not choice_vars:
+                        backward_precond_parts.append(z3.BoolVal(False))
+                    else:
                         backward_precond_parts.append(z3.Or(choice_vars))
                         self.solver.add(z3.PbLe([(v, 1) for v in choice_vars], 1))
 
@@ -2040,6 +2102,29 @@ class SMTPropertyEncoder:
             domains.append(range(n))
         return domains
 
+    def _supported_domains(self, elements, post, pre_map, pre_types):
+        """Necessary conditions under target closure, including lazy closure.
+
+        Keep original slot indices throughout the join. Solver constraints
+        still establish whether the potential producers actually fire.
+        """
+        if not self.rules.optimize_target_slots:
+            return self._domains_for_elements(elements, source_side=False)
+        domains = []
+        for elem in elements:
+            cls = self._get_class_name(elem.class_type)
+            required = [
+                (pre_types[str(src)], pre_map[str(src)])
+                for tgt, src in post.trace_links
+                if tgt == elem.id and str(src) in pre_map and pre_types.get(str(src))
+            ]
+            domains.append([
+                j for j in range(self.model.target_bound_for(cls))
+                if (cls, j) in self.rules.target_node_justifiers
+                and all((src, cls, i, j) in self.rules.trace_producers for src, i in required)
+            ])
+        return domains
+
     @staticmethod
     def _encode_symbolic_choice(
         selector: z3.ArithRef,
@@ -2084,12 +2169,12 @@ class SMTPropertyEncoder:
         selector_tag: str,
     ) -> z3.BoolRef:
         del selector_tag
-        domain_sizes: Dict[object, int] = {}
         elems_by_id = {e.id: e for e in post.elements}
-        for ae in post.elements:
-            cls_name = self._get_class_name(ae.class_type)
-            exists_vars = self.model.get_target_exists(cls_name)
-            domain_sizes[ae.id] = len(exists_vars) if exists_vars else self.model.target_bound_for(cls_name)
+        supported = self._supported_domains(post.elements, post, pre_elem_map, pre_elem_types)
+        domains = {e.id: slots for e, slots in zip(post.elements, supported)}
+        if any(not d for d in domains.values()):
+            return z3.BoolVal(False)
+        domain_sizes = {k: len(d) for k, d in domains.items()}
 
         factors: List[tuple[tuple[object, ...], Dict[tuple[int, ...], z3.BoolRef]]] = []
 
@@ -2102,7 +2187,7 @@ class SMTPropertyEncoder:
                         (ae.id,),
                         {
                             (idx,): exists_vars[idx]
-                            for idx in range(domain_sizes[ae.id])
+                            for idx in domains[ae.id]
                         },
                     )
                 )
@@ -2122,7 +2207,7 @@ class SMTPropertyEncoder:
                     (post_elem.id,),
                     {
                         (tgt_idx,): self.rules.trace_holds(src_cls, tgt_cls, pre_idx, tgt_idx)
-                        for tgt_idx in range(domain_sizes[post_elem.id])
+                        for tgt_idx in domains[post_elem.id]
                     },
                 )
             )
@@ -2136,8 +2221,8 @@ class SMTPropertyEncoder:
             if rel is None:
                 continue
             table: Dict[tuple[int, ...], z3.BoolRef] = {}
-            for src_idx in range(domain_sizes[src_elem.id]):
-                for tgt_idx in range(domain_sizes[tgt_elem.id]):
+            for src_idx in domains[src_elem.id]:
+                for tgt_idx in domains[tgt_elem.id]:
                     table[(src_idx, tgt_idx)] = rel[src_idx][tgt_idx]
             factors.append(((src_elem.id, tgt_elem.id), table))
 
@@ -2150,8 +2235,8 @@ class SMTPropertyEncoder:
                     left = class_elems[i]
                     right = class_elems[j]
                     table: Dict[tuple[int, ...], z3.BoolRef] = {}
-                    for left_idx in range(domain_sizes[left.id]):
-                        for right_idx in range(domain_sizes[right.id]):
+                    for left_idx in domains[left.id]:
+                        for right_idx in domains[right.id]:
                             table[(left_idx, right_idx)] = z3.BoolVal(left_idx != right_idx)
                     factors.append(((left.id, right.id), table))
 
@@ -2197,14 +2282,14 @@ class SMTPropertyEncoder:
                 )
             )
             table: Dict[tuple[int, ...], z3.BoolRef] = {}
-            other_ranges = [range(domain_sizes[scope_var]) for scope_var in new_scope]
+            other_ranges = [domains[scope_var] for scope_var in new_scope]
             for other_assignment in product(*other_ranges) if other_ranges else [()]:
                 disjuncts: List[z3.BoolRef] = []
                 assignment_map = {
                     scope_var: value
                     for scope_var, value in zip(new_scope, other_assignment)
                 }
-                for value in range(domain_sizes[var]):
+                for value in domains[var]:
                     assignment_map[var] = value
                     conjuncts: List[z3.BoolRef] = []
                     for scope, factor_table in bucket:
@@ -2293,7 +2378,7 @@ class SMTPropertyEncoder:
                 for comp_elems in post_components:
                     symmetry_groups = self._component_symmetry_groups(post, comp_elems)
                     comp_bindings = [
-                        b for b in product(*self._domains_for_elements(comp_elems, source_side=False))
+                        b for b in product(*self._supported_domains(comp_elems, post, pre_elem_map, pre_elem_types))
                         if _binding_injective_per_type(comp_elems, b, self._get_class_name)
                         and self._binding_respects_symmetry(comp_elems, b, symmetry_groups)
                     ]
@@ -2322,7 +2407,7 @@ class SMTPropertyEncoder:
                 )
             else:
                 full_bindings = [
-                    b for b in product(*self._domains_for_elements(post.elements, source_side=False))
+                    b for b in product(*self._supported_domains(post.elements, post, pre_elem_map, pre_elem_types))
                     if _binding_injective_per_type(post.elements, b, self._get_class_name)
                 ]
                 stats.post_full_bindings += len(full_bindings)
@@ -2429,7 +2514,7 @@ class SMTPropertyEncoder:
                 for comp_elems in post_components:
                     symmetry_groups = self._component_symmetry_groups(post, comp_elems)
                     comp_bindings = [
-                        b for b in product(*self._domains_for_elements(comp_elems, source_side=False))
+                        b for b in product(*self._supported_domains(comp_elems, post, pre_elem_map, pre_elem_types))
                         if _binding_injective_per_type(comp_elems, b, self._get_class_name)
                         and self._binding_respects_symmetry(comp_elems, b, symmetry_groups)
                     ]
@@ -2457,7 +2542,7 @@ class SMTPropertyEncoder:
                 )
             else:
                 full_bindings = [
-                    b for b in product(*self._domains_for_elements(post.elements, source_side=False))
+                    b for b in product(*self._supported_domains(post.elements, post, pre_elem_map, pre_elem_types))
                     if _binding_injective_per_type(post.elements, b, self._get_class_name)
                 ]
                 stats.post_full_bindings += len(full_bindings)
@@ -3481,6 +3566,11 @@ class SMTDirectVerifier:
                 ),
                 prune_unconsumed_trace_producers=self.config.prune_unconsumed_trace_producers,
                 eager_target_world_closure=not use_lazy_target_world,
+                # The expression translator exposes object indices as integers.
+                # Preserve all assignments if the postcondition can inspect them.
+                optimize_target_slots=(
+                    self.config.optimize_target_slots and prop.postcondition.constraint is None
+                ),
             )
             stats.rule_encoder_ms = (time.perf_counter() - rule_start) * 1000
             prop_encoder = SMTPropertyEncoder(
@@ -3878,6 +3968,7 @@ def verify_direct(
     use_per_class_type_bounds: bool = False,
     per_class_bounds_analysis: str = "simple",
     per_class_bound_mode: str = "aggressive_optimized",
+    optimize_target_slots: bool = True,
 ) -> DirectVerificationResult:
     """
     Verify all properties in a DSLTrans specification using direct SMT encoding.
@@ -3909,6 +4000,8 @@ def verify_direct(
             per class) to shrink formulas
         per_class_bounds_analysis: Per-class bounds profile ("simple" or
             "fixed_point") when use_per_class_type_bounds=True
+        optimize_target_slots: Canonicalize fresh targets and prune unsupported bindings
+            for structural postconditions.
         per_class_bound_mode: Completeness policy for per-class bounds.
             ``"strict_theorem"`` treats the theorem-aligned fixed-point bounds
             as cutoff-complete; ``"aggressive_optimized"`` keeps the current
@@ -3933,6 +4026,7 @@ def verify_direct(
         use_per_class_type_bounds=use_per_class_type_bounds,
         per_class_bounds_analysis=per_class_bounds_analysis,
         per_class_bound_mode=per_class_bound_mode,
+        optimize_target_slots=optimize_target_slots,
     )
 
     verifier = SMTDirectVerifier(spec, config)

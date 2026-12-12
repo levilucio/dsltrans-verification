@@ -14,6 +14,9 @@ Core flow:
 from __future__ import annotations
 
 import argparse
+import multiprocessing
+from contextlib import contextmanager
+from contextvars import ContextVar
 import sys
 from pathlib import Path
 
@@ -129,12 +132,28 @@ def _verify_with_fragment(
     return _run_once(use_per_class_bounds=False), False, False
 
 
-import multiprocessing
+# Only the worker process is shared. Each task builds a fresh verifier and solver.
+_batch_pool = ContextVar("dsltrans_batch_pool", default=None)
+
+
+@contextmanager
+def verification_batch():
+    """Scope one spawned worker to a CLI batch or bridge request."""
+    if _batch_pool.get() is not None:
+        yield
+        return
+    with multiprocessing.get_context("spawn").Pool(1, maxtasksperchild=100) as pool:
+        token = _batch_pool.set(pool)
+        try:
+            yield
+        finally:
+            _batch_pool.reset(token)
+
 
 def _verify_with_fragment_isolated(**kwargs):
-    ctx = multiprocessing.get_context("spawn")
-    with ctx.Pool(1) as pool:
-        return pool.apply(_verify_with_fragment, kwds=kwargs)
+    # Standalone calls retain per-call process isolation.
+    with verification_batch():
+        return _batch_pool.get().apply(_verify_with_fragment, kwds=kwargs)
 
 
 MAX_FALLBACK_K = 250
@@ -278,6 +297,7 @@ def _cegar_confirm_violated(
         print(
             f"VIOLATED; CEGAR refine K={next_k} layers {next_layers} (+{len(matching_omitted)} rules) ... ",
             end="",
+            file=sys.stderr,  # Keep the web bridge JSON stream parseable.
             flush=True,
         )
         current_res, _, _ = _verify_with_fragment_isolated(
@@ -373,6 +393,7 @@ def _compute_best_strategy_for_property(full_trans, prop, dependency_mode: str, 
     )
 
 
+@verification_batch()
 def run_proof(
     timeout_ms: int,
     dependency_mode: str = "trace_attr_aware",
