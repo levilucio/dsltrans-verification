@@ -1,5 +1,7 @@
 # What does uniqueness cost?
 
+The [follow-up experiment](../absence/README.md) adds static inference for absence and implicit trace keys. The measurements below describe the earlier implementation.
+
 For 22 successful requirements across deployment and university administration, changing **at least one** to **exactly one** added a median **9.5%** per paired property. The median paired difference was **0.17 ms**. All 22 allowed the prover to bound the number of qualifying objects from their traces. With that check disabled, the same uniqueness proofs took a median **12.1 times** as long.
 
 Absence can cost much more. In the matched course example, proving a recorded grant for an enrolled student took **1.90 ms**. Proving no such grant for an unenrolled student took **39.53 ms**. This 20.8× ratio describes one pair of requirements with different proof strategies.

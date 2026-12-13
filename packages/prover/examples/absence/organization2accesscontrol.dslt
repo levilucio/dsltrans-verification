@@ -1,0 +1,66 @@
+property OneDirectedGrant "A delegation between two distinct roles in one organization shall have exactly one grant from the delegating principal to the receiving principal." {
+    precondition {
+        any org : OrgModel
+        any d : Delegation
+        any a : Role
+        any b : Role
+        direct rolesA : nodes -- org.a
+        direct rolesB : nodes -- org.b
+        direct del : edges -- org.d
+        direct fromRole : src -- d.a
+        direct toRole : dst -- d.b
+    }
+    postcondition exactly 1 grant {
+        grant : Grant
+        source : Principal
+        recipient : Principal
+        fromPrincipal : src -- grant.source
+        toPrincipal : dst -- grant.recipient
+        source <--trace-- a
+        recipient <--trace-- b
+        grant <--trace-- d
+    }
+}
+
+property NeverReverse "A delegation between distinct roles shall never generate a grant in the reverse direction." {
+    precondition {
+        any d : Delegation
+        any a : Role
+        any b : Role
+        direct fromRole : src -- d.a
+        direct toRole : dst -- d.b
+    }
+    postcondition absent {
+        grant : Grant
+        source : Principal
+        recipient : Principal
+        fromPrincipal : src -- grant.source
+        toPrincipal : dst -- grant.recipient
+        source <--trace-- b
+        recipient <--trace-- a
+        grant <--trace-- d
+    }
+}
+
+property NoSelfGrant "A self-delegation shall issue no grant." {
+    precondition {
+        any d : Delegation
+        any a : Role
+        direct fromRole : src -- d.a
+        direct toRole : dst -- d.a
+    }
+    postcondition absent { grant : Grant grant <--trace-- d }
+}
+
+property OneGrantPerPair "Two distinct roles shall have at most one grant in a given direction, even if several delegations authorize it." {
+    precondition { any a : Role any b : Role }
+    postcondition atmost 1 grant {
+        grant : Grant
+        source : Principal
+        recipient : Principal
+        fromPrincipal : src -- grant.source
+        toPrincipal : dst -- grant.recipient
+        source <--trace-- a
+        recipient <--trace-- b
+    }
+}

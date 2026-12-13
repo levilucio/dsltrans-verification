@@ -2,6 +2,8 @@
 
 The prover checks positive graph contracts, counts of distinct target objects and forbidden patterns over DSLTrans transformations. See the [counting syntax, requirements and benchmarks](examples/counting/README.md) and [Lean proofs](../../lean/README.md#counting-and-absence). See the [proposed mathematical correction](docs/cutoff-repair.pdf) and its [LaTeX source](docs/cutoff-repair.tex). This note supersedes the earlier unrestricted cutoff and layer-deletion arguments for unique backward resolution.
 
+The [absence experiment](examples/absence/README.md) compares static inference with the solver on 14 new requirements and five controls. It includes examples where counting per source object and counting per pair of endpoints give different answers.
+
 ## Directory Structure
 
 - **`docs/`**: Documentation and formal theory.

@@ -78,6 +78,16 @@ Next read `AtLeast`. For one fixed input match, each distinct value of the selec
 
 See the [executable examples and measurements](../packages/prover/examples/counting/README.md). The Lean theorems do not verify the Python implementation of these checks or the production-event SMT query.
 
+## Inferring absence from producers
+
+Start with `Enrollment.only_enrolled` at the bottom of [Absence.lean](DSLTrans/Absence.lean). This is a reduced example. Read the goal first, then inspect the proofs named `student` and `course`. The postcondition names only the origins of the account and the resource. The two applications of `Trace.along` recover both origins of the grant in opposite edge directions.
+
+- `single_origin` and `trace_sound` justify crossing an emitted edge. A backward key of the right type alone is insufficient if the reused object could have two origins of that type. All emitters of the relation must pass the check.
+- `exclude` reduces a hypothetical post-match to one of the eligible creators of a chosen object. `forbidden` shows that all such creators require an excluded source edge. `loop` uses functionality and injectivity to rule out coincident endpoints.
+- `inferred_bound` lifts an entire family of distinct witnesses to a postcondition strengthened with justified traces. This permits applying `Counting.site_bound` to an object whose origins were implicit in its links.
+
+These local deductions concern facts of actual executions. They need no global cutoff or stability hypothesis. The [requirements and benchmark](../packages/prover/examples/absence/README.md) exercise the corresponding Python checks.
+
 ## Scope of the result
 
 - This is a normalized mathematical semantics. Supply well-scoped variables and references, globally unique creation-site IDs, declared subclass expansions and total local data expressions. Use a single natural number to encode a record of attributes. Guards and payload functions receive data in declaration order. They cannot inspect object IDs. The dedicated-slot theorems explicitly check site numbering.

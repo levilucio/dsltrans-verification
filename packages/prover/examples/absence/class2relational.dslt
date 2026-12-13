@@ -1,0 +1,40 @@
+property PackageSchema "Every package under a model shall produce exactly one schema linked to that model's database root." {
+    precondition {
+        any m : Model
+        any p : Package
+        direct contains : root -- m.p
+    }
+    postcondition exactly 1 schema {
+        db : Model
+        schema : Schema
+        owned : root -- db.schema
+        db <--trace-- m
+        schema <--trace-- p
+    }
+}
+
+property NoForeignSchema "A model shall never acquire the schema of a package outside its root packages." {
+    precondition { any m : Model any p : Package }
+    without { direct contains : root -- m.p }
+    postcondition absent {
+        db : Model
+        schema : Schema
+        owned : root -- db.schema
+        db <--trace-- m
+        schema <--trace-- p
+    }
+}
+
+property AllPackageSchemas "A package containing an abstract class shall have at most one schema traced to it, including schemas not attached to the database root." {
+    precondition {
+        any m : Model
+        any p : Package
+        any c : Class where c.isAbstract == true
+        direct contains : root -- m.p
+        direct member : packagedElement -- p.c
+    }
+    postcondition atmost 1 schema {
+        schema : Schema
+        schema <--trace-- p
+    }
+}

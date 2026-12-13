@@ -38,3 +38,9 @@ run_cmd do
 #print axioms DSLTrans.Counting.Example.upper_budget
 #print axioms DSLTrans.Counting.Example.old_bound_fails
 #print axioms DSLTrans.Counting.site_bound
+#print axioms DSLTrans.Absence.trace_sound
+#print axioms DSLTrans.Absence.exclude
+#print axioms DSLTrans.Absence.forbidden
+#print axioms DSLTrans.Absence.loop
+#print axioms DSLTrans.Absence.Enrollment.only_enrolled
+#print axioms DSLTrans.Absence.inferred_bound

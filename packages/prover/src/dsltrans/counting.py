@@ -7,10 +7,12 @@ UNSAT rules out violations. A SAT model is only a hint for concrete replay.
 """
 
 from dataclasses import replace
+from itertools import islice
 from time import perf_counter
 
 import z3
 
+from . import absence
 from . import certificates as cert
 from .concrete_model import ConcreteModel
 from .cutoff import check_fragment
@@ -333,15 +335,34 @@ def upper(t, prop, reads, deadline):
             return cert.Certificate(
                 "HOLDS", f"Trace keys bound distinct roots to {cap} creation sites"
             )
-        if cap is not None and count.threshold < cap and prop.precondition:
-            # Try one legal input first. In a duplicated rule the pre-match
-            # alone often exposes both objects, even for long routes. This
-            # shortcut can only refute. Success on one input proves nothing.
-            seed = next(cert._seeds(t.source_metamodel, prop.precondition, reads), None)
-            if seed is not None and cert._valid(t.source_metamodel, seed):
-                checked = cert._check(t, seed, prop)
-                if checked.status == "violated":
-                    return cert._witness(seed, checked)
+        pre = prop.precondition
+        guarded = pre and any(e.where_clause is not None for e in pre.elements)
+        if pre and (cap is not None or guarded):
+            # A complete pre-match can already expose duplicates. With an
+            # explicit input guard, try several valuations since the relaxed
+            # production query need not choose one that satisfies the guard.
+            # Only a replayed violation can terminate this probe.
+            seeds = cert._seeds(t.source_metamodel, pre, reads)
+            for seed in islice(seeds, 8 if guarded else 1):
+                if perf_counter() >= deadline:
+                    break
+                if cert._valid(t.source_metamodel, seed):
+                    checked = cert._check(t, seed, prop)
+                    if checked.status == "violated":
+                        return cert._witness(seed, checked)
+    q = prop.postcondition
+    if count.threshold == 0 or (q.links and q.trace_links):
+        reason, extra = absence.analyze(t, prop)
+        if reason:
+            return cert.Certificate("HOLDS", f"Static absence proof. {reason}")
+        if count.root is not None and any(x == count.root for x, _ in extra):
+            enriched = replace(q, trace_links=q.trace_links + extra)
+            cap = site_bound(t, replace(prop, postcondition=enriched))
+            if cap is not None and cap <= count.threshold:
+                return cert.Certificate(
+                    "HOLDS",
+                    f"Inferred traces bound distinct roots to {cap} creation sites",
+                )
     copies = count.threshold + 1
     if copies > MAX_COPIES:
         return cert.Certificate("UNKNOWN", "Too many witness copies")

@@ -1,0 +1,59 @@
+property OnlyTeachers "A professor shall have no recorded staff access to a course unless they teach it." {
+    precondition { any p : Professor any c : Course }
+    without { direct assignment : teaches -- p.c }
+    postcondition absent {
+        staff : StaffAccount
+        resource : Resource
+        grant : AccessRecord
+        log : accessLogs -- resource.grant
+        to : grantedTo -- grant.staff
+        staff <--trace-- p
+        resource <--trace-- c
+    }
+}
+
+property TwoKindsOfAccess "A locally taught course with a locally enrolled student shall have at least two distinct grants linked to accounts on its course resource." {
+    precondition {
+        any u : University
+        any d : Department
+        any p : Professor
+        any c : Course
+        any s : Student
+        direct group : depts -- u.d
+        direct faculty : members -- d.p
+        direct member : members -- d.s
+        direct course : courses -- d.c
+        direct instructor : teaches -- p.c
+        direct enrollment : enrolled -- s.c
+    }
+    postcondition atleast 2 entry {
+        resource : Resource
+        entry : AccessRecord
+        recipient : Account
+        log : accessLogs -- resource.entry
+        to : grantedTo -- entry.recipient
+        resource <--trace-- c
+    }
+}
+
+property OneLocalStudentGrant "For each local enrollment exactly one access record shall be logged on the course resource and linked to the student's account." {
+    precondition {
+        any u : University
+        any d : Department
+        any s : Student
+        any c : Course
+        direct group : depts -- u.d
+        direct member : members -- d.s
+        direct course : courses -- d.c
+        direct enrollment : enrolled -- s.c
+    }
+    postcondition exactly 1 grant {
+        account : StudentAccount
+        resource : Resource
+        grant : AccessRecord
+        log : accessLogs -- resource.grant
+        to : grantedTo -- grant.account
+        account <--trace-- s
+        resource <--trace-- c
+    }
+}

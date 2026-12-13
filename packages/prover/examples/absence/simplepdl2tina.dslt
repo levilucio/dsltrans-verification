@@ -1,0 +1,30 @@
+property WorkPlaces "Each work definition shall give rise to exactly two places." {
+    precondition { any w : WorkDefinition }
+    postcondition exactly 2 place { place : Place place <--trace-- w }
+}
+
+property WorkTransition "Each work definition shall have exactly one transition traced to it, even when it participates in a sequence." {
+    precondition { any w : WorkDefinition }
+    postcondition exactly 1 t { t : Transition t <--trace-- w }
+}
+
+property SequenceTransitions "A sequence between different work definitions shall itself contribute exactly two transitions." {
+    precondition {
+        any s : WorkSequence
+        any a : WorkDefinition
+        any b : WorkDefinition
+        direct first : predecessor -- s.a
+        direct next : successor -- s.b
+    }
+    postcondition exactly 2 t { t : Transition t <--trace-- s }
+}
+
+property NoSelfArc "A work definition sequenced to itself shall produce no arc for that sequence." {
+    precondition {
+        any s : WorkSequence
+        any w : WorkDefinition
+        direct first : predecessor -- s.w
+        direct next : successor -- s.w
+    }
+    postcondition absent { arc : Arc arc <--trace-- s }
+}
