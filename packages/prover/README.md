@@ -4,6 +4,8 @@ The prover checks positive graph contracts, counts of distinct target objects an
 
 The [absence experiment](examples/absence/README.md) compares static inference with the solver on 14 new requirements and five controls. It includes examples where counting per source object and counting per pair of endpoints give different answers.
 
+[From domain language to DSLTrans properties](docs/natural-language-requirements.md) uses two BPMN alternatives to explore how a Petri net expert can review a proposed translation requirement and spot gaps in its formalization.
+
 ## Directory Structure
 
 - **`docs/`**: Documentation and formal theory.
