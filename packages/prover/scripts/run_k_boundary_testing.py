@@ -14,7 +14,7 @@ from typing import NamedTuple, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from dsltrans.cutoff import compute_cutoff_bound_detailed, compute_per_class_slot_bounds_fixed_point
+from dsltrans.cutoff import compute_search_budget_detailed, compute_per_class_slot_bounds_fixed_point
 from dsltrans.parser import parse_dsltrans_file
 from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier
 import dsltrans.smt_direct as smt_direct
@@ -42,7 +42,7 @@ CASES = [
         spec_name="fsm2petrinet_concrete.dslt",
         property_name="SMHasTwoNets_ShouldFail",
         expect_violated=True,
-        note="Negative diagnostic expected to require the theorem-facing per-class cutoff to witness duplication.",
+        note="Negative diagnostic expected to require the heuristic per-class cutoff to witness duplication.",
         concrete_family="fsm_sm",
     ),
     BoundaryCase(
@@ -67,7 +67,7 @@ CASES = [
         spec_name="bpmn2petri_concrete.dslt",
         property_name="StartEventHasTwoPlaces",
         expect_violated=True,
-        note="Canonical negative BPMN property with a very small theorem-facing cutoff.",
+        note="Canonical negative BPMN property with a very small heuristic cutoff.",
         concrete_family="bpmn_start",
     ),
     BoundaryCase(
@@ -207,7 +207,7 @@ def _load_case(case: BoundaryCase, dependency_mode: str) -> dict:
     if prop is None:
         raise ValueError(f"Property {case.property_name} not found in {case.spec_name}")
     transformation = spec.transformations[0]
-    details = compute_cutoff_bound_detailed(
+    details = compute_search_budget_detailed(
         transformation,
         prop,
         use_reduced_k=True,
@@ -581,7 +581,7 @@ def compute_formula_survey(example_paths: list[Path], dependency_mode: str) -> d
         transformation = spec.transformations[0]
         for prop in spec.properties:
             try:
-                details = compute_cutoff_bound_detailed(
+                details = compute_search_budget_detailed(
                     transformation,
                     prop,
                     use_reduced_k=True,
@@ -777,7 +777,7 @@ def write_results(
                 f"- Spec: `{case.spec_name}`",
                 f"- Expected base behavior: {'VIOLATED' if case.expect_violated else 'HOLDS'}",
                 f"- Note: {case.note}",
-                f"- Reduced cutoff detail: `K={details.bound}`, `c={details.c}`, `m={details.m}`, `p={details.p}`, `d={details.d}`, `a={details.a}`, `r={details.r}`",
+                f"- Search budget detail: `K={details.bound}`, `c={details.c}`, `m={details.m}`, `p={details.p}`, `d={details.d}`, `a={details.a}`, `r={details.r}`",
                 f"- Formula values: `coarse={bound_coarse}`, `sharp={bound_sharp}`, `sharp2={bound_sharp2}`, `tight={bound_tight}`",
                 f"- Dominant formula signature: `{item.get('formula_signature', '-')}`",
                 f"- Base source bounds: `{_format_bounds(item['src_bounds'])}`",

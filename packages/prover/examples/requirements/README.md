@@ -13,7 +13,7 @@ The 24 statements are proposed requirements written for these examples. They are
 
 | Outcome | Cases | Interpretation |
 | --- | --- | --- |
-| Complete HOLDS | D00, D02, D03, U01, U02 | Within the default cutoff profile |
+| Complete HOLDS | D00, D02, D03, U01, U02 | Stable projection verified |
 | Bounded HOLDS | D01, D04–D09, D11–D12, U03–U08, U10–U11 | No counterexample within the computed per-class bounds |
 | VIOLATED | D10, U09 | Concrete execution reproduces both failures. D10 is in the cutoff profile, U09 is outside it |
 
@@ -51,7 +51,7 @@ PYTHONPATH=src python -m pytest -q tests/
 
 The runner regenerates all four files in memory and compares them with this directory. Use `--write` to update the fixtures intentionally. A missing pre-match, symbolic disagreement, unknown result or changed fixture fails the run. The symbolic checks use Z3 4.13.0.0, a 10 s solver timeout, strict per-class mode and trace/attribute-aware dependencies. The timeout applies to solver calls. Formula construction is separate.
 
-### Timings against d4959a5
+### Historical timings for ace8e78 against d4959a5
 
 Single-process direct verification, median of three fresh Python 3.12 processes per version, timed around `verify_property` after parsing the same generated deployment file. Both versions use the runner configuration. Results and bounds were identical for the following bounded checks. Timings depend on the machine.
 
@@ -63,11 +63,15 @@ Single-process direct verification, median of three fresh Python 3.12 processes 
 
 D12 took about 1.02 s in two updated runs. No baseline ratio is claimed for D12. Rule encoding accounted for about 0.75 s and Z3 checking for 0.02–0.03 s. The next performance target is avoiding repeated construction of rule bindings and backward-link choices.
 
-### Regression checks
+### Historical regression checks at ace8e78
 
 The Python bridge processed 443 properties across persons, class2relational, bpmn2petri, mega_stress_78rules_100props and ultra_stress_200rules_300props. A single wall-clock comparison including process startup took 46.63 s before, 34.43 s after with one worker and 16.50 s with three. These are indicative local totals. Both updated worker counts agreed on verdicts and completeness.
 
 The inheritance fix changes one verdict in that campaign and one in a separate direct cutoff run of 240 properties. Both changed from VIOLATED to HOLDS. The tests replay concrete witnesses and compare the pruned and full flattened transformations with target optimization enabled and disabled.
 
-- **Diag_DataTypeExistsSchemaExists_ShouldFail** requires a rooted package that already triggers schema creation. The historical diagnostic name is misleading. The hybrid result remains marked incomplete. The direct checks of the flattened transformation report complete HOLDS.
+- **Diag_DataTypeExistsSchemaExists_ShouldFail** requires a rooted package that already triggers schema creation. The historical diagnostic name is misleading. At ace8e78 the hybrid result was marked incomplete. The direct checks of the flattened transformation report complete HOLDS.
 - **ProfCourseElementsExist** requires a staff account and course resource in different department contexts. Separate rules produce them. Earlier pruning could discard all rules when no individual rule matched the entire graph.
+
+### Cutoff repair compared with ace8e78
+
+The same 443 bridge verdicts were reproduced with three workers (237 HOLDS, 206 VIOLATED). The schema diagnostic now has an independent positive proof. Total wall time including startup was 24.56 s, up from 16.50 s in the earlier local run. These are single measurements. In a separate, overlapping direct run of 240 properties, the schema diagnostic changed from VIOLATED to HOLDS. The final direct counts were 149 HOLDS and 91 VIOLATED. Neither campaign returned UNKNOWN. The 24 requirements retained their verdicts. The coverage matrix now reports a certified total source bound where available, separately from the SMT capacity.

@@ -1,8 +1,8 @@
 """
-Cutoff theorem support for DSLTrans verification.
+Certified source bounds and heuristic SMT search budgets.
 
 - Fragment checker: F-LNR (transformations) and G-BPP (properties).
-- Property-specific cutoff bound: K = c·(m+p)·d·(a+1) with minimal K via relevant rules/classes.
+- Only compute_cutoff_bound returns a certified source bound. Search budgets do not certify verdicts.
 - R3 (stratified rules) is assumed via DSLTrans semantics and is not enforced by the checker.
 """
 from __future__ import annotations
@@ -894,8 +894,8 @@ def _compute_rule_dependencies_trace_attr_aware(
 
 @dataclass
 class CutoffBoundDetails:
-    """Detailed result of cutoff bound computation."""
-    bound: int
+    """Only bound is certified in the cutoff API. The components are historical estimates."""
+    bound: int | None
     c: int
     m: int
     p: int
@@ -1360,7 +1360,7 @@ def compute_per_class_slot_bounds_fixed_point(
     relevant_tgt_classes: Optional[set[str]] = None,
 ) -> tuple[dict[str, int], dict[str, int]]:
     """
-    Compute theorem-aligned per-class slot bounds.
+    Compute per-class search budgets. These are not completeness bounds.
 
     The fixed-point follows the strengthened cutoff theory:
     - source seed counts from the property precondition,
@@ -1581,7 +1581,20 @@ def compute_dependency_graph(
     raise ValueError(f"Unknown dependency_mode: {dependency_mode}")
 
 
-def compute_cutoff_bound(
+def compute_cutoff_bound(transformation, property, *args, **kwargs) -> int | None:
+    """Certified total source size, or None. Legacy sizing options cannot weaken it."""
+    from .stability import certified_source_bound
+    return certified_source_bound(transformation, property)
+
+
+def compute_cutoff_bound_detailed(transformation, property, *args, **kwargs):
+    """Preserve diagnostics but replace the unsafe minimum with the source bound."""
+    details = compute_search_budget_detailed(transformation, property, *args, **kwargs)
+    details.bound = compute_cutoff_bound(transformation, property)
+    return details
+
+
+def compute_search_budget(
     transformation: Transformation,
     property: Property,
     use_reduced_k: bool = True,
@@ -1590,18 +1603,8 @@ def compute_cutoff_bound(
     ignore_containment_for_arity: bool = False,
     use_path_aware_depth: bool = False,
 ) -> int:
-    """
-    Compute property-specific cutoff K.
-
-    When use_reduced_k=True (default): K = min(coarse, sharp, sharp2, tight) for smaller
-    bounds. When use_reduced_k=False: K = bound_coarse (Theorem 4.9) for
-    conservative soundness checks.
-
-    `use_path_aware_depth=True` enables a property-path-aware depth heuristic for `d`
-    (precondition-seed -> postcondition-anchor dependency paths). Keep this disabled
-    for strict theorem-style cutoff calculations.
-    """
-    details = compute_cutoff_bound_detailed(
+    """Legacy sizing estimate. Never use as a completeness certificate."""
+    details = compute_search_budget_detailed(
         transformation,
         property,
         use_reduced_k=use_reduced_k,
@@ -1613,7 +1616,7 @@ def compute_cutoff_bound(
     return details.bound
 
 
-def compute_cutoff_bound_detailed(
+def compute_search_budget_detailed(
     transformation: Transformation,
     property: Property,
     use_reduced_k: bool = True,
@@ -1623,7 +1626,7 @@ def compute_cutoff_bound_detailed(
     use_path_aware_depth: bool = False,
 ) -> CutoffBoundDetails:
     """
-    Compute cutoff bound with full breakdown.
+    Compute the historical search estimate with full breakdown.
 
     - Relevant rules: backward from postcondition types.
     - Relevant classes: property pre/post types + match/apply types of relevant rules.

@@ -1,11 +1,11 @@
 # DSLTrans Symbolic Execution Prover
 
-This repository contains the essential artifacts for the symbolic and concrete execution of DSLTrans model transformations. It is a self-contained extraction of the core formal verification engine, focusing on the mathematically grounded bounded model checking approach (the "Cutoff Theorem").
+The prover checks positive graph contracts over DSLTrans transformations. See the [proposed mathematical correction](docs/cutoff-repair.pdf) and its [LaTeX source](docs/cutoff-repair.tex). This note supersedes the earlier unrestricted cutoff and layer-deletion arguments for unique backward resolution.
 
 ## Directory Structure
 
 - **`docs/`**: Documentation and formal theory.
-  - **`theory/`**: Mathematical foundations, including the Cutoff Theorem explanation (`cutoff_explanation.tex`), fragment monotonicity, and limitations.
+  - **`theory/`**: Historical mathematical background, including the earlier Cutoff Theorem explanation (`cutoff_explanation.tex`), fragment monotonicity, and limitations.
   - **`evaluation/`**: Results from cross-validation, stress testing, mutation testing, and correctness assessments.
 - **`src/dsltrans/`**: The core implementation of the DSLTrans engine.
   - `smt_direct.py`: The direct SMT-based property prover.
@@ -16,11 +16,21 @@ This repository contains the essential artifacts for the symbolic and concrete e
 - **`scripts/`**: Runners for stress tests, cross-validation, and CEGAR loops.
 - **`examples/`**: Canonical DSLTrans specifications used for evaluation (e.g., `class2relational`, `persons`, `uml2java`).
 
-## Key Concepts
+## Interpreting a result
 
-The prover verifies properties of the form `Precondition => Postcondition` over model transformations. For the supported positive existence/traceability fragment, it uses a **Cutoff Theorem** to guarantee completeness: if no counterexample is found within the theorem-valid bound `K`, the property holds for all possible input models of any size.
+Adding source objects can introduce a second backward candidate and disable a firing. In [the regression family](tests/test_cutoff_repair.py), the old search budget is 12. The smallest violating input contains one A and 16 B objects, one for each distinct tag. Every lookup then has two candidates and no Y is produced.
 
-The verification targets a specific fragment of DSLTrans (F-LNR) and bounded positive/traceability properties (G-BPP) to ensure decidability and tractability. Heuristic runs that use capped cutoffs, per-class type bounds, or stress/evaluation scripts should be read as bounded empirical evidence unless they explicitly report theorem-complete status.
+For an eligible positive property in proof mode, the final checker uses the full transformation of the selected proof specification, independently of SMT slicing and slot allocation.
+
+- **HOLDS** requires a joint positive witness for each possible pre-match. The checker enumerates concrete types and observed values, retains rules whose effects persist under input extensions and considers every earlier producer when checking uniqueness. It branches over shared and fresh mandatory neighbours when the initial witness is insufficient.
+- **VIOLATED** requires concrete execution on a legal source, with no bound on target slots. One replayed counterexample is conclusive even without a global cutoff.
+- **UNKNOWN** means that neither conclusion was established. The checker limits source cases and finite valuations to 4,096, expansions to 64 nodes and estimated rule binding tuples to 100,000 per execution. The solver timeout is separate.
+
+The proof assumes local, total expressions, typed graphs with association multiplicities and single-parent acyclic containment, and no additional global input constraints. Transfer from an abstract proof specification to a concrete domain requires a separate argument. With `use_cutoff=False` or outside the default fragment (including patterns over five nodes on either side), direct results are bounded and `is_complete=False`.
+
+## API change
+
+`compute_cutoff_bound` and `compute_cutoff_bound_detailed(...).bound` return a total source bound only for a stable transformation with acyclic reachable mandatory dependencies. Otherwise they return `None`. A local proof can still succeed. Use `compute_search_budget` and `compute_search_budget_detailed` for the previous sizing estimates. The legacy `strict_theorem` setting selects a search profile only. In the hybrid response, `candidate` and `search_budget` describe search, while `result`, `is_complete` and `K` describe validation.
 
 ## Running the Prover
 
@@ -41,10 +51,6 @@ To run the test suite:
 ```bash
 PYTHONPATH=src pytest tests/
 ```
-
-## Current Focus
-
-The current focus is on keeping the theory, implementation, and evaluation artifacts aligned: theorem-backed claims should be stated only for theorem-valid runs in the positive/traceability fragment, while heuristic or capped runs should be reported explicitly as incomplete evidence.
 
 ## Target allocation and worker reuse
 

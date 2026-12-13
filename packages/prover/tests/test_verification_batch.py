@@ -49,5 +49,7 @@ def test_bridge_batch(stream):
     assert len(rows) == 29
     assert sum(row["result"] == "HOLDS" for row in rows) == 24
     assert sum(row["result"] == "VIOLATED" for row in rows) == 5
-    incomplete = [(row["property"], row["result"]) for row in rows if not row["is_complete"]]
-    assert incomplete == [("Diag_DataTypeExistsSchemaExists_ShouldFail", "HOLDS")]
+    assert all(row["is_complete"] for row in rows)
+    diag = next(row for row in rows if row["property"] == "Diag_DataTypeExistsSchemaExists_ShouldFail")
+    assert diag["result"] == "HOLDS" and "Stable projection" in diag["message"]
+    assert diag["K"] is None  # Local proof, no global bound for this transformation.

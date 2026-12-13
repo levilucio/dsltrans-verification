@@ -175,7 +175,9 @@ def _compute_apply_mapping(
     for bl in rule.backward_links:
         bl_by_apply.setdefault(bl.apply_element, []).append(bl.match_element)
 
-    for ae in rule.apply_elements:
+    # Resolve the full backward key before allocating any fresh node.
+    # Otherwise a failed match can leave orphan objects in the target.
+    for ae in sorted(rule.apply_elements, key=lambda a: a.id not in bl_by_apply):
         if ae.id in bl_by_apply:
             key = (rule.name, str(ae.id), ordered_match_ids)
             existing = created_key_to_node.get(key)

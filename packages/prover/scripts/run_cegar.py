@@ -6,7 +6,7 @@ Runs property verification for any DSLTrans transformation spec from
 `examples/` and writes a markdown report under `docs/`.
 
 Core flow:
-- minimal satisfying fragment + cutoff K
+- minimal satisfying fragment and search budget
 - optional strategy selection (strict/path-depth/relaxed)
 - CEGAR-style refinement for VIOLATED on minimal fragment
 - optional baseline fallback when needed
@@ -34,10 +34,11 @@ from dsltrans.cutoff import (
     get_relevant_rules,
     layer_indices_for_rules,
     minimal_satisfying_layer_indices,
-    compute_cutoff_bound,
-    compute_cutoff_bound_detailed,
+    compute_search_budget,
+    compute_search_budget_detailed,
 )
-from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier
+from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier, validate_candidate
+from dsltrans.cutoff import compute_cutoff_bound
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 DOCS_DIR = Path(__file__).resolve().parent / "docs" / "05_evaluation_and_results" / "case_studies"
@@ -309,7 +310,7 @@ def _cegar_confirm_violated(
             return current_res, current_layers, current_k, "stuck_no_layer_growth"
 
         refined_frag = build_fragment(full_trans, next_layers)
-        next_k = compute_cutoff_bound(
+        next_k = compute_search_budget(
             refined_frag,
             prop,
             use_reduced_k=True,
@@ -319,7 +320,7 @@ def _cegar_confirm_violated(
             return current_res, current_layers, current_k, "refined_k_too_large"
 
         print(
-            f"VIOLATED; CEGAR refine K={next_k} layers {next_layers} (+{len(matching_omitted)} rules) ... ",
+            f"VIOLATED; CEGAR refine budget={next_k} layers {next_layers} (+{len(matching_omitted)} rules) ... ",
             end="",
             file=sys.stderr,  # Keep the web bridge JSON stream parseable.
             flush=True,
@@ -345,7 +346,7 @@ def _compute_best_strategy_for_property(full_trans, prop, dependency_mode: str, 
     min_layers = minimal_satisfying_layer_indices(full_trans, prop)
     min_frag = build_fragment(full_trans, min_layers)
     # Baseline layers from trace_attr_aware relevant rules (match K table)
-    details_full = compute_cutoff_bound_detailed(
+    details_full = compute_search_budget_detailed(
         full_trans,
         prop,
         use_reduced_k=True,
@@ -355,7 +356,7 @@ def _compute_best_strategy_for_property(full_trans, prop, dependency_mode: str, 
     baseline_frag = build_fragment(full_trans, baseline_layers)
 
     def k_min(use_path: bool, use_relaxed: bool):
-        d = compute_cutoff_bound_detailed(
+        d = compute_search_budget_detailed(
             min_frag,
             prop,
             use_reduced_k=True,
@@ -366,7 +367,7 @@ def _compute_best_strategy_for_property(full_trans, prop, dependency_mode: str, 
         return d.bound
 
     def k_baseline(use_path: bool, use_relaxed: bool):
-        d = compute_cutoff_bound_detailed(
+        d = compute_search_budget_detailed(
             baseline_frag,
             prop,
             use_reduced_k=True,
@@ -465,14 +466,14 @@ def run_proof(
             out = _compute_best_strategy_for_property(full_trans, abstract_prop, dependency_mode, max_k)
             best_k, best_strategy, best_relaxed, min_frag, min_layers, baseline_frag, baseline_layers, k_baseline = out
             if best_k is None:
-                print(f"  {display_spec} / {prop.name}: min K >= {max_k} (skip)", flush=True)
+                print(f"  {display_spec} / {prop.name}: minimum search budget >= {max_k} (skip)", flush=True)
                 continue
             candidates.append((spec_for_prop, abstract_prop, best_k, best_strategy, best_relaxed, min_frag, min_layers, baseline_frag, baseline_layers, k_baseline))
         candidates.sort(key=lambda x: (x[2], x[1].name))
         all_rows = []
         for spec_for_prop, prop, best_k, strategy, use_relaxed, min_frag, min_layers, baseline_frag, baseline_layers, k_baseline in candidates:
             full_trans = spec_for_prop.transformations[0]
-            print(f"  {display_spec} / {prop.name} (K={best_k} {strategy}) ... ", end="", flush=True)
+            print(f"  {display_spec} / {prop.name} (budget={best_k} {strategy}) ... ", end="", flush=True)
             res, used_strict_confirm, _ = _verify_with_fragment_isolated(
                 spec=spec_for_prop,
                 prop=prop,
@@ -512,7 +513,7 @@ def run_proof(
                 )
                 final_k = refined_k
                 if cegar_status in ("baseline_reached", "refined_k_too_large") and res.result.name == "VIOLATED":
-                    print(f"VIOLATED; fallback K={k_baseline} ... ", end="", flush=True)
+                    print(f"VIOLATED; fallback budget={k_baseline} ... ", end="", flush=True)
                     res, used_strict_confirm, _ = _verify_with_fragment_isolated(
                         spec=spec_for_prop,
                         prop=prop,
@@ -524,20 +525,16 @@ def run_proof(
                         strict_per_class_bounds=strict_per_class_bounds,
                     )
                     final_k = k_baseline
-            # VIOLATED with a counterexample is a definitive verdict; HOLDS is complete only when strict.
-            is_complete = (
-                res.result.name == "VIOLATED"
-                or ((not use_relaxed) and (not per_class_heuristic_confirm or used_strict_confirm))
-            )
+            res = validate_candidate(full_trans, prop, res, compute_cutoff_bound(full_trans, prop))
             row = {
                 "spec": display_spec,
                 "property": prop.name,
-                "K": final_k,
+                "K": res.cutoff_K, "search_budget": final_k,
                 "strategy": strategy,
                 "bound_used": res.bound_used,
                 "result": res.result.name,
                 "time_ms": round(res.time_ms, 1),
-                "is_complete": is_complete,
+                "is_complete": res.is_complete, "message": res.message,
                 "experimental": False,
             }
             all_rows.append(row)
@@ -573,12 +570,12 @@ def run_proof(
             continue
         min_layers = minimal_satisfying_layer_indices(full_trans, abstract_prop)
         min_frag = build_fragment(full_trans, min_layers)
-        K_min = compute_cutoff_bound(min_frag, abstract_prop, use_reduced_k=True, dependency_mode=dependency_mode)
+        K_min = compute_search_budget(min_frag, abstract_prop, use_reduced_k=True, dependency_mode=dependency_mode)
         if smoke and K_min >= max_k:
-            print(f"  {display_spec} / {prop.name}: K={K_min} >= {max_k} (skip)", flush=True)
+            print(f"  {display_spec} / {prop.name}: budget={K_min} >= {max_k} (skip)", flush=True)
             continue
         baseline_layers = layer_indices_for_rules(full_trans, get_relevant_rules(full_trans, abstract_prop))
-        print(f"  {display_spec} / {prop.name} (K={K_min} layers {min_layers}) ... ", end="", flush=True)
+        print(f"  {display_spec} / {prop.name} (budget={K_min} layers {min_layers}) ... ", end="", flush=True)
         res, used_strict_confirm, _ = _verify_with_fragment_isolated(
             spec=spec_for_prop,
             prop=abstract_prop,
@@ -596,7 +593,7 @@ def run_proof(
                 and ("_ShouldFail" not in prop.name or confirm_shouldfail)
             ):
                 baseline_frag = build_fragment(full_trans, baseline_layers)
-                K_base = compute_cutoff_bound(
+                K_base = compute_search_budget(
                     baseline_frag,
                     abstract_prop,
                     use_reduced_k=True,
@@ -620,7 +617,7 @@ def run_proof(
                 K_min = refined_k
                 if cegar_status in ("baseline_reached", "refined_k_too_large") and res.result.name == "VIOLATED":
                     if K_base <= MAX_FALLBACK_K:
-                        print(f"VIOLATED; fallback K={K_base} ... ", end="", flush=True)
+                        print(f"VIOLATED; fallback budget={K_base} ... ", end="", flush=True)
                         res, used_strict_confirm, _ = _verify_with_fragment_isolated(
                             spec=spec_for_prop,
                             prop=abstract_prop,
@@ -632,21 +629,16 @@ def run_proof(
                         )
                         K_min = K_base
                     else:
-                        print(f"VIOLATED (baseline K={K_base} skipped) ", end="", flush=True)
-        # VIOLATED with a counterexample is a definitive verdict; HOLDS is complete when strict confirm used or no per-class heuristic.
-        is_complete = (
-            res.result.name == "VIOLATED"
-            or (not per_class_heuristic_confirm)
-            or used_strict_confirm
-        )
+                        print(f"VIOLATED (baseline budget={K_base} skipped) ", end="", flush=True)
+        res = validate_candidate(full_trans, abstract_prop, res, compute_cutoff_bound(full_trans, abstract_prop))
         row = {
             "spec": display_spec,
             "property": prop.name,
-            "K": K_min,
+            "K": res.cutoff_K, "search_budget": K_min,
             "bound_used": res.bound_used,
             "result": res.result.name,
             "time_ms": round(res.time_ms, 1),
-            "is_complete": is_complete,
+            "is_complete": res.is_complete, "message": res.message,
             "experimental": False,
         }
         all_rows.append(row)
@@ -691,8 +683,8 @@ def write_results_md(
 
     if use_all_strategies:
         header_note = (
-            f"**K computation:** best of strict / path-depth / relaxed per property, "
-            f"`dependency_mode={dependency_mode}`. Only properties with best K < {max_k}. Fallback to baseline when minimal yields VIOLATED (up to K ≤ {MAX_FALLBACK_K})."
+            f"**SMT sizing:** best of strict / path-depth / relaxed per property, "
+            f"`dependency_mode={dependency_mode}`. Only properties with best search budget < {max_k}. Fallback to baseline when minimal yields VIOLATED (up to search budget ≤ {MAX_FALLBACK_K})."
             + (" **Confirm _ShouldFail:** baseline fallback also run for _ShouldFail properties." if confirm_shouldfail else " _ShouldFail properties do not fall back (use `--confirm-shouldfail` to confirm).")
         )
         if per_class_heuristic_confirm:
@@ -700,18 +692,18 @@ def write_results_md(
             if strict_per_class_bounds:
                 header_note += " Strict confirm uses per-class bounds."
             else:
-                header_note += " Strict confirm uses global K (theorem-complete)."
+                header_note += " Second pass uses a uniform search budget."
         table_header = "| Spec | Property | K | Strategy | Bound used | Result | Time (ms) | Complete |"
         table_sep = "|------|----------|---|----------|------------|--------|-----------|----------|"
     else:
         if smoke:
-            fallback_note = f"**Smoke run:** only properties with K < {max_k}; no fallback to baseline when VIOLATED."
+            fallback_note = f"**Smoke run:** only properties with search budget < {max_k}; no fallback to baseline when VIOLATED."
         else:
             fallback_note = (
-                "Fallback to baseline fragment when minimal yields VIOLATED (up to K ≤ 250)."
+                "Fallback to baseline fragment when minimal yields VIOLATED (up to search budget ≤ 250)."
                 + (" **Confirm _ShouldFail:** baseline fallback also for _ShouldFail." if confirm_shouldfail else " _ShouldFail: no fallback (use `--confirm-shouldfail` to confirm).")
             )
-        header_note = f"**K computation:** minimal fragment + `dependency_mode={dependency_mode}`. {fallback_note}"
+        header_note = f"**SMT sizing:** minimal fragment + `dependency_mode={dependency_mode}`. {fallback_note}"
         table_header = "| Spec | Property | K | Bound used | Result | Time (ms) | Complete |"
         table_sep = "|------|----------|---|------------|--------|-----------|----------|"
 
@@ -770,23 +762,19 @@ def write_results_md(
         "",
         "## Level of correctness achieved",
         "",
-        "The property proof establishes the following for this transformation fragment:",
+        "K is the certified total source bound when available. Bound used is SMT capacity.",
+        "A complete HOLDS requires a stable projection proof. A VIOLATED result requires replay on a valid input.",
+        "UNKNOWN means the checker could establish neither conclusion within its supported scope and budgets.",
         "",
-        "- **Structural correctness:** Core mapping properties proved **HOLDS** at computed K indicate expected target structure is preserved for the fragment.",
-        "- **Attribute-aware correctness:** Attribute-constrained properties use the same K/tactic pipeline; HOLDS indicates consistency between encoding and intended semantics.",
-        "- **Negative checks:** `_ShouldFail` properties that report **VIOLATED** confirm invalid postconditions are correctly rejected by the transformation+encoding.",
-        "- **Limitations:** UNKNOWN results indicate timeout or solver resource limits at the chosen K; they do not disprove the property. Fallback to a larger fragment/K was applied when minimal fragment yielded VIOLATED to reduce spurious counterexamples.",
-        "- **Complete column:** True indicates a definitive verdict—for **HOLDS**, verification was theorem-complete at the bound; for **VIOLATED**, a concrete counterexample was found.",
-        "",
-        "## Suspicious results (attribute-based K or encoding)",
+        "## Diagnostic expectations and inconclusive results",
         "",
     ])
     if should_fail_holds:
-        lines.append("- **HOLDS on _ShouldFail:** A property expected to fail reported HOLDS. This may indicate an unsound K, missing dependency/trace coverage, or an encoding issue.")
+        lines.append("- **HOLDS on _ShouldFail:** A property expected to fail reported HOLDS. Check the diagnostic expectation and the proof assumptions.")
     else:
         lines.append("- None: all _ShouldFail properties that were decided reported VIOLATED or UNKNOWN.")
     if unknown > 0:
-        lines.append(f"- **UNKNOWN ({unknown}):** Inconclusive due to timeout or solver limit. Re-run with longer timeout or inspect K for those properties.")
+        lines.append(f"- **UNKNOWN ({unknown}):** Inspect the certificate assumptions and search limits for these properties.")
     if per_property_concrete_spec_name:
         concrete_name = Path(per_property_concrete_spec_name).name
         if use_all_strategies:
@@ -813,8 +801,8 @@ def write_results_md(
         "## Configurability",
         "",
         "- **`--confirm-shouldfail`:** By default, properties whose name contains `_ShouldFail` do *not* run baseline fallback when minimal fragment yields VIOLATED (expected result; saves time). Use this flag to run baseline confirmation for _ShouldFail as well: if minimal says VIOLATED but baseline says HOLDS at higher K, that indicates a potential transformation or property issue and is worth investigating.",
-        "- **`--per-class-heuristic-confirm`:** Two-phase mode: fast per-class pass first, then confirm HOLDS with a strict pass. VIOLATED from the first pass is already sound.",
-        "- **`--strict-per-class-bounds`:** When used with `--per-class-heuristic-confirm`, the strict confirm pass also uses per-class bounds. Without this flag, strict pass uses global K.",
+        "- **`--per-class-heuristic-confirm`:** Two-phase mode: fast per-class pass first, then confirm HOLDS with a strict pass. Violations require a valid full replay.",
+        "- **`--strict-per-class-bounds`:** When used with `--per-class-heuristic-confirm`, the strict confirm pass also uses per-class bounds. Without this flag, strict pass uses a uniform search budget.",
         "",
         "## How to regenerate",
         "",
@@ -836,7 +824,7 @@ def main() -> int:
         "--dependency-mode",
         choices=["legacy", "trace_aware", "trace_attr_aware"],
         default="trace_attr_aware",
-        help="K computation mode",
+        help="Search budget computation mode",
     )
     parser.add_argument(
         "--spec",
@@ -859,19 +847,19 @@ def main() -> int:
     parser.add_argument(
         "--smoke",
         action="store_true",
-        help="Smoke test: only properties with K < max_k; no fallback to baseline when VIOLATED.",
+        help="Smoke test: only properties with search budget < max_k; no fallback to baseline when VIOLATED.",
     )
     parser.add_argument(
         "--max-k",
         type=int,
         default=90,
         metavar="N",
-        help="In smoke mode or --all-strategies, only run properties with K < N (default 90; use 100 for all strategies).",
+        help="In smoke mode or --all-strategies, only run properties with search budget < N (default 90; use 100 for all strategies).",
     )
     parser.add_argument(
         "--all-strategies",
         action="store_true",
-        help="Use best of strict / path-depth / relaxed per property; run only properties with best K < max-k, sorted by K ascending.",
+        help="Use best of strict / path-depth / relaxed per property; run only properties below the search budget limit, sorted by budget.",
     )
     parser.add_argument(
         "--confirm-shouldfail",

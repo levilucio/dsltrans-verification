@@ -44,17 +44,14 @@ from .model import (
 from .parser import ParsedSpec
 from .cutoff import (
     check_fragment,
+    compute_search_budget,
     compute_cutoff_bound,
     get_relevant_rules,
     _relevant_rules_trace_aware,
     _relevant_rules_trace_attr_aware,
     compute_per_class_slot_bounds_fixed_point,
 )
-from .cutoff import (
-    _property_attr_summary,
-    _rule_attr_summary,
-    _merge_constraint_compat,
-)
+from .certificates import certify
 from .inheritance_flattening import (
     flatten_spec_for_property,
     lift_counterexample,
@@ -582,12 +579,8 @@ def _compute_per_class_type_bounds(
     """
     Compute per-class bounds for source/target classes.
 
-    The current implementation uses the fixed-point profile aligned with the
-    theorem document: source precondition seeds + mandatory source closure,
-    followed by target production counts + mandatory target closure, all capped
-    by the global cutoff bound. ``analysis_mode`` is currently kept only for
-    backward-compatible API compatibility; both ``"simple"`` and
-    ``"fixed_point"`` dispatch to the same theorem-aligned calculation.
+    These capped counts guide exploration only. The original, unsliced
+    property is checked independently before any complete verdict.
     """
     relevant_rule_ids: Set[RuleId]
     if relevant_rules is None:
@@ -618,7 +611,7 @@ class SMTDirectConfig:
     # Bound on number of elements per type (fallback when cutoff not used)
     bound: int = 5
 
-    # Use cutoff theorem: when (T, P) is in F-LNR × G-BPP, use property-specific K as bound
+    # Request independent validation for fragment-eligible properties.
     use_cutoff: bool = True
 
     # Cap on cutoff bound for tractability (None = no cap)
@@ -682,7 +675,7 @@ class SMTDirectConfig:
     # target nodes/links. This is an exact refinement loop for Z3 backends.
     lazy_target_world_refinement: bool = True
 
-    # Per-class mode: use theorem-aligned source/target class bounds to shrink
+    # Per-class mode: use estimated source/target slot counts to shrink
     # formulas instead of a uniform global K per class.
     use_per_class_type_bounds: bool = False
 
@@ -692,11 +685,7 @@ class SMTDirectConfig:
     #   target mandatory closure.
     per_class_bounds_analysis: str = "simple"
 
-    # Completeness policy for per-class bounds:
-    # - "aggressive_optimized": keep current behavior and report incomplete
-    #   even though formulas are reduced aggressively.
-    # - "strict_theorem": treat the theorem-aligned fixed-point per-class bounds
-    #   as completeness-preserving when all other cutoff conditions hold.
+    # Legacy search profile names. Neither profile constitutes a proof.
     per_class_bound_mode: str = "aggressive_optimized"
 
     # Heuristic mode: relax source containment participation constraints to
@@ -786,7 +775,7 @@ class PropertyVerificationResult:
     time_ms: float
     counterexample: Optional[dict] = None
     message: str = ""
-    # Cutoff: when True, verification at bound_used is complete for all model sizes
+    # A decisive proof or replay, independent of SMT slot capacities.
     is_complete: bool = False
     bound_used: int = 0
     cutoff_K: Optional[int] = None
@@ -1855,7 +1844,7 @@ class SMTRuleEncoder:
                             continue
                         for tgt_idx, tgt_cond in tgt_cases:
                             if tgt_idx < len(rel[0]):
-                                link_justification = z3.And(src_cond, tgt_cond)
+                                link_justification = z3.And(fires_var, src_cond, tgt_cond)
                                 self._register_target_link_justifier(
                                     assoc_name,
                                     src_idx,
@@ -2021,111 +2010,6 @@ class SMTPropertyEncoder:
         self.canonical_pre_bindings = canonical_pre_bindings
         self.use_symmetry_breaking = use_symmetry_breaking
         self.last_encoding_stats = PropertyEncodingStats()
-
-    def _get_obligation_rule(self, prop: Property):
-        """
-        If the property precondition matches a single rule that must fire when pre holds
-        (same structure, constraint-compatible, produces postcondition), return that rule.
-        Used to avoid spurious counterexamples where the solver finds a short execution
-        that omits the rule (e.g. abstract class + discriminator table).
-        """
-        pre = prop.precondition
-        post = prop.postcondition
-        if not pre or not pre.elements:
-            return None
-        pre_name_to_type = {me.name: str(me.class_type) for me in pre.elements}
-        pre_by_id = {me.id: me for me in pre.elements}
-        post_by_id = {ae.id: ae for ae in post.elements}
-        pre_link_sig = {
-            (str(link.assoc_type), pre_by_id[link.source].name, pre_by_id[link.target].name, str(link.kind))
-            for link in pre.links
-            if link.source in pre_by_id and link.target in pre_by_id
-        }
-        prop_attr = _property_attr_summary(prop)
-        trans = self.rules.transformation
-        candidates = []
-        for rule in trans.all_rules:
-            # Rules that reuse prior targets through backward links are not safe
-            # obligation rules: their firing depends on earlier trace producers
-            # that may be absent in mutated executions even when the property
-            # precondition holds.
-            if rule.backward_links:
-                continue
-            rule_name_to_type = {me.name: str(me.class_type) for me in rule.match_elements}
-            if rule_name_to_type != pre_name_to_type:
-                continue
-            rule_match_sig = {
-                (str(link.assoc_type), rule.match_element_by_id[link.source].name, rule.match_element_by_id[link.target].name, str(link.kind))
-                for link in rule.match_links
-                if link.source in rule.match_element_by_id and link.target in rule.match_element_by_id
-            }
-            if rule_match_sig != pre_link_sig:
-                continue
-
-            apply_by_name = {ae.name: ae for ae in rule.apply_elements}
-            if any(
-                ae.name not in apply_by_name
-                or str(apply_by_name[ae.name].class_type) != str(ae.class_type)
-                for ae in post.elements
-            ):
-                continue
-            rule_link_sig = {
-                (
-                    str(link.assoc_type),
-                    rule.apply_element_by_id[link.source].name,
-                    rule.apply_element_by_id[link.target].name,
-                )
-                for link in rule.apply_links
-                if link.source in rule.apply_element_by_id and link.target in rule.apply_element_by_id
-            }
-            post_link_sig = {
-                (
-                    str(link.assoc_type),
-                    post_by_id[link.source].name,
-                    post_by_id[link.target].name,
-                )
-                for link in post.links
-                if link.source in post_by_id and link.target in post_by_id
-            }
-            if not post_link_sig.issubset(rule_link_sig):
-                continue
-
-            backward_by_apply_name: Dict[str, Set[str]] = defaultdict(set)
-            for bl in rule.backward_links:
-                apply_elem = rule.apply_element_by_id.get(bl.apply_element)
-                match_elem = rule.match_element_by_id.get(bl.match_element)
-                if apply_elem is None or match_elem is None:
-                    continue
-                backward_by_apply_name[apply_elem.name].add(match_elem.name)
-            trace_topology_ok = True
-            for post_elem_id, pre_elem_id in post.trace_links:
-                post_elem = post_by_id.get(post_elem_id)
-                pre_elem = pre_by_id.get(pre_elem_id)
-                if post_elem is None or pre_elem is None:
-                    trace_topology_ok = False
-                    break
-                rule_apply = apply_by_name.get(post_elem.name)
-                if rule_apply is None:
-                    trace_topology_ok = False
-                    break
-                backward_sources = backward_by_apply_name.get(post_elem.name, set())
-                if backward_sources:
-                    if pre_elem.name not in backward_sources:
-                        trace_topology_ok = False
-                        break
-                elif pre_elem.name not in rule_name_to_type:
-                    trace_topology_ok = False
-                    break
-            if not trace_topology_ok:
-                continue
-
-            rule_attr = _rule_attr_summary(rule)
-            if not _merge_constraint_compat(rule_attr.constraints, prop_attr.constraints):
-                continue
-            candidates.append(rule)
-        if len(candidates) != 1:
-            return None
-        return candidates[0]
 
     def _domains_for_elements(self, elements, *, source_side: bool) -> List[range]:
         domains: List[range] = []
@@ -2422,7 +2306,6 @@ class SMTPropertyEncoder:
             post_components = []
         else:
             post_components = factored_groups
-        obligation_rule = self._get_obligation_rule(prop)
         
         for pre_idx, pre_binding in enumerate(pre_bindings):
             # Build element map for precondition
@@ -2492,22 +2375,11 @@ class SMTPropertyEncoder:
                 post_satisfied = z3.Or(full_holds_any) if full_holds_any else z3.BoolVal(False)
             
             # Violation: pre holds AND post doesn't (for any binding).
-            # When an obligation rule exists (pre matches a single rule that produces post),
-            # restrict to executions where that rule did fire. Otherwise we would
-            # admit spurious counterexamples that only arise by omitting the unique
-            # producer from the execution.
             violation = None
             if pre_holds is not None:
                 violation = z3.And(pre_holds, z3.Not(post_satisfied))
             else:
                 violation = z3.Not(post_satisfied)
-            if obligation_rule and violation is not None:
-                rule_binding = tuple(
-                    pre_elem_map[me.name] for me in obligation_rule.match_elements
-                )
-                fires_var = self.rules.fires.get(obligation_rule.id, {}).get(rule_binding)
-                if fires_var is not None:
-                    violation = z3.And(violation, fires_var)
             violations.append(violation)
         stats.violation_count = len(violations)
         self.last_encoding_stats = stats
@@ -2556,7 +2428,6 @@ class SMTPropertyEncoder:
             post_components = []
         else:
             post_components = factored_groups
-        obligation_rule = self._get_obligation_rule(prop)
         violations: List[z3.BoolRef] = []
         for pre_idx, pre_binding in enumerate(pre_bindings):
             pre_elem_map: Dict[str, int] = {}
@@ -2622,13 +2493,6 @@ class SMTPropertyEncoder:
                 if pre_holds is not None
                 else z3.Not(post_satisfied)
             )
-            if obligation_rule:
-                rule_binding = tuple(
-                    pre_elem_map[me.name] for me in obligation_rule.match_elements
-                )
-                fires_var = self.rules.fires.get(obligation_rule.id, {}).get(rule_binding)
-                if fires_var is not None:
-                    violation = z3.And(violation, fires_var)
             violations.append(violation)
         stats.violation_count = len(violations)
         self.last_encoding_stats = stats
@@ -3242,6 +3106,20 @@ def _extract_counterexample(
 # SMT Direct Verifier
 # -----------------------------------------------------------------------------
 
+def validate_candidate(transformation, prop, result, cutoff=None):
+    """Never infer completeness from a slot budget or a repeated solver call."""
+    start = time.perf_counter()
+    evidence = certify(transformation, prop)
+    message = evidence.message
+    if evidence.result != result.result.name and result.bound_used:
+        message += f" (SMT candidate: {result.result.name})"
+    return replace(
+        result, result=CheckResult[evidence.result], is_complete=evidence.complete,
+        cutoff_K=cutoff, message=message, counterexample=evidence.witness,
+        time_ms=result.time_ms + (time.perf_counter() - start) * 1000,
+    )
+
+
 class SMTDirectVerifier:
     """
     Main orchestration class for direct SMT-based verification.
@@ -3415,29 +3293,20 @@ class SMTDirectVerifier:
         if not in_fragment:
             return bound, is_complete, cutoff_K
 
-        K = compute_cutoff_bound(
+        K = compute_search_budget(
             self.transformation,
             prop,
             dependency_mode=self.config.dependency_mode,
             ignore_containment_for_arity=ignore_containment_for_arity,
         )
-        cutoff_K = K
-        is_complete = True
         if self.config.max_cutoff_bound is not None:
-            if K > self.config.max_cutoff_bound:
-                K = self.config.max_cutoff_bound
-                is_complete = False
-        if self.config.use_per_class_type_bounds:
-            if self.config.per_class_bound_mode not in {
-                "strict_theorem",
-                "aggressive_optimized",
-            }:
-                raise ValueError(
-                    f"Unknown per_class_bound_mode: {self.config.per_class_bound_mode}"
-                )
-            if self.config.per_class_bound_mode != "strict_theorem":
-                is_complete = False
-        return K, is_complete, cutoff_K
+            K = min(K, self.config.max_cutoff_bound)
+        if self.config.use_per_class_type_bounds and self.config.per_class_bound_mode not in {
+            "strict_theorem", "aggressive_optimized",
+        }:
+            raise ValueError(f"Unknown per_class_bound_mode: {self.config.per_class_bound_mode}")
+        # A search pass cannot establish completeness by itself.
+        return K, False, None
 
     def _check_property_once(
         self,
@@ -3929,6 +3798,21 @@ class SMTDirectVerifier:
         return strict_result
 
     def verify_property(self, prop: Property) -> PropertyVerificationResult:
+        """Validate final answers against the unsliced, unflattened input."""
+        enabled = (self.config.use_cutoff and check_fragment(self.transformation, prop)[0])
+        if not enabled:
+            result = self._candidate(prop)
+            return replace(result, is_complete=False, cutoff_K=None)
+        cutoff = compute_cutoff_bound(self.transformation, prop)
+        if cutoff is None and not self.config.use_per_class_type_bounds:
+            # No theorem justifies expanding a uniform world at the old K.
+            # Run the independent certificate directly.
+            result = PropertyVerificationResult(prop.id, prop.name, CheckResult.UNKNOWN, 0)
+        else:
+            result = self._candidate(prop)
+        return validate_candidate(self.transformation, prop, result, cutoff)
+
+    def _candidate(self, prop: Property) -> PropertyVerificationResult:
         """Verify a single property, flattening inheritance internally when needed."""
         flat_bundle = flatten_spec_for_property(self.spec, prop)
         if not flat_bundle.applied:
@@ -4032,15 +3916,15 @@ def verify_direct(
     Verify all properties in a DSLTrans specification using direct SMT encoding.
 
     When use_cutoff is True and (transformation, property) is in F-LNR × G-BPP,
-    uses property-specific cutoff bound K for complete verification.
+    validates the candidate on the original transformation.
 
     Args:
         spec: Parsed DSLTrans specification
         bound: Fallback max elements per type when cutoff not used
         timeout_ms: Timeout per property in milliseconds
         verbose: Enable verbose output
-        use_cutoff: Use cutoff theorem to set bound per property when in fragment
-        max_cutoff_bound: Cap on K for tractability (None = no cap)
+        use_cutoff: Enable proof or concrete replay for eligible properties
+        max_cutoff_bound: Cap on SMT search capacity only (None = no cap)
         use_property_slicing: Encode only rules relevant to each property (smaller formula)
         solver_backend: "z3" (default) or "cvc5" (export SMT-LIB2 and run cvc5 binary)
         relax_source_containment_for_proving: Relax source containment participation
@@ -4061,10 +3945,8 @@ def verify_direct(
         canonical_pre_bindings: Use one representative for structural precondition matches.
         optimize_target_slots: Canonicalize fresh targets and prune unsupported bindings
             for structural postconditions.
-        per_class_bound_mode: Completeness policy for per-class bounds.
-            ``"strict_theorem"`` treats the theorem-aligned fixed-point bounds
-            as cutoff-complete; ``"aggressive_optimized"`` keeps the current
-            optimization-first behavior and reports incomplete.
+        per_class_bound_mode: Search profile for per-class bounds.
+            Both legacy profiles require independent certification.
 
     Returns:
         DirectVerificationResult with results for all properties

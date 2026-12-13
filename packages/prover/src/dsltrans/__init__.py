@@ -72,6 +72,8 @@ from .cutoff import (
     check_fragment,
     compute_cutoff_bound,
     compute_cutoff_bound_detailed,
+    compute_search_budget,
+    compute_search_budget_detailed,
     FragmentViolation,
     CutoffBoundDetails,
 )
@@ -135,6 +137,8 @@ __all__ = [
     "check_fragment",
     "compute_cutoff_bound",
     "compute_cutoff_bound_detailed",
+    "compute_search_budget",
+    "compute_search_budget_detailed",
     "FragmentViolation",
     "CutoffBoundDetails",
     # Runtime execution

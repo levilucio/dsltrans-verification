@@ -4,7 +4,7 @@ Run property verification for bpmn2petri_frag, persons_frag, class2relational_fr
 and write all results to docs/cutoff_stress_results.md.
 
 All specs use: minimal fragment (minimal_satisfying_layer_indices), property slicing, metamodel slicing.
-K is computed with compute_cutoff_bound(fragment, prop, dependency_mode=...). Default dependency_mode
+K is computed with compute_search_budget(fragment, prop, dependency_mode=...). Default dependency_mode
 is trace_aware (trace-aware relevance/dependency for smaller K). Falls back to baseline fragment if
 minimal yields VIOLATED.
 
@@ -20,8 +20,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from dsltrans.parser import parse_dsltrans_file
-from dsltrans.cutoff import check_fragment, build_fragment, get_relevant_rules, layer_indices_for_rules, minimal_satisfying_layer_indices, compute_cutoff_bound
-from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier
+from dsltrans.cutoff import check_fragment, build_fragment, get_relevant_rules, layer_indices_for_rules, minimal_satisfying_layer_indices, compute_search_budget
+from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier, validate_candidate
+from dsltrans.cutoff import compute_cutoff_bound
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 DOCS_DIR = Path(__file__).resolve().parent.parent / "docs" / "evaluation"
@@ -131,7 +132,7 @@ def _verify_with_fragment(
     )
     config = SMTDirectConfig(
         bound=K,
-        use_cutoff=True,
+        use_cutoff=False,
         timeout_ms=timeout_ms if timeout_ms > 0 else None,
         use_property_slicing=True,
         use_metamodel_slicing=True,
@@ -156,8 +157,8 @@ def run_cutoff_specs(
     Run verification for all four fragment specs.
 
     Uses trace-aware minimal fragment (minimal_satisfying_layer_indices) and
-    K = compute_cutoff_bound(fragment, prop, dependency_mode=dependency_mode).
-    By monotonicity, HOLDS in a fragment implies HOLDS for the full transformation.
+    K = compute_search_budget(fragment, prop, dependency_mode=dependency_mode).
+    Candidate results are independently checked against the full transformation.
     If the minimal fragment yields VIOLATED, falls back to baseline fragment when feasible.
     """
     specs_to_run = SPECS_CUTOFF
@@ -181,7 +182,7 @@ def run_cutoff_specs(
                 # Step 1: trace-aware minimal fragment, K with chosen dependency_mode
                 min_layers = minimal_satisfying_layer_indices(full_trans, prop)
                 min_frag = build_fragment(full_trans, min_layers)
-                K_min = compute_cutoff_bound(min_frag, prop, use_reduced_k=True, dependency_mode=dependency_mode)
+                K_min = compute_search_budget(min_frag, prop, use_reduced_k=True, dependency_mode=dependency_mode)
 
                 # Baseline layers for fallback
                 baseline_layers = layer_indices_for_rules(
@@ -207,7 +208,7 @@ def run_cutoff_specs(
                     and not prop.name.endswith("_ShouldFail")
                 ):
                     baseline_frag = build_fragment(full_trans, baseline_layers)
-                    K_base = compute_cutoff_bound(baseline_frag, prop, use_reduced_k=True, dependency_mode=dependency_mode)
+                    K_base = compute_search_budget(baseline_frag, prop, use_reduced_k=True, dependency_mode=dependency_mode)
                     if K_base <= MAX_FALLBACK_K:
                         print(f"VIOLATED; fallback K={K_base} layers {baseline_layers} ... ", end="", flush=True)
                         res = _verify_with_fragment(
@@ -223,10 +224,12 @@ def run_cutoff_specs(
                     else:
                         print(f"VIOLATED (baseline K={K_base} skipped) ", end="", flush=True)
 
+                source_bound = compute_cutoff_bound(full_trans, prop)
+                res = validate_candidate(full_trans, prop, res, source_bound)
                 row = {
                     "spec": spec_name,
                     "property": prop.name,
-                    "K": K_min,
+                    "K": source_bound, "search_budget": K_min,
                     "bound_used": res.bound_used,
                     "result": res.result.name,
                     "time_ms": round(res.time_ms, 1),
@@ -303,7 +306,7 @@ def write_results_md(
         f"**Proof mode:** `{proof_mode}`.",
         "Rows with `Complete=False` are empirical bounded checks, not theorem-complete proofs.",
         "",
-        f"**K computation:** minimal fragment + `dependency_mode={dependency_mode}` (trace-aware relevance/dependency for smaller K).",
+        "K is a certified total source bound when available. Bound used is SMT capacity.",
         "",
         "| Spec | Property | K | Bound used | Result | Time (ms) | Encode (ms) | Encode detail | Bindings | Incremental candidates | Check (ms) | Refine (ms) | Solver calls | Refine scans | Refine rounds | Refine clauses | Refined targets | Complete | Notes |",
         "|------|----------|---|------------|--------|-----------|-------------|---------------|----------|------------------------|------------|-------------|--------------|--------------|---------------|----------------|-----------------|----------|-------|",
@@ -316,7 +319,7 @@ def write_results_md(
         elif not r.get("is_complete", False):
             note = r.get("message") or "bounded/incomplete run"
         else:
-            note = "theorem-complete at reported bound"
+            note = r.get("message", "")
         if r.get("auto_incremental_fallback_used", False):
             reason = r.get("auto_incremental_fallback_reason") or "dangerous encoding shape"
             note = f"{note}; auto incremental fallback ({reason})"
@@ -366,7 +369,7 @@ def main() -> int:
         "--proof-mode",
         choices=["strict_theorem", "aggressive_optimized"],
         default="strict_theorem",
-        help="Use theorem-complete per-class bounds or the existing aggressive optimized mode.",
+        help="Choose the SMT search profile. Independent validation determines completeness.",
     )
     parser.add_argument("--out", type=str, default=None, help="Output markdown path. Default: docs/evaluation/cutoff_stress_results.md")
     args = parser.parse_args()

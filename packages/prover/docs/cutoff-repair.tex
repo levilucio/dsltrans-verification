@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{123952}
+\definecolor{teal}{HTML}{006957}
+\pagestyle{myheadings}
+\markright{\small\textsf{DSLTrans \quad / \quad Proposed correction to arXiv:2604.18792v2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\topic}[1]{\par\bigskip{\color{ink}\large\sffamily\bfseries #1}\par}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\heading}[1]{{\color{ink}\LARGE\sffamily\bfseries #1}\par}
+\newcommand{\Tr}{\mathop{\rm Tr}}
+\begin{document}
+\heading{When does a backward match survive?}
+{\sffamily Proposed revision to Sections 3--5 and Appendices A--B \hfill 13 December 2026}
+
+\lead{Finding.} Under unique backward resolution, adding input objects can disable a firing. Within a run, the output grows from layer to layer. Comparing two runs requires a separate preservation argument. The distinction invalidates the general cutoff in Theorem 4.1 and the unrestricted fragment implication in Lemma 5.1.
+
+\topic{A family of counterexamples}
+Let $n\geq 2$. The input has two classes $A,B$, no associations, and a total attribute $\mathrm{tag}:B\to\{0,\ldots,n-1\}$. The output classes are $Y,X_0,\ldots,X_{n-1}$. For each index $i$ define three rules. Every fresh object receives traces from all matched input objects.
+\begin{enumerate}
+\item In the first layer, create one fresh $X_i$ for each $a:A$.
+\item In the same layer, create an additional fresh $X_i$ for every pair $(a,b)$ with $b.\mathrm{tag}=i$.
+\item In the second layer, for each $a$, resolve an $X_i$ by a backward link to $a$ and create a fresh $Y$. This firing requires exactly one candidate.
+\end{enumerate}
+The positive property asks for a $Y$ traced to every $A$. For any $a$, the number of $X_i$ candidates is $1+|\{b:b.\mathrm{tag}=i\}|$. Consequently $a$ has no traced $Y$ exactly when every tag occurs. A violation requires one $A$ and at least $n$ distinct $B$ objects. One object of every tag suffices. The exact minimum is $n+1$.
+
+\lead{Numerical instance.} At $n=16$ the first violating input has 17 objects. The implementation uses $c=2,m=2,p=1,d'=1,a=1$ and returns 12 for the coarse term. The literal count of additional mandatory neighbours in the paper would give $a=0$, making the bound even smaller. The other implementation estimates are 194 and 98. Taking the minimum imports the failure of the coarse term. This construction alone does not settle the two other formulas individually.
+
+\lead{Layer deletion.} Put the additional creators in their own intermediate layer. Removing that layer makes the property true even on the 17-object input. This directly refutes unrestricted lifting of a positive proof from a layer subset. A second SMT pass with identical bounds cannot fix it.
+
+\topic{Scope of the correction}
+Keep unique resolution. For several backward links on one apply variable, the implementation intersects the candidate sets and requires a unique compatible object in that intersection. The counterexample uses one link per lookup and applies to either reading. The next two pages give a sufficient proof rule and a restricted completeness result. The test family is in \texttt{tests/test\_cutoff\_repair.py}.
+\newpage
+\heading{A sufficient rule for positive proofs}
+\lead{Models.} Use finite typed graphs, type-compatible injective source matches, direct links and total local attribute expressions. An embedding preserves concrete types, links and observed attribute values. It need not reflect missing links. Known objects have immutable identities. No rule may inspect slot numbering or use ordered first-match selection. Fresh objects have distinct identities indexed by rule, input binding and fresh apply variable. Earlier layers alone supply backward candidates.
+
+For a positive contract, every pre-match must extend to one injective post-match respecting all named trace pairs. Let $G$ be a partial input, possibly missing mandatory neighbours. Write $G\hookrightarrow M$ for an embedding into a legal input. Let $S$ be a subprogram selected from the full transformation $T$.
+
+\topic{Stability obligation}
+For each retained firing on $G$, every successful backward lookup must still select the image of its candidate in the full execution on $M$. Require this for all such embeddings. Check all earlier creation sites in $T$, including omitted producers. A site is a rule together with a fresh apply variable. The implementation accepts the following sufficient cases.
+\begin{enumerate}
+\item \textbf{Functional key.} At most one creation site can supply the requested type and traces. Each requested source object with just one compatible producer variable fixes that variable. Close the fixed variables under producer match links with upper multiplicity one toward the other endpoint. If this fixes the whole match, the key identifies at most one possible fresh object.
+\item \textbf{Fixed unary alternatives.} All possible sites are retained, match one input object, use no match links and have no backward dependencies. Their local guards on the keyed object cannot change. Their complete candidate set is fixed, even when it contains multiple objects.
+\end{enumerate}
+A rule that reuses a target and repeats an assignment must copy the same source attribute from the same uniquely identified origin as the creator. Other reuse assignments exclude that reader from the proof projection. Structural proofs ignore unobserved values. Observed target constraints with reuse writes are outside this certificate. Ordered matches, non-local tests and observable object identifiers are excluded.
+
+\topic{Projection lemma}
+\lead{Claim.} Under these obligations, $S(G)$ embeds into $T(M)$ on the observed output and trace signature. \textit{Proof.} Induct on layers. The empty outputs agree. A retained input match maps to a valid match with the same guard values. Earlier candidates persist by induction. In the first case no distinct competitor can exist. In the second case the same sites fire on the same keyed object. Thus each reuse selects the same image. Map each fresh creation to the corresponding creation of the full firing. Distinct creation keys ensure injectivity. Apply links and traces persist. This proves the induction step. $\square$
+
+A joint positive post-witness on $S(G)$ therefore suffices for the corresponding pre-match in every $T(M)$. If a witness is missing on $S(G)$, the full program may still produce it. No negative conclusion follows from that failure.
+\newpage
+\heading{A corrected source cutoff and decision rule}
+\lead{Assumptions.} For a global cutoff take $S=T$ in the projection lemma. Legal inputs obey typed association multiplicities and acyclic, single-parent containment. Assume no extra global constraints, such as a distinguished root or non-emptiness, unless encoded as additional seed and closure obligations. Attribute domains are finite. The graph of mandatory neighbour dependencies reachable from the pre-pattern is acyclic.
+
+\topic{Restricted cutoff theorem}
+For a concrete input class $C$, let $D(C)$ list all applicable mandatory association ends, including inherited ends and both directions. Each entry $(l,E)$ requires at least $l$ neighbours of type $E$. Let $\downarrow E$ denote the concrete subtypes of $E$, including $E$ when concrete. In reverse dependency order set
+\[
+ b(C)=1+\sum_{(l,E)\in D(C)} l\max_{C'\in\downarrow E} b(C'),
+ \qquad K_S=\sum_{v\in V_{\rm Pre}}\max_{C\in\downarrow \tau(v)} b(C).
+\]
+If a positive property fails, it fails on a legal source of size at most $K_S$.
+
+\lead{Proof.} Start with a violating pre-match in a legal input. Retain its image. For each retained object select the required neighbours from that same input and recurse. Acyclicity terminates this construction. Counting a separate subtree for each demand overestimates shared objects. The induced subgraph obeys all lower bounds by construction. Restriction preserves upper bounds and the containment forest. Types, attribute values and pre-links persist. By the projection lemma with $S=T$, a post-witness on the restriction would embed into the original output, contradicting violation. $\square$
+
+\topic{Completeness and implementation limits}
+Enumerate concrete types and observed finite values for the pre-pattern. For each unsatisfied minimum, branch over all compatible existing objects and one fresh representative per allowed type and valuation. Retain every possible alias. Discard only impossible partial graphs. Inside any legal extension, the next chosen neighbour is either already named or represented by one fresh branch. Thus enumeration covers a restriction of every legal violating input. A stable positive witness closes the branch early. With $S=T$ and the hypotheses above, exhaustive search decides the property. At a valid leaf, replay on $T$ supplies a counterexample if the property fails.
+
+The checker also permits $S\subsetneq T$ for one-sided proofs. An unresolved projection, unsupported feature, cyclic expansion exceeding budget or exhausted search returns \texttt{UNKNOWN}. Additional source probes may find violations but cannot prove absence. A local proof can succeed without a numerical cutoff.
+
+\lead{Target capacity.} A source cutoff cannot cap target slots. For source capacities $N_C$ on disjoint exact types, an upper bound on fresh outputs of type $D$ is $\sum_R f_{R,D}\prod_C(N_C)_{m_{R,C}}$, using falling factorials for injective bindings, source variable counts $m_{R,C}$ and fresh output counts $f_{R,D}$. The certificate executes actual creations without a target cap.
+\newpage
+\heading{Revisions to the optimization argument}
+\lead{Sections 5.1--5.4.} Replace unrestricted layer inclusion by the projection lemma. Replace class-count estimates by the mandatory-neighbour construction when its hypotheses hold. A trace dependency analysis used to justify uniqueness must account for possible competitors, including producers outside a proposed slice. The former formulas and per-class fixed point can still guide candidate search. No proof follows from running the same reduced search twice.
+
+\topic{Equivalence obligations for a fixed finite world}
+\textbf{Fresh slots.} For a target class with enough slots for every potential creation, preassign one distinct slot to each creation key. In any satisfying unrestricted world the live creations occupy distinct slots. The bijection on occupied slots extends to a permutation of the class. Transport links, traces, attributes and the violation witness along it. Conversely, each fixed assignment is an allowed unrestricted assignment. A dedicated slot exists exactly when its firing occurs. This argument assumes index-independent observations and adequate capacity.
+
+\textbf{Pre-match symmetry.} In an existential search over both the source and a violating match, two injective bindings of the same disjoint concrete types differ by a type-preserving permutation of source slots. Transport the entire world and the induced creation keys. One binding per orbit suffices. This argument does not allow skipping matches in a fixed input graph.
+
+\textbf{Sparse relations and traces.} A target fact under exact closure is the disjunction of its producing events. For a link, each event includes actual rule firing and both endpoint choices. A cell with no producer is false. Earlier-layer trace lookup is the disjunction over the strict prefix of producing layers. Pruning must preserve every possible competitor for a uniqueness test. Lazy closure may add only consequences of exact closure and must validate the final candidate.
+
+\textbf{Factoring.} Disconnected post-pattern components can still compete for the same object. Include all cross-component disequalities induced by injectivity and any shared constraints before distributing existential quantifiers. Two isolated variables of one type cannot be satisfied by a single object.
+
+\topic{What a reported result establishes}
+Theorem 5.9 should quantify over compositions that preserve each step's preconditions. The current implementation instead gives the final proof checker the original unsliced transformation for the selected proof specification. Its result is independent of the SMT candidate. A replay uses the full transformation. An attribute abstraction still needs a separate transfer argument for the concrete domain. The certificate is executable evidence subject to the parser, interpreter and matching semantics. This is a proposed mathematical correction, without machine-checked formalization.
+
+\small\textit{Reference.} L. L\'ucio, \textit{Tractable Verification of Model Transformations: A Cutoff-Theorem Approach for DSLTrans}, arXiv:2604.18792v2, 23 April 2026. Section references follow that version.
+\end{document}
