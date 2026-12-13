@@ -47,6 +47,16 @@ export default function TransformationPropertyPanel({
                 {p.description && (
                   <div className="mb-2 text-slate-600 italic">{p.description}</div>
                 )}
+                {p.without && (
+                  <div className="mb-1 text-slate-700">Excluded input links <code>{p.without}</code></div>
+                )}
+                {p.quantifier && (
+                  <div className="mb-2 font-semibold text-slate-800">
+                    {p.quantifier === "absent"
+                      ? "Forbidden output pattern"
+                      : "Distinct output objects · " + p.quantifier.replace("atleast", "at least").replace("atmost", "at most")}
+                  </div>
+                )}
                 {hasGraph && (
                   <div className="mb-2 rounded overflow-hidden border border-slate-200 bg-white inline-block">
                     <PropertyGraphView

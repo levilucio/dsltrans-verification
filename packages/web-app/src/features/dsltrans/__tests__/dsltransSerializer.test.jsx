@@ -248,3 +248,22 @@ property DependencyYieldsImport "A UML dependency from client to supplier yields
     );
   });
 });
+
+test("preserves count and exclusion when extracting property graphs", () => {
+  const [cap, ban] = parsePropertiesFromSpec(`
+    property Once {
+      precondition { any dep : Dependency }
+      postcondition exactly 1 wire { wire : Connector wire <--trace-- dep }
+    }
+    property NoGrant {
+      precondition { any s : Student any c : Course }
+      without { direct excluded : enrolled -- s.c }
+      postcondition absent { grant : AccessRecord }
+    }
+  `);
+  expect(cap.quantifier).toBe("exactly 1 wire");
+  expect(cap.postcondition).toContain("wire <--trace-- dep");
+  expect(ban.without).toContain("enrolled -- s.c");
+  expect(ban.quantifier).toBe("absent");
+  expect(ban.postcondition).toContain("grant : AccessRecord");
+});

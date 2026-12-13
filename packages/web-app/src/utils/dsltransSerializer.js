@@ -535,7 +535,7 @@ function extractBlock(s, start) {
 
 /**
  * Parse transformation properties from DSLTrans spec text.
- * Returns [{ name, description, precondition, postcondition }]
+ * Counted properties also retain their quantifier and excluded input links.
  * where description is optional and pre/post are trimmed block contents.
  */
 export function parsePropertiesFromSpec(specText) {
@@ -556,12 +556,21 @@ export function parsePropertiesFromSpec(specText) {
       const preBlock = extractBlock(inner, inner.indexOf("{", preMatch.index));
       if (preBlock) precondition = preBlock.content;
     }
-    const postMatch = inner.match(/postcondition\s*\{/);
+    const withoutMatch = inner.match(/\bwithout\s*\{/);
+    const without = withoutMatch
+      ? extractBlock(inner, inner.indexOf("{", withoutMatch.index))?.content
+      : "";
+    const postMatch = inner.match(/\bpostcondition\s*(absent|(?:atleast|atmost|exactly)\s+\d+\s+\w+)?\s*\{/);
+    const quantifier = postMatch?.[1]?.replace(/\s+/g, " ");
     if (postMatch) {
       const postBlock = extractBlock(inner, inner.indexOf("{", postMatch.index));
       if (postBlock) postcondition = postBlock.content;
     }
-    properties.push({ name, description, precondition, postcondition });
+    properties.push({
+      name, description, precondition, postcondition,
+      ...(without ? { without } : {}),
+      ...(quantifier ? { quantifier } : {}),
+    });
   }
   return properties;
 }

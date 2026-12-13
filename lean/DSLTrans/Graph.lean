@@ -65,7 +65,7 @@ structure Sub (g h : Graph) : Prop where
   val : g.val = h.val
   link : ∀ a : Arc, ∀ x y, a.has g x y → a.has h x y
 
-theorem size_subset {xs ys : List Nat} (nd : xs.Nodup) (sub : xs ⊆ ys) :
+theorem size_subset {α : Type} [DecidableEq α] {xs ys : List α} (nd : xs.Nodup) (sub : xs ⊆ ys) :
     xs.length ≤ ys.length := by
   induction xs generalizing ys with
   | nil => simp

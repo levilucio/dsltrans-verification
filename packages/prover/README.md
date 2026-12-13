@@ -1,6 +1,6 @@
 # DSLTrans Symbolic Execution Prover
 
-The prover checks positive graph contracts over DSLTrans transformations. See the [proposed mathematical correction](docs/cutoff-repair.pdf) and its [LaTeX source](docs/cutoff-repair.tex). This note supersedes the earlier unrestricted cutoff and layer-deletion arguments for unique backward resolution.
+The prover checks positive graph contracts, counts of distinct target objects and forbidden patterns over DSLTrans transformations. See the [counting syntax, requirements and benchmarks](examples/counting/README.md) and [Lean proofs](../../lean/README.md#counting-and-absence). See the [proposed mathematical correction](docs/cutoff-repair.pdf) and its [LaTeX source](docs/cutoff-repair.tex). This note supersedes the earlier unrestricted cutoff and layer-deletion arguments for unique backward resolution.
 
 ## Directory Structure
 

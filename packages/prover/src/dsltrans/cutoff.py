@@ -63,7 +63,7 @@ def check_fragment(
     transformation: Transformation,
     property: Property,
     max_match_size: int = DEFAULT_MAX_MATCH_SIZE,
-    max_property_pattern_size: int = DEFAULT_MAX_PROPERTY_PATTERN_SIZE,
+    max_property_pattern_size: int | None = None,
 ) -> tuple[bool, list[FragmentViolation]]:
     """
     Check if (transformation, property) is in the F-LNR × G-BPP fragment.
@@ -75,6 +75,17 @@ def check_fragment(
     layers), so the theorem's assumption is satisfied by the language.
     """
     violations: list[FragmentViolation] = []
+
+    # The counting path does not enumerate the old SMT slot product.
+    extended = getattr(property, "extended", False)
+    if max_property_pattern_size is None:
+        max_property_pattern_size = 32 if extended else DEFAULT_MAX_PROPERTY_PATTERN_SIZE
+    if extended:
+        from .counting import validate_contract
+        try:
+            validate_contract(transformation, property)
+        except (ValueError, KeyError) as exc:
+            violations.append(FragmentViolation(rule_id="count", reason=str(exc)))
 
     # ---- F-LNR ----
 

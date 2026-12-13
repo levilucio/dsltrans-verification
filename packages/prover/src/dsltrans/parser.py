@@ -16,7 +16,7 @@ from .model import (
     Transformation, Layer, Rule,
     MatchElement, MatchLink, ApplyElement, ApplyLink, BackwardLink,
     MatchType, LinkKind,
-    Property, PreCondition, PostCondition, CompositeProperty,
+    Property, PreCondition, PostCondition, CompositeProperty, Cardinality,
     ClassId, AssocId, ElementId, RuleId, LayerId,
     # Expression AST types
     Expr, IntLit, BoolLit, StringLit, ListLit, PairLit,
@@ -775,10 +775,37 @@ class Parser:
             self._expect_sym("}")
             precondition = PreCondition(elements=tuple(pre_elems), links=tuple(pre_links))
         
-        # Required postcondition
+        # Contextual words preserve existing class and element names.
+        excluded = []
+        if self._cur().text == "without":
+            self.pos += 1
+            self._expect_sym("{")
+            ids = {e.id for e in precondition.elements} if precondition else set()
+            while self._at("KW_DIRECT"):
+                link = self._parse_match_link_simple()
+                if link.source not in ids or link.target not in ids:
+                    raise ParseError("without needs bound source endpoints", self._cur())
+                excluded.append(link)
+            if not excluded:
+                raise ParseError("without requires direct source links", self._cur())
+            self._expect_sym("}")
+
         self._expect("KW_POSTCONDITION")
+        count = None
+        if self._at("IDENT"):
+            mode = self._expect("IDENT").text
+            if mode == "absent":
+                count = Cardinality(mode)
+            elif mode in ("atleast", "atmost", "exactly"):
+                threshold = int(self._expect("INT").text)
+                count = Cardinality(mode, threshold, ElementId(self._expect("IDENT").text))
+            else:
+                raise ParseError("Expected atleast, atmost, exactly or absent", self._cur())
         self._expect_sym("{")
         post_content = self._parse_postcondition_content()
+        if count and count.root is not None:
+            if sum(e.id == count.root for e in post_content.elements) != 1:
+                raise ParseError(f"Expected one declaration of {count.root}", self._cur())
         self._expect_sym("}")
         
         self._expect_sym("}")
@@ -788,6 +815,8 @@ class Parser:
             name=name,
             precondition=precondition,
             postcondition=post_content,
+            cardinality=count,
+            without=tuple(excluded),
         )
     
     def _parse_pattern_content(self) -> tuple[list[MatchElement], list[MatchLink]]:
@@ -941,6 +970,8 @@ class Parser:
                     name=atomic_name,
                     precondition=prop.precondition,
                     postcondition=prop.postcondition,
+                    cardinality=prop.cardinality,
+                    without=prop.without,
                 )
                 atomics.append(prop)
             elif self._accept_kw("KW_FORMULA"):

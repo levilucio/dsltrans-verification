@@ -3799,6 +3799,20 @@ class SMTDirectVerifier:
 
     def verify_property(self, prop: Property) -> PropertyVerificationResult:
         """Validate final answers against the unsliced, unflattened input."""
+        if getattr(prop, "extended", False):
+            start = time.perf_counter()
+            if not self.config.use_cutoff or self.config.solver_backend != "z3":
+                return PropertyVerificationResult(
+                    prop.id, prop.name, CheckResult.UNKNOWN, 0,
+                    message="Counting contracts require proof mode and the Z3 backend",
+                )
+            evidence = certify(self.transformation, prop, self.config.timeout_ms)
+            bound = compute_cutoff_bound(self.transformation, prop)
+            return PropertyVerificationResult(
+                prop.id, prop.name, CheckResult[evidence.result],
+                (time.perf_counter() - start) * 1000, counterexample=evidence.witness,
+                is_complete=evidence.complete, message=evidence.message, cutoff_K=bound,
+            )
         enabled = (self.config.use_cutoff and check_fragment(self.transformation, prop)[0])
         if not enabled:
             result = self._candidate(prop)

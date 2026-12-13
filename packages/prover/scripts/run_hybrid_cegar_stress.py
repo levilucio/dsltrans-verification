@@ -221,6 +221,19 @@ def verify_property_hybrid(
         spec = abstract_result.abstract_spec
         prop = spec.properties[0]
 
+    if getattr(prop, "extended", False):
+        # Count on the full hierarchy, never separately per subtype or slice.
+        start = time.perf_counter()
+        full = spec.transformations[0]
+        evidence = certify(full, prop, timeout_ms)
+        return {
+            "property": prop.name, "K": compute_cutoff_bound(full, prop),
+            "search_budget": None, "bound_used": 0, "cegar_iters": 0,
+            "result": evidence.result, "is_complete": evidence.complete,
+            "message": evidence.message, "counterexample": evidence.witness,
+            "time_ms": round(1000 * (time.perf_counter() - start), 2),
+        }
+
     # The full set of flattened variants was discarded after checking
     # .applied. Expand only the selected baseline fragment below.
     result = _hybrid_candidate(spec, prop, dependency_mode, timeout_ms, fallback_k_cap)

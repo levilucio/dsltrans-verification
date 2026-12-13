@@ -1,6 +1,6 @@
 # A checked cutoff theorem for DSLTrans
 
-This Lean 4 project accompanies the [proposed mathematical correction](../packages/prover/docs/cutoff-repair.pdf) at revision `9d7e5b2`. It formalizes the positive structural fragment with local values, injective source and post matches, and unique backward resolution. The proofs cover the source cutoff, the static stability analysis, and semantic reductions used in the prover. They concern the definitions in this folder. Translation of a particular DSLTrans file, Python execution and generation of Z3 constraints remain separate verification problems.
+This Lean 4 project accompanies the [proposed mathematical correction](../packages/prover/docs/cutoff-repair.pdf) at revision `9d7e5b2`. It formalizes the positive structural fragment and an extension for counting and absence with local values, injective source and post matches, and unique backward resolution. The proofs cover the source cutoff, the static stability analysis, and semantic reductions used in the prover. They concern the definitions in this folder. Translation of a particular DSLTrans file, Python execution and generation of Z3 constraints remain separate verification problems.
 
 ## Reproduce
 
@@ -64,9 +64,23 @@ Programs list **the latest layer first**. Each layer sees only the output of the
 
 [Checks.lean](DSLTrans/Checks.lean) gives a worked two-layer example. Each source A has a mandatory functional link to B. The first layer creates an X from the pair and the second resolves it by A alone. Lean proves the universal traced-Y property, checks a real two-object input, computes a cutoff of two, and rejects the same producer when functionality is removed. Further regressions cover ambiguous unary alternatives, cycles, duplicate site IDs, shared post types and multiple required neighbours.
 
+## Counting and absence
+
+Start with `Counting.Example.old_bound_fails` at the end of [Counting.lean](DSLTrans/Counting.lean). One rule creates a target for each A and another creates one for each pair (A, B). The one-object bound suffices for existence. The first duplicate appears on two objects. The checked upper bound is five, which illustrates why using the bound as a memory allocation would be wasteful.
+
+Next read `AtLeast`. For one fixed input match, each distinct value of the selected target variable must have a complete post-match. The auxiliary objects can coincide across matches. A `Context` supplies an input condition preserved by restriction, for example `noExtension`. The two proof directions use different arguments.
+
+- `lower_cutoff` retains the input match and its mandatory neighbours, of cost K. If the smaller run supplies k distinct objects, stability lifts them to the original run.
+- `absence_cutoff` retains a forbidden witness as well. Each selected object and link may require retaining a producer and recursively retaining successful earlier reads. The cost S of one witness is the number of post variables plus links, multiplied by the per-fact budget. The bound is K + S.
+- `upper_cutoff` and `exact_cutoff` use K + (k + 1) S. This retains enough facts for k + 1 distinct values. The proof assumes the checked stability condition and finite mandatory closure for the pre-match and producer patterns. The positive half needs closure only for the pre-match.
+
+[CountKeys.lean](DSLTrans/CountKeys.lean) gives a separate sufficient condition. If trace origins and functional links fix every variable of each eligible producer, each creation site contributes at most one possible object per input match. Read `root_candidate` and then `site_bound`. The latter requires a valid source, a pre-match and a successful `capOK` check. It needs no enumeration through the cutoff.
+
+See the [executable examples and measurements](../packages/prover/examples/counting/README.md). The Lean theorems do not verify the Python implementation of these checks or the production-event SMT query.
+
 ## Scope of the result
 
 - This is a normalized mathematical semantics. Supply well-scoped variables and references, globally unique creation-site IDs, declared subclass expansions and total local data expressions. Use a single natural number to encode a record of attributes. Guards and payload functions receive data in declaration order. They cannot inspect object IDs. The dedicated-slot theorems explicitly check site numbering.
-- Graph inclusions use shared names with agreeing type and value functions. The renaming results justify transporting names. Source legality has no arbitrary global constraints. The theorem covers direct positive matches with immutable observations. Ordered selection, mutable writes, negative requirements and uniqueness as a postcondition are outside the fragment.
+- Graph inclusions use shared names with agreeing type and value functions. The renaming results justify transporting names. Source legality has no arbitrary global constraints. The theorem covers direct positive matches with immutable observations. Ordered selection, mutable writes and arbitrary nested negation are outside the fragment.
 - `none` from the static bound check means no certificate at the supplied depth. A larger depth may help. Stable partial proofs and replayed violations can succeed without a bound. No claim asserts that a failed stability check rules out every possible cutoff.
 - The certificate rules require all relevant seed valuations and both kinds of completion. These are proof obligations. The proofs do not establish that a specific Python enumeration, finite budget, abstraction, parser, inheritance flattener, SMT encoding or solver run meets them. The program and proof checker in this directory share the same Lean semantics. The next verification boundary is translating actual specifications and checking their evidence against that semantics.

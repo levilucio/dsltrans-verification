@@ -38,7 +38,7 @@ U08 requires two students to retain their accounts across two courses taught by 
 | Create **exactly one** connector per dependency | At least one correctly linked connector | Duplicate connectors survive. A separate concrete trace-count check fails on D01 |
 | Give student access **only** for enrolled courses | Each required grant is present | Omitting the enrollment condition survives. A separate concrete check follows resource and account traces to find unauthorized pairs on U10 |
 
-The last two clauses require ruling out extra facts. A useful next experiment is to search for a duplicate pair of connectors sharing a dependency, and for a student grant lacking an enrollment. Retain the independent concrete checks as controls. Establish the cutoff argument for any negative conditions before calling the extension complete.
+The last two clauses require ruling out extra facts. The [counting and absence experiment](../counting/README.md) now checks both symbolically and retains independent concrete controls. The results here describe the original positive contracts.
 
 ## Reproduce
 

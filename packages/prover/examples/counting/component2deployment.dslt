@@ -1,0 +1,928 @@
+metamodel Component {
+    class ComponentModel { }
+    class ComponentNode { }
+    class Dependency { }
+
+    containment assoc nodes : ComponentModel[1] -- ComponentNode[0..*]
+    containment assoc edges : ComponentModel[1] -- Dependency[0..*]
+    assoc src : Dependency[0..*] -- ComponentNode[1]
+    assoc dst : Dependency[0..*] -- ComponentNode[1]
+}
+
+metamodel Deployment {
+    class DeploymentModel { }
+    class Node { }
+    class Connector { }
+
+    containment assoc nodes : DeploymentModel[1] -- Node[0..*]
+    containment assoc edges : DeploymentModel[1] -- Connector[0..*]
+    assoc src : Connector[0..*] -- Node[1]
+    assoc dst : Connector[0..*] -- Node[1]
+}
+
+transformation Component2Deployment : Component -> Deployment {
+    layer L1 {
+        rule Model2Model {
+            match {
+                any sm : ComponentModel
+            }
+            apply {
+                tm : DeploymentModel
+            }
+        }
+    }
+    layer L2 {
+        rule Node2Node {
+            match {
+                any sm : ComponentModel
+                any sn : ComponentNode
+                direct l1 : nodes -- sm.sn
+            }
+            apply {
+                tm : DeploymentModel
+                tn : Node
+                l2 : nodes -- tm.tn
+            }
+            backward {
+                tm <--trace-- sm
+            }
+        }
+    }
+    layer L3 {
+        rule Edge2Edge {
+            match {
+                any sm : ComponentModel
+                any se : Dependency
+                any sn1 : ComponentNode
+                any sn2 : ComponentNode
+                direct eL : edges -- sm.se
+                direct sL : src -- se.sn1
+                direct dL : dst -- se.sn2
+            }
+            apply {
+                tm : DeploymentModel
+                tn1 : Node
+                tn2 : Node
+                te : Connector
+                o1 : edges -- tm.te
+                o2 : src -- te.tn1
+                o3 : dst -- te.tn2
+            }
+            backward {
+                tm <--trace-- sm
+                tn1 <--trace-- sn1
+                tn2 <--trace-- sn2
+            }
+        }
+    }
+}
+
+// Each dependency between distinct components shall yield a directed connector linking their deployed nodes in the same deployment.
+property D00HopUnique "Each dependency between distinct components shall yield a directed connector linking their deployed nodes in the same deployment. Exactly one connector for dependency dep0 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any dep0 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : edges -- model.dep0
+        direct i3 : src -- dep0.a
+        direct i4 : dst -- dep0.b
+    }
+    postcondition exactly 1 wire0 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        wire0 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : edges -- deploy.wire0
+        o3 : src -- wire0.na
+        o4 : dst -- wire0.nb
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+    }
+}
+
+// A request forwarded through a relay shall keep both directed hops through the same deployed relay.
+property D01RelayUnique "A request forwarded through a relay shall keep both directed hops through the same deployed relay. Exactly one connector for dependency dep1 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : edges -- model.dep0
+        direct i4 : src -- dep0.a
+        direct i5 : dst -- dep0.b
+        direct i6 : edges -- model.dep1
+        direct i7 : src -- dep1.b
+        direct i8 : dst -- dep1.c
+    }
+    postcondition exactly 1 wire1 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        wire0 : Connector
+        wire1 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : edges -- deploy.wire0
+        o4 : src -- wire0.na
+        o5 : dst -- wire0.nb
+        o6 : edges -- deploy.wire1
+        o7 : src -- wire1.nb
+        o8 : dst -- wire1.nc
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- b
+        wire1 <--trace-- c
+    }
+}
+
+// A request and its return channel shall remain two opposite connectors between the same two nodes.
+property D02DuplexUnique "A request and its return channel shall remain two opposite connectors between the same two nodes. Exactly one connector for dependency dep1 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : edges -- model.dep0
+        direct i3 : src -- dep0.a
+        direct i4 : dst -- dep0.b
+        direct i5 : edges -- model.dep1
+        direct i6 : src -- dep1.b
+        direct i7 : dst -- dep1.a
+    }
+    postcondition exactly 1 wire1 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        wire0 : Connector
+        wire1 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : edges -- deploy.wire0
+        o3 : src -- wire0.na
+        o4 : dst -- wire0.nb
+        o5 : edges -- deploy.wire1
+        o6 : src -- wire1.nb
+        o7 : dst -- wire1.na
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- b
+        wire1 <--trace-- a
+    }
+}
+
+// Two distinct dependencies from the same sender to the same receiver shall remain separately traceable connectors.
+property D03ParallelUnique "Two distinct dependencies from the same sender to the same receiver shall remain separately traceable connectors. Exactly one connector for dependency dep1 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : edges -- model.dep0
+        direct i3 : src -- dep0.a
+        direct i4 : dst -- dep0.b
+        direct i5 : edges -- model.dep1
+        direct i6 : src -- dep1.a
+        direct i7 : dst -- dep1.b
+    }
+    postcondition exactly 1 wire1 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        wire0 : Connector
+        wire1 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : edges -- deploy.wire0
+        o3 : src -- wire0.na
+        o4 : dst -- wire0.nb
+        o5 : edges -- deploy.wire1
+        o6 : src -- wire1.na
+        o7 : dst -- wire1.nb
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- a
+        wire1 <--trace-- b
+    }
+}
+
+// When one publisher feeds three subscribers, the deployment shall retain all three deliveries from one publisher.
+property D04FanOutUnique "When one publisher feeds three subscribers, the deployment shall retain all three deliveries from one publisher. Exactly one connector for dependency dep2 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any d : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : nodes -- model.d
+        direct i4 : edges -- model.dep0
+        direct i5 : src -- dep0.a
+        direct i6 : dst -- dep0.b
+        direct i7 : edges -- model.dep1
+        direct i8 : src -- dep1.a
+        direct i9 : dst -- dep1.c
+        direct i10 : edges -- model.dep2
+        direct i11 : src -- dep2.a
+        direct i12 : dst -- dep2.d
+    }
+    postcondition exactly 1 wire2 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        nd : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : nodes -- deploy.nd
+        o4 : edges -- deploy.wire0
+        o5 : src -- wire0.na
+        o6 : dst -- wire0.nb
+        o7 : edges -- deploy.wire1
+        o8 : src -- wire1.na
+        o9 : dst -- wire1.nc
+        o10 : edges -- deploy.wire2
+        o11 : src -- wire2.na
+        o12 : dst -- wire2.nd
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        nd <--trace-- d
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- a
+        wire1 <--trace-- c
+        wire2 <--trace-- dep2
+        wire2 <--trace-- a
+        wire2 <--trace-- d
+    }
+}
+
+// When three producers feed one collector, all three connectors shall terminate at that collector.
+property D05FanInUnique "When three producers feed one collector, all three connectors shall terminate at that collector. Exactly one connector for dependency dep2 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any d : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : nodes -- model.d
+        direct i4 : edges -- model.dep0
+        direct i5 : src -- dep0.a
+        direct i6 : dst -- dep0.d
+        direct i7 : edges -- model.dep1
+        direct i8 : src -- dep1.b
+        direct i9 : dst -- dep1.d
+        direct i10 : edges -- model.dep2
+        direct i11 : src -- dep2.c
+        direct i12 : dst -- dep2.d
+    }
+    postcondition exactly 1 wire2 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        nd : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : nodes -- deploy.nd
+        o4 : edges -- deploy.wire0
+        o5 : src -- wire0.na
+        o6 : dst -- wire0.nd
+        o7 : edges -- deploy.wire1
+        o8 : src -- wire1.nb
+        o9 : dst -- wire1.nd
+        o10 : edges -- deploy.wire2
+        o11 : src -- wire2.nc
+        o12 : dst -- wire2.nd
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        nd <--trace-- d
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- d
+        wire1 <--trace-- dep1
+        wire1 <--trace-- b
+        wire1 <--trace-- d
+        wire2 <--trace-- dep2
+        wire2 <--trace-- c
+        wire2 <--trace-- d
+    }
+}
+
+// A three-stage feedback loop shall close on the original node after all three directed hops.
+property D06FeedbackUnique "A three-stage feedback loop shall close on the original node after all three directed hops. Exactly one connector for dependency dep2 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : edges -- model.dep0
+        direct i4 : src -- dep0.a
+        direct i5 : dst -- dep0.b
+        direct i6 : edges -- model.dep1
+        direct i7 : src -- dep1.b
+        direct i8 : dst -- dep1.c
+        direct i9 : edges -- model.dep2
+        direct i10 : src -- dep2.c
+        direct i11 : dst -- dep2.a
+    }
+    postcondition exactly 1 wire2 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : edges -- deploy.wire0
+        o4 : src -- wire0.na
+        o5 : dst -- wire0.nb
+        o6 : edges -- deploy.wire1
+        o7 : src -- wire1.nb
+        o8 : dst -- wire1.nc
+        o9 : edges -- deploy.wire2
+        o10 : src -- wire2.nc
+        o11 : dst -- wire2.na
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- b
+        wire1 <--trace-- c
+        wire2 <--trace-- dep2
+        wire2 <--trace-- c
+        wire2 <--trace-- a
+    }
+}
+
+// Two branches through distinct processors shall rejoin at the same sink, preserving both two-hop paths.
+property D07DiamondUnique "Two branches through distinct processors shall rejoin at the same sink, preserving both two-hop paths. Exactly one connector for dependency dep3 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any d : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        any dep3 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : nodes -- model.d
+        direct i4 : edges -- model.dep0
+        direct i5 : src -- dep0.a
+        direct i6 : dst -- dep0.b
+        direct i7 : edges -- model.dep1
+        direct i8 : src -- dep1.a
+        direct i9 : dst -- dep1.c
+        direct i10 : edges -- model.dep2
+        direct i11 : src -- dep2.b
+        direct i12 : dst -- dep2.d
+        direct i13 : edges -- model.dep3
+        direct i14 : src -- dep3.c
+        direct i15 : dst -- dep3.d
+    }
+    postcondition exactly 1 wire3 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        nd : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        wire3 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : nodes -- deploy.nd
+        o4 : edges -- deploy.wire0
+        o5 : src -- wire0.na
+        o6 : dst -- wire0.nb
+        o7 : edges -- deploy.wire1
+        o8 : src -- wire1.na
+        o9 : dst -- wire1.nc
+        o10 : edges -- deploy.wire2
+        o11 : src -- wire2.nb
+        o12 : dst -- wire2.nd
+        o13 : edges -- deploy.wire3
+        o14 : src -- wire3.nc
+        o15 : dst -- wire3.nd
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        nd <--trace-- d
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- a
+        wire1 <--trace-- c
+        wire2 <--trace-- dep2
+        wire2 <--trace-- b
+        wire2 <--trace-- d
+        wire3 <--trace-- dep3
+        wire3 <--trace-- c
+        wire3 <--trace-- d
+    }
+}
+
+// A two-stage processing chain and its direct bypass shall share the original endpoints.
+property D08BypassUnique "A two-stage processing chain and its direct bypass shall share the original endpoints. Exactly one connector for dependency dep2 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : edges -- model.dep0
+        direct i4 : src -- dep0.a
+        direct i5 : dst -- dep0.b
+        direct i6 : edges -- model.dep1
+        direct i7 : src -- dep1.b
+        direct i8 : dst -- dep1.c
+        direct i9 : edges -- model.dep2
+        direct i10 : src -- dep2.a
+        direct i11 : dst -- dep2.c
+    }
+    postcondition exactly 1 wire2 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : edges -- deploy.wire0
+        o4 : src -- wire0.na
+        o5 : dst -- wire0.nb
+        o6 : edges -- deploy.wire1
+        o7 : src -- wire1.nb
+        o8 : dst -- wire1.nc
+        o9 : edges -- deploy.wire2
+        o10 : src -- wire2.na
+        o11 : dst -- wire2.nc
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- b
+        wire1 <--trace-- c
+        wire2 <--trace-- dep2
+        wire2 <--trace-- a
+        wire2 <--trace-- c
+    }
+}
+
+// Both paths through a redundant pair and the directed primary-to-standby handoff shall survive together.
+property D09FailoverUnique "Both paths through a redundant pair and the directed primary-to-standby handoff shall survive together. Exactly one connector for dependency dep4 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any d : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        any dep3 : Dependency
+        any dep4 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : nodes -- model.d
+        direct i4 : edges -- model.dep0
+        direct i5 : src -- dep0.a
+        direct i6 : dst -- dep0.b
+        direct i7 : edges -- model.dep1
+        direct i8 : src -- dep1.a
+        direct i9 : dst -- dep1.c
+        direct i10 : edges -- model.dep2
+        direct i11 : src -- dep2.b
+        direct i12 : dst -- dep2.d
+        direct i13 : edges -- model.dep3
+        direct i14 : src -- dep3.c
+        direct i15 : dst -- dep3.d
+        direct i16 : edges -- model.dep4
+        direct i17 : src -- dep4.b
+        direct i18 : dst -- dep4.c
+    }
+    postcondition exactly 1 wire4 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        nd : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        wire3 : Connector
+        wire4 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : nodes -- deploy.nd
+        o4 : edges -- deploy.wire0
+        o5 : src -- wire0.na
+        o6 : dst -- wire0.nb
+        o7 : edges -- deploy.wire1
+        o8 : src -- wire1.na
+        o9 : dst -- wire1.nc
+        o10 : edges -- deploy.wire2
+        o11 : src -- wire2.nb
+        o12 : dst -- wire2.nd
+        o13 : edges -- deploy.wire3
+        o14 : src -- wire3.nc
+        o15 : dst -- wire3.nd
+        o16 : edges -- deploy.wire4
+        o17 : src -- wire4.nb
+        o18 : dst -- wire4.nc
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        nd <--trace-- d
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- a
+        wire1 <--trace-- c
+        wire2 <--trace-- dep2
+        wire2 <--trace-- b
+        wire2 <--trace-- d
+        wire3 <--trace-- dep3
+        wire3 <--trace-- c
+        wire3 <--trace-- d
+        wire4 <--trace-- dep4
+        wire4 <--trace-- b
+        wire4 <--trace-- c
+    }
+}
+
+// A component that depends on itself shall receive a connector from its deployed node back to that node.
+property D10LoopbackUnique "A component that depends on itself shall receive a connector from its deployed node back to that node. Exactly one connector for dependency dep0 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any dep0 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : edges -- model.dep0
+        direct i2 : src -- dep0.a
+        direct i3 : dst -- dep0.a
+    }
+    postcondition exactly 1 wire0 {
+        deploy : DeploymentModel
+        na : Node
+        wire0 : Connector
+        o0 : nodes -- deploy.na
+        o1 : edges -- deploy.wire0
+        o2 : src -- wire0.na
+        o3 : dst -- wire0.na
+        deploy <--trace-- model
+        na <--trace-- a
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+    }
+}
+
+// A request crossing five successive interfaces shall retain the order of its six components and all five handoffs.
+property D11CascadeUnique "A request crossing five successive interfaces shall retain the order of its six components and all five handoffs. Exactly one connector for dependency dep4 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any d : ComponentNode
+        any e : ComponentNode
+        any f : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        any dep3 : Dependency
+        any dep4 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : nodes -- model.d
+        direct i4 : nodes -- model.e
+        direct i5 : nodes -- model.f
+        direct i6 : edges -- model.dep0
+        direct i7 : src -- dep0.a
+        direct i8 : dst -- dep0.b
+        direct i9 : edges -- model.dep1
+        direct i10 : src -- dep1.b
+        direct i11 : dst -- dep1.c
+        direct i12 : edges -- model.dep2
+        direct i13 : src -- dep2.c
+        direct i14 : dst -- dep2.d
+        direct i15 : edges -- model.dep3
+        direct i16 : src -- dep3.d
+        direct i17 : dst -- dep3.e
+        direct i18 : edges -- model.dep4
+        direct i19 : src -- dep4.e
+        direct i20 : dst -- dep4.f
+    }
+    postcondition exactly 1 wire4 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        nd : Node
+        ne : Node
+        nf : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        wire3 : Connector
+        wire4 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : nodes -- deploy.nd
+        o4 : nodes -- deploy.ne
+        o5 : nodes -- deploy.nf
+        o6 : edges -- deploy.wire0
+        o7 : src -- wire0.na
+        o8 : dst -- wire0.nb
+        o9 : edges -- deploy.wire1
+        o10 : src -- wire1.nb
+        o11 : dst -- wire1.nc
+        o12 : edges -- deploy.wire2
+        o13 : src -- wire2.nc
+        o14 : dst -- wire2.nd
+        o15 : edges -- deploy.wire3
+        o16 : src -- wire3.nd
+        o17 : dst -- wire3.ne
+        o18 : edges -- deploy.wire4
+        o19 : src -- wire4.ne
+        o20 : dst -- wire4.nf
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        nd <--trace-- d
+        ne <--trace-- e
+        nf <--trace-- f
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- b
+        wire1 <--trace-- c
+        wire2 <--trace-- dep2
+        wire2 <--trace-- c
+        wire2 <--trace-- d
+        wire3 <--trace-- dep3
+        wire3 <--trace-- d
+        wire3 <--trace-- e
+        wire4 <--trace-- dep4
+        wire4 <--trace-- e
+        wire4 <--trace-- f
+    }
+}
+
+// Two independent branches shall rejoin at a common relay and split again before reaching the same final sink. Both joins shall preserve identity.
+property D12TwoStageUnique "Two independent branches shall rejoin at a common relay and split again before reaching the same final sink. Both joins shall preserve identity. Exactly one connector for dependency dep7 shall participate in this configuration." {
+    precondition {
+        any model : ComponentModel
+        any a : ComponentNode
+        any b : ComponentNode
+        any c : ComponentNode
+        any d : ComponentNode
+        any e : ComponentNode
+        any f : ComponentNode
+        any g : ComponentNode
+        any dep0 : Dependency
+        any dep1 : Dependency
+        any dep2 : Dependency
+        any dep3 : Dependency
+        any dep4 : Dependency
+        any dep5 : Dependency
+        any dep6 : Dependency
+        any dep7 : Dependency
+        direct i0 : nodes -- model.a
+        direct i1 : nodes -- model.b
+        direct i2 : nodes -- model.c
+        direct i3 : nodes -- model.d
+        direct i4 : nodes -- model.e
+        direct i5 : nodes -- model.f
+        direct i6 : nodes -- model.g
+        direct i7 : edges -- model.dep0
+        direct i8 : src -- dep0.a
+        direct i9 : dst -- dep0.b
+        direct i10 : edges -- model.dep1
+        direct i11 : src -- dep1.a
+        direct i12 : dst -- dep1.c
+        direct i13 : edges -- model.dep2
+        direct i14 : src -- dep2.b
+        direct i15 : dst -- dep2.d
+        direct i16 : edges -- model.dep3
+        direct i17 : src -- dep3.c
+        direct i18 : dst -- dep3.d
+        direct i19 : edges -- model.dep4
+        direct i20 : src -- dep4.d
+        direct i21 : dst -- dep4.e
+        direct i22 : edges -- model.dep5
+        direct i23 : src -- dep5.d
+        direct i24 : dst -- dep5.f
+        direct i25 : edges -- model.dep6
+        direct i26 : src -- dep6.e
+        direct i27 : dst -- dep6.g
+        direct i28 : edges -- model.dep7
+        direct i29 : src -- dep7.f
+        direct i30 : dst -- dep7.g
+    }
+    postcondition exactly 1 wire7 {
+        deploy : DeploymentModel
+        na : Node
+        nb : Node
+        nc : Node
+        nd : Node
+        ne : Node
+        nf : Node
+        ng : Node
+        wire0 : Connector
+        wire1 : Connector
+        wire2 : Connector
+        wire3 : Connector
+        wire4 : Connector
+        wire5 : Connector
+        wire6 : Connector
+        wire7 : Connector
+        o0 : nodes -- deploy.na
+        o1 : nodes -- deploy.nb
+        o2 : nodes -- deploy.nc
+        o3 : nodes -- deploy.nd
+        o4 : nodes -- deploy.ne
+        o5 : nodes -- deploy.nf
+        o6 : nodes -- deploy.ng
+        o7 : edges -- deploy.wire0
+        o8 : src -- wire0.na
+        o9 : dst -- wire0.nb
+        o10 : edges -- deploy.wire1
+        o11 : src -- wire1.na
+        o12 : dst -- wire1.nc
+        o13 : edges -- deploy.wire2
+        o14 : src -- wire2.nb
+        o15 : dst -- wire2.nd
+        o16 : edges -- deploy.wire3
+        o17 : src -- wire3.nc
+        o18 : dst -- wire3.nd
+        o19 : edges -- deploy.wire4
+        o20 : src -- wire4.nd
+        o21 : dst -- wire4.ne
+        o22 : edges -- deploy.wire5
+        o23 : src -- wire5.nd
+        o24 : dst -- wire5.nf
+        o25 : edges -- deploy.wire6
+        o26 : src -- wire6.ne
+        o27 : dst -- wire6.ng
+        o28 : edges -- deploy.wire7
+        o29 : src -- wire7.nf
+        o30 : dst -- wire7.ng
+        deploy <--trace-- model
+        na <--trace-- a
+        nb <--trace-- b
+        nc <--trace-- c
+        nd <--trace-- d
+        ne <--trace-- e
+        nf <--trace-- f
+        ng <--trace-- g
+        wire0 <--trace-- dep0
+        wire0 <--trace-- a
+        wire0 <--trace-- b
+        wire1 <--trace-- dep1
+        wire1 <--trace-- a
+        wire1 <--trace-- c
+        wire2 <--trace-- dep2
+        wire2 <--trace-- b
+        wire2 <--trace-- d
+        wire3 <--trace-- dep3
+        wire3 <--trace-- c
+        wire3 <--trace-- d
+        wire4 <--trace-- dep4
+        wire4 <--trace-- d
+        wire4 <--trace-- e
+        wire5 <--trace-- dep5
+        wire5 <--trace-- d
+        wire5 <--trace-- f
+        wire6 <--trace-- dep6
+        wire6 <--trace-- e
+        wire6 <--trace-- g
+        wire7 <--trace-- dep7
+        wire7 <--trace-- f
+        wire7 <--trace-- g
+    }
+}
+
+property NoDuplicate "A dependency shall never produce more than one connector." {
+    precondition { any dep : Dependency }
+    postcondition atmost 1 wire {
+        wire : Connector
+        wire <--trace-- dep
+    }
+}
+
+property NoSelfLoop "A dependency with identical ends shall not produce a connector." {
+    precondition {
+        any dep : Dependency
+        any n : ComponentNode
+        direct a : src -- dep.n
+        direct b : dst -- dep.n
+    }
+    postcondition absent {
+        wire : Connector
+        wire <--trace-- dep
+    }
+}

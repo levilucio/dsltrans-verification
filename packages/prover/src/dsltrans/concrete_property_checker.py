@@ -67,7 +67,16 @@ def _find_bindings(
     *,
     allowed=None,
     first_only=False,
+    count_root=None,
+    limit=None,
+    reorder=False,
 ) -> list[dict[ElementId, str]]:
+    if count_root is not None:
+        # Keep one representative per root, even if auxiliaries have many matches.
+        elements = tuple(sorted(elements, key=lambda e: e.id != count_root))
+        if not elements or elements[0].id != count_root:
+            raise ValueError("Undeclared count root")
+    seen_roots = set()
     per_element_candidates: list[list[str]] = []
     ids = [e.id for e in elements]
     for e in elements:
@@ -93,6 +102,8 @@ def _find_bindings(
             yield dict(partial)
             return
         for node in per_element_candidates[i]:
+            if count_root is not None and i and partial[count_root] in seen_roots:
+                break
             if node in used:
                 continue
             partial[ids[i]] = node
@@ -102,7 +113,46 @@ def _find_bindings(
                 used.remove(node)
             del partial[ids[i]]
 
-    for binding in visit(0, {}, set()):
+    # For larger structural contracts, join on the smallest remaining domain
+    # rather than permuting every node of one type before checking its links.
+    # This enumerates the same injections. No candidate survives a missing edge.
+    def indexed():
+        from collections import defaultdict
+
+        forward, reverse = defaultdict(set), defaultdict(set)
+        for edge in model.edges:
+            forward[edge.assoc_name, edge.source_id].add(edge.target_id)
+            reverse[edge.assoc_name, edge.target_id].add(edge.source_id)
+        adjacent = defaultdict(list)
+        for l in links:
+            adjacent[l.source].append((l.target, str(l.assoc_type), forward))
+            adjacent[l.target].append((l.source, str(l.assoc_type), reverse))
+
+        def extend(domains, partial):
+            if not domains:
+                yield dict(partial)
+                return
+            key = count_root if not partial and count_root else min(domains, key=lambda x: len(domains[x]))
+            for node in sorted(domains[key]):
+                if count_root and partial and partial[count_root] in seen_roots:
+                    break
+                remaining = {i: d - {node} for i, d in domains.items() if i != key}
+                for other, assoc, index in adjacent[key]:
+                    if other in remaining:
+                        remaining[other] &= index[assoc, node]
+                    elif other == key and node not in index[assoc, node]:
+                        break
+                else:
+                    if all(remaining.values()):
+                        partial[key] = node
+                        yield from extend(remaining, partial)
+                        del partial[key]
+
+        yield from extend(dict(zip(ids, map(set, per_element_candidates))), {})
+
+    use_index = (reorder and len(ids) >= 6 and links and
+                 all(not isinstance(link, MatchLink) or link.kind.name == "DIRECT" for link in links))
+    for binding in (indexed() if use_index else visit(0, {}, set())):
         names = {e.id: e.name for e in elements}
         env = _build_expr_env(mm, model, binding, names)
         evaluator = RuntimeExprEvaluator(env=env)
@@ -119,15 +169,17 @@ def _find_bindings(
 
         if constraint_expr is not None and not bool(evaluator.eval(constraint_expr)):
             continue
+        if count_root is not None:
+            seen_roots.add(binding[count_root])
         out.append(binding)
-        if first_only:
+        if first_only or (limit is not None and len(out) >= limit):
             break
     return out
 
 
 def _is_expected_violated(prop: Property) -> bool:
     """True if this property is expected to be violated (e.g. ShouldFail diagnostic)."""
-    return "ShouldFail" in prop.name
+    return not prop.extended and "ShouldFail" in prop.name
 
 
 def check_property_concrete(
@@ -147,8 +199,15 @@ def check_property_concrete(
             pre.elements,
             pre.links,
             pre.constraint,
+            reorder=prop.extended,
         )
 
+    if prop.without:
+        pre_bindings = [
+            b for b in pre_bindings
+            if not any(source_model.has_edge(str(l.assoc_type), b[l.source], b[l.target])
+                       for l in prop.without)
+        ]
     if len(pre_bindings) == 0:
         return ConcretePropertyResult(
             property_id=prop.id,
@@ -172,15 +231,20 @@ def check_property_concrete(
             for tgt, src in post.trace_links:
                 targets = traced.get(pre_binding.get(src), set())
                 allowed[tgt] = allowed[tgt] & targets if tgt in allowed else targets
-            witnessed = bool(_find_bindings(
+            count = prop.cardinality
+            cap = (count.threshold + 1 if count.mode != "atleast" else max(1, count.threshold)) if count else 1
+            matches = _find_bindings(
                 transformation.target_metamodel,
                 target_model,
                 post.elements,
                 post.links,
                 post.constraint,
                 allowed=allowed,
-                first_only=True,
-            ))
+                count_root=count.root if count else None,
+                limit=cap,
+                reorder=prop.extended,
+            )
+            witnessed = count.accepts(len(matches)) if count else bool(matches)
             if not post.trace_links:
                 shared_witness = witnessed
         else:
@@ -208,6 +272,9 @@ def check_property_concrete(
                     status="violated",
                     checked_pre_matches=len(pre_bindings),
                     violating_pre_match=rendered,
+                    message=(f"{count.mode} {count.threshold} failed, found "
+                             f"{'at least ' if len(matches) == cap else ''}{len(matches)}"
+                             if count else "violated"),
                 )
 
     return ConcretePropertyResult(

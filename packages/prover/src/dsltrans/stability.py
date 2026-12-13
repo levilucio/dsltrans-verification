@@ -6,6 +6,24 @@ from functools import lru_cache
 from .model import AttrRef, LinkKind, MatchType, VarRef
 
 
+def determined(source, producer, options):
+    """Does the trace key functionally determine this whole source tuple?"""
+    known = {xs[0] for xs in options if len(xs) == 1}
+    # Functional associations in a valid input can determine remaining
+    # variables, e.g. the unique container of a component node.
+    while True:
+        before = len(known)
+        for link in producer.match_links:
+            assoc = source.assoc_by_name[str(link.assoc_type)]
+            if link.source in known and assoc.target_mult[1] == 1:
+                known.add(link.target)
+            if link.target in known and assoc.source_mult[1] == 1:
+                known.add(link.source)
+        if before == len(known):
+            break
+    return len(known) == len(producer.match_elements)
+
+
 def _reader_issue(source, target, earlier, reader):
     for elem in reader.apply_elements:
         keys = {
@@ -69,20 +87,7 @@ def _reader_issue(source, target, earlier, reader):
             if found and not only_unary:
                 return f"Multiple possible earlier creation sites for {label}"
             found = True
-            known = {xs[0] for xs in options if len(xs) == 1}
-            # Functional associations in a valid input can determine remaining
-            # variables, e.g. the unique container of a component node.
-            while True:
-                before = len(known)
-                for link in producer.match_links:
-                    assoc = source.assoc_by_name[str(link.assoc_type)]
-                    if link.source in known and assoc.target_mult[1] == 1:
-                        known.add(link.target)
-                    if link.target in known and assoc.source_mult[1] == 1:
-                        known.add(link.source)
-                if before == len(known):
-                    break
-            if len(known) != len(producer.match_elements):
+            if not determined(source, producer, options):
                 return f"Traces do not determine the binding of {producer.name} for {label}"
     return None
 
@@ -200,10 +205,24 @@ def certified_source_bound(t, prop):
                 if not mm.class_by_id[c].is_abstract
             )
 
-        return (
+        pre = (
             sum(worst(e.class_type) for e in prop.precondition.elements)
             if prop.precondition
             else 0
         )
+        count = prop.cardinality
+        if not count or count.mode == "atleast":
+            return pre
+        # Counting.lean: one support per node or link per violating copy.
+        budget = 0
+        for layer in t.layers:
+            costs = [
+                sum(worst(e.class_type) for e in r.match_elements)
+                + len(r.backward_link_apply_elements) * budget
+                for r in layer.rules
+            ]
+            budget = max([budget, *costs])
+        q = prop.postcondition
+        return pre + (count.threshold + 1) * (len(q.elements) + len(q.links)) * budget
     except (TypeError, ValueError, KeyError, RecursionError):
         return None

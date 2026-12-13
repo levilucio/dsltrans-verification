@@ -157,8 +157,20 @@ def _render_precondition(pre: PreCondition) -> list[str]:
     return lines
 
 
-def _render_postcondition(post: PostCondition) -> list[str]:
-    lines = ["postcondition {"]
+def _render_postcondition(prop: Property) -> list[str]:
+    post = prop.postcondition
+    lines = []
+    if prop.without:
+        lines.append("without {")
+        lines.extend("    " + _render_match_link(link) for link in prop.without)
+        lines.append("}")
+    mode = ""
+    if prop.cardinality:
+        count = prop.cardinality
+        mode = " " + count.mode
+        if count.root is not None:
+            mode += f" {count.threshold} {count.root}"
+    lines.append("postcondition" + mode + " {")
     for elem in post.elements:
         lines.append(f"    {_render_apply_element(elem)}")
     for link in post.links:
@@ -224,7 +236,7 @@ def render_spec(spec) -> str:
             lines.append(f"property {prop.name} {{")
             if prop.precondition is not None:
                 lines.extend(_indent(_render_precondition(prop.precondition)))
-            lines.extend(_indent(_render_postcondition(prop.postcondition)))
+            lines.extend(_indent(_render_postcondition(prop)))
             lines.append("}")
             lines.append("")
         elif isinstance(prop, CompositeProperty):
@@ -233,7 +245,7 @@ def render_spec(spec) -> str:
                 lines.append(f"    atomic {atomic.id} = property {atomic.name} {{")
                 if atomic.precondition is not None:
                     lines.extend(_indent(_indent(_render_precondition(atomic.precondition))))
-                lines.extend(_indent(_indent(_render_postcondition(atomic.postcondition))))
+                lines.extend(_indent(_indent(_render_postcondition(atomic))))
                 lines.append("    }")
             lines.append(f"    formula: {prop.formula}")
             lines.append("}")

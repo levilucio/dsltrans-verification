@@ -31,3 +31,10 @@ run_cmd do
 #print axioms DSLTrans.Checks.owner_optimized
 #print axioms DSLTrans.Slots.capacity_equiv
 #print axioms DSLTrans.repeat_neutral
+#print axioms DSLTrans.Counting.lower_cutoff
+#print axioms DSLTrans.Counting.upper_cutoff
+#print axioms DSLTrans.Counting.exact_cutoff
+#print axioms DSLTrans.Counting.absence_cutoff
+#print axioms DSLTrans.Counting.Example.upper_budget
+#print axioms DSLTrans.Counting.Example.old_bound_fails
+#print axioms DSLTrans.Counting.site_bound

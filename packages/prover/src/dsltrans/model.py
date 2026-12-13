@@ -480,6 +480,32 @@ class PostCondition:
 
 
 @dataclass(frozen=True)
+class Cardinality:
+    """Threshold on distinct assignments to one post variable, per pre-match."""
+    mode: str
+    threshold: int = 0
+    root: Optional[ElementId] = None
+
+    def __post_init__(self):
+        if self.mode not in ("atleast", "atmost", "exactly", "absent"):
+            raise ValueError(f"Unknown cardinality {self.mode}")
+        if type(self.threshold) is not int or self.threshold < 0:
+            raise ValueError("A count must be a nonnegative integer")
+        if self.mode == "absent":
+            if self.root is not None or self.threshold:
+                raise ValueError("absent forbids the whole post-pattern")
+        elif not self.root:
+            raise ValueError("Missing counted post variable")
+
+    def accepts(self, n: int) -> bool:
+        if self.mode == "atleast":
+            return n >= self.threshold
+        if self.mode == "atmost":
+            return n <= self.threshold
+        return n == self.threshold
+
+
+@dataclass(frozen=True)
 class Property:
     """
     Transformation property (contract).
@@ -491,6 +517,12 @@ class Property:
     name: str
     precondition: Optional[PreCondition]
     postcondition: PostCondition
+    cardinality: Optional[Cardinality] = None
+    without: tuple[MatchLink, ...] = ()
+
+    @property
+    def extended(self) -> bool:
+        return bool(self.cardinality or self.without)
 
 
 @dataclass(frozen=True)

@@ -64,6 +64,8 @@ def check_property(
     
     See: dsltrans.tex Definition 24 (Property Satisfaction by Path Condition)
     """
+    if prop.extended:
+        raise NotImplementedError("Use SMTDirectVerifier for counted or negative contracts")
     if mode == CheckMode.SMT:
         return _check_property_smt(pc, prop, transformation)
     else:

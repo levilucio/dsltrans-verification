@@ -275,11 +275,19 @@ def _witness(source, result):
                 (e.assoc_name, e.source_id, e.target_id) for e in source.edges
             ),
             "violating_pre_match": result.violating_pre_match,
+            "reason": result.message,
         },
     )
 
 
-def certify(t, prop):
+def certify(t, prop, timeout_ms=30000):
+    if prop.extended:
+        from .counting import verify_count
+        return verify_count(t, prop, timeout_ms)
+    return _positive(t, prop)
+
+
+def _positive(t, prop):
     """Return a proof, a replayed violation, or an explicit refusal to conclude."""
     try:
         valid, violations = check_fragment(t, prop)
