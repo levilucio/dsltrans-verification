@@ -1,0 +1,6 @@
+name = "dsltrans"
+version = "0.1.0"
+defaultTargets = ["DSLTrans"]
+
+[[lean_lib]]
+name = "DSLTrans"
