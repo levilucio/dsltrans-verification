@@ -1,0 +1,71 @@
+property CDSE1 {
+    precondition {
+        any X : ComponentNode
+    }
+    postcondition exactly 1 Y {
+        Y : Node
+        Y <--trace-- X
+    }
+}
+
+property CDSE2 {
+    precondition {
+        any A : ComponentNode
+        any B : ComponentNode
+    }
+    postcondition absent {
+        O : Node
+        O <--trace-- A
+        O <--trace-- B
+    }
+}
+
+property CDSE3 {
+    precondition {
+        any A : ComponentNode
+        any B : ComponentNode
+        any D : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+    }
+    postcondition exactly 1 X {
+        X : Connector
+        P : Node
+        Q : Node
+        o0 : src -- X.P
+        o1 : dst -- X.Q
+        X <--trace-- D
+        P <--trace-- A
+        Q <--trace-- B
+    }
+}
+
+property CDSE4 {
+    precondition {
+        any A : ComponentNode
+        any B : ComponentNode
+        any C : ComponentNode
+        any D : Dependency
+        any E : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+        direct i2 : src -- E.B
+        direct i3 : dst -- E.C
+    }
+    postcondition atleast 1 X {
+        X : Connector
+        P : Node
+        Q : Node
+        Y : Connector
+        R : Node
+        o0 : src -- X.P
+        o1 : dst -- X.Q
+        o2 : src -- Y.Q
+        o3 : dst -- Y.R
+        X <--trace-- D
+        P <--trace-- A
+        Q <--trace-- B
+        Y <--trace-- E
+        R <--trace-- C
+    }
+}

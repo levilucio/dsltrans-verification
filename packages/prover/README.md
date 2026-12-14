@@ -6,6 +6,8 @@ The [absence experiment](examples/absence/README.md) compares static inference w
 
 [From domain language to DSLTrans properties](docs/natural-language-requirements.md) uses two BPMN alternatives to explore how a Petri net expert can review a proposed translation requirement and spot gaps in its formalization.
 
+[Controlled English and semantic patterns](research/README.md) includes the external study, executable Petri net initialization, proof benchmarks and distinguishing examples.
+
 ## Directory Structure
 
 - **`docs/`**: Documentation and formal theory.

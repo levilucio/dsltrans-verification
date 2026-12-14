@@ -1,0 +1,9 @@
+{
+  "python": "3.12.16",
+  "z3": "4.13.0",
+  "os": "Linux",
+  "machine": "x86_64",
+  "rounds": 21,
+  "warmup": 1,
+  "seed": 236
+}

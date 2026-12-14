@@ -1,0 +1,142 @@
+property CDSE1 {
+    precondition {
+        any X : Place
+    }
+    postcondition exactly 1 Y {
+        Y : Basic
+        Y <--trace-- X
+    }
+}
+
+property CDSE2 {
+    precondition {
+        any X : Place
+    }
+    postcondition exactly 1 Y {
+        Y : OrState
+        Y <--trace-- X
+    }
+}
+
+property CDSE3 {
+    precondition {
+        any A : Place
+        any B : Place
+    }
+    postcondition absent {
+        O : OrState
+        O <--trace-- A
+        O <--trace-- B
+    }
+}
+
+property CDSE4 {
+    precondition {
+        any P : Place
+    }
+    postcondition exactly 1 B {
+        B : Basic
+        O : OrState
+        o0 : contains -- O.B
+        B <--trace-- P
+        O <--trace-- P
+    }
+}
+
+property CDSE5 {
+    precondition {
+        any P : Place
+    }
+    postcondition exactly 1 S {
+        S : State
+        O : OrState
+        o0 : contains -- O.S
+        O <--trace-- P
+    }
+}
+
+property CDSE6 {
+    precondition {
+        any X : Transition
+    }
+    postcondition exactly 1 Y {
+        Y : HyperEdge
+        Y <--trace-- X
+    }
+}
+
+property CDSE7 {
+    precondition {
+        any A : Transition
+        any B : Transition
+    }
+    postcondition absent {
+        O : HyperEdge
+        O <--trace-- A
+        O <--trace-- B
+    }
+}
+
+property CDSE8 {
+    precondition {
+        any P : Place
+        any T : Transition
+        direct i0 : inputArc -- P.T
+    }
+    postcondition atleast 1 O {
+        O : OrState
+        H : HyperEdge
+        o0 : next -- O.H
+        O <--trace-- P
+        H <--trace-- T
+    }
+}
+
+property CDSE9 {
+    precondition {
+        any T : Transition
+        any P : Place
+        direct i0 : outputArc -- T.P
+    }
+    postcondition atleast 1 H {
+        H : HyperEdge
+        O : OrState
+        o0 : next -- H.O
+        H <--trace-- T
+        O <--trace-- P
+    }
+}
+
+property CDSE10 {
+    precondition {
+        any P : Place
+        any T : Transition
+    }
+    without {
+        direct n0 : inputArc -- P.T
+    }
+    postcondition absent {
+        O : OrState
+        H : HyperEdge
+        o0 : next -- O.H
+        O <--trace-- P
+        H <--trace-- T
+    }
+}
+
+property CDSE11 {
+    precondition {
+        any T : Transition
+        any P : Place
+    }
+    without {
+        direct n0 : outputArc -- T.P
+    }
+    postcondition absent {
+        H : HyperEdge
+        O : OrState
+        o0 : next -- H.O
+        H <--trace-- T
+        O <--trace-- P
+    }
+}

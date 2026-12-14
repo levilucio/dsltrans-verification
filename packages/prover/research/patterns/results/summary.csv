@@ -1,0 +1,88 @@
+case,mode,requirements,calls,verdict,median_ms,p95_ms
+D1,before,1,2,HOLDS,22.059,38.435
+D1,core,1,1,HOLDS,0.879,2.815
+D1,static,1,2,HOLDS,1.360,2.492
+D2,before,1,1,HOLDS,5.675,12.618
+D2,core,1,1,HOLDS,5.303,8.002
+D2,static,1,1,HOLDS,4.538,10.002
+D3,before,1,1,HOLDS,76.076,116.010
+D3,core,1,1,HOLDS,77.672,104.099
+D3,static,1,1,HOLDS,82.777,109.884
+P1,before,1,1,HOLDS,0.667,2.269
+P1,core,1,1,HOLDS,0.756,1.955
+P1,static,1,1,HOLDS,0.620,1.521
+P2,before,1,2,HOLDS,19.859,45.273
+P2,core,1,1,HOLDS,0.665,2.997
+P2,static,1,2,HOLDS,0.918,2.231
+P3,before,1,5,HOLDS,70.852,101.752
+P3,core,1,1,HOLDS,0.678,1.746
+P3,static,1,5,HOLDS,3.053,5.585
+P4,before,1,2,HOLDS,19.903,24.472
+P4,core,1,1,HOLDS,0.554,2.000
+P4,static,1,2,HOLDS,0.969,1.706
+P5,before,1,1,HOLDS,0.819,1.655
+P5,core,1,1,HOLDS,0.747,1.244
+P5,static,1,1,HOLDS,0.835,3.153
+P6,before,1,1,HOLDS,0.625,1.376
+P6,core,1,1,HOLDS,0.980,2.352
+P6,static,1,1,HOLDS,0.794,1.690
+P7,before,1,1,HOLDS,21.323,31.646
+P7,core,1,1,HOLDS,22.178,33.594
+P7,static,1,1,HOLDS,25.025,56.021
+P8,before,1,1,HOLDS,22.301,36.418
+P8,core,1,1,HOLDS,22.434,32.979
+P8,static,1,1,HOLDS,22.218,37.222
+S1,before,1,1,HOLDS,0.588,1.810
+S1,core,1,1,HOLDS,0.655,1.161
+S1,static,1,1,HOLDS,0.777,1.421
+S2,before,1,2,HOLDS,18.762,26.985
+S2,core,1,1,HOLDS,0.573,2.959
+S2,static,1,2,HOLDS,0.813,2.569
+S3,before,1,1,HOLDS,0.631,1.509
+S3,core,1,1,HOLDS,0.863,1.490
+S3,static,1,1,HOLDS,0.649,2.055
+U1,before,1,2,HOLDS,23.388,32.181
+U1,core,1,1,HOLDS,1.798,2.701
+U1,static,1,2,HOLDS,2.697,4.857
+U2,before,1,3,HOLDS,48.094,65.112
+U2,core,1,1,HOLDS,2.486,4.411
+U2,static,1,3,HOLDS,4.544,6.739
+U3,before,1,1,HOLDS,0.974,1.828
+U3,core,1,1,HOLDS,0.897,2.257
+U3,static,1,1,HOLDS,0.803,1.824
+additional child,before,1,5,VIOLATED,88.422,132.406
+additional child,static,1,5,VIOLATED,62.157,104.293
+component2deployment,before,3,4,HOLDS,102.258,172.474
+component2deployment,shared,3,4,HOLDS,91.904,118.005
+component2deployment,static,3,4,HOLDS,87.052,103.527
+ignore enrollment,before,1,3,VIOLATED,107.199,171.469
+ignore enrollment,static,1,3,VIOLATED,51.601,69.969
+missing membership,before,1,5,VIOLATED,26.088,40.849
+missing membership,static,1,5,VIOLATED,3.619,7.326
+omit student access,before,1,3,VIOLATED,5.102,24.364
+omit student access,static,1,3,VIOLATED,5.462,9.434
+pn2sc_init,before,8,14,HOLDS,163.092,205.436
+pn2sc_init,shared,8,11,HOLDS,49.263,99.804
+pn2sc_init,static,8,14,HOLDS,49.170,132.238
+repeated-10,shared,40,7,HOLDS,4.593,6.951
+repeated-10,static,40,100,HOLDS,60.340,103.486
+repeated-2,shared,8,7,HOLDS,3.440,6.380
+repeated-2,static,8,20,HOLDS,10.911,14.397
+repeated-5,shared,20,7,HOLDS,3.922,7.794
+repeated-5,static,20,50,HOLDS,27.291,41.423
+reverse endpoints,before,1,1,VIOLATED,3.832,7.178
+reverse endpoints,static,1,1,VIOLATED,4.017,6.518
+reverse incoming arc,before,1,1,VIOLATED,1.812,5.315
+reverse incoming arc,static,1,1,VIOLATED,1.453,1.858
+shared resource place,before,1,2,VIOLATED,21.889,44.768
+shared resource place,static,1,2,VIOLATED,22.067,33.318
+simplepdl2tina,before,3,4,HOLDS,20.800,80.668
+simplepdl2tina,shared,3,3,HOLDS,1.466,4.844
+simplepdl2tina,static,3,4,HOLDS,2.521,9.438
+split relay,before,1,1,VIOLATED,5.032,12.410
+split relay,static,1,1,VIOLATED,3.651,5.628
+spurious incoming arc,before,1,1,VIOLATED,24.161,46.214
+spurious incoming arc,static,1,1,VIOLATED,25.365,44.458
+university2itsystem,before,3,6,HOLDS,72.430,99.680
+university2itsystem,shared,3,6,HOLDS,8.294,12.206
+university2itsystem,static,3,6,HOLDS,7.694,11.559

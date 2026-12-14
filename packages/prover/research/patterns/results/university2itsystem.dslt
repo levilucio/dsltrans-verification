@@ -1,0 +1,102 @@
+property CDSE1 {
+    precondition {
+        any X : Student
+    }
+    postcondition exactly 1 Y {
+        Y : StudentAccount
+        Y <--trace-- X
+    }
+}
+
+property CDSE2 {
+    precondition {
+        any A : Student
+        any B : Student
+    }
+    postcondition absent {
+        O : StudentAccount
+        O <--trace-- A
+        O <--trace-- B
+    }
+}
+
+property CDSE3 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+        direct i1 : members -- D.S
+        direct i2 : enrolled -- S.C
+    }
+    postcondition exactly 1 G {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- S
+    }
+}
+
+property CDSE4 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+    }
+    without {
+        direct n0 : members -- D.S
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- S
+    }
+}
+
+property CDSE5 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+    }
+    without {
+        direct n0 : enrolled -- S.C
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- S
+    }
+}
+
+property CDSE6 {
+    precondition {
+        any P : Professor
+        any C : Course
+    }
+    without {
+        direct n0 : teaches -- P.C
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StaffAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- P
+    }
+}

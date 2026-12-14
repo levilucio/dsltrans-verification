@@ -1,0 +1,1894 @@
+{
+  "additional child": {
+    "before": {
+      "CDSE5": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "s5"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          },
+          "s5": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          }
+        },
+        "reason": "exactly 1 failed, found at least 2",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "s5"
+        }
+      }
+    },
+    "static": {
+      "CDSE5": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "s4"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          },
+          "s4": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          }
+        },
+        "reason": "exactly 1 failed, found at least 2",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "s4"
+        }
+      }
+    }
+  },
+  "ignore enrollment": {
+    "before": {
+      "CDSE5": {
+        "edges": [
+          [
+            "courses",
+            "s6",
+            "s2"
+          ],
+          [
+            "depts",
+            "s7",
+            "s6"
+          ],
+          [
+            "members",
+            "s6",
+            "required_1"
+          ],
+          [
+            "members",
+            "s6",
+            "s9"
+          ],
+          [
+            "teaches",
+            "required_1",
+            "s2"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Professor",
+            "slot": 0
+          },
+          "s2": {
+            "attributes": {},
+            "class": "Course",
+            "slot": 0
+          },
+          "s6": {
+            "attributes": {},
+            "class": "Department",
+            "slot": 0
+          },
+          "s7": {
+            "attributes": {},
+            "class": "University",
+            "slot": 0
+          },
+          "s9": {
+            "attributes": {},
+            "class": "Student",
+            "slot": 0
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Course": [
+            0
+          ],
+          "Department": [
+            0
+          ],
+          "Professor": [
+            0
+          ],
+          "Student": [
+            0
+          ],
+          "University": [
+            0
+          ]
+        },
+        "source_links": {
+          "courses": [
+            [
+              0,
+              0
+            ]
+          ],
+          "depts": [
+            [
+              0,
+              0
+            ]
+          ],
+          "members": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "teaches": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "C": "s2",
+          "D": "s6",
+          "S": "s9"
+        }
+      }
+    },
+    "static": {
+      "CDSE5": {
+        "edges": [
+          [
+            "courses",
+            "s6",
+            "s8"
+          ],
+          [
+            "depts",
+            "s7",
+            "s6"
+          ],
+          [
+            "members",
+            "s6",
+            "required_1"
+          ],
+          [
+            "members",
+            "s6",
+            "s2"
+          ],
+          [
+            "teaches",
+            "required_1",
+            "s8"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Professor",
+            "slot": 0
+          },
+          "s2": {
+            "attributes": {},
+            "class": "Student",
+            "slot": 0
+          },
+          "s6": {
+            "attributes": {},
+            "class": "Department",
+            "slot": 0
+          },
+          "s7": {
+            "attributes": {},
+            "class": "University",
+            "slot": 0
+          },
+          "s8": {
+            "attributes": {},
+            "class": "Course",
+            "slot": 0
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Course": [
+            0
+          ],
+          "Department": [
+            0
+          ],
+          "Professor": [
+            0
+          ],
+          "Student": [
+            0
+          ],
+          "University": [
+            0
+          ]
+        },
+        "source_links": {
+          "courses": [
+            [
+              0,
+              0
+            ]
+          ],
+          "depts": [
+            [
+              0,
+              0
+            ]
+          ],
+          "members": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "teaches": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "C": "s8",
+          "D": "s6",
+          "S": "s2"
+        }
+      }
+    }
+  },
+  "missing membership": {
+    "before": {
+      "CDSE4": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "P"
+          ]
+        ],
+        "nodes": {
+          "P": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "P"
+        }
+      },
+      "CDSE5": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "P"
+          ]
+        ],
+        "nodes": {
+          "P": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "P"
+        }
+      }
+    },
+    "static": {
+      "CDSE4": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "P"
+          ]
+        ],
+        "nodes": {
+          "P": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "P"
+        }
+      },
+      "CDSE5": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "P"
+          ]
+        ],
+        "nodes": {
+          "P": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "P"
+        }
+      }
+    }
+  },
+  "omit student access": {
+    "before": {
+      "CDSE3": {
+        "edges": [
+          [
+            "courses",
+            "D",
+            "C"
+          ],
+          [
+            "depts",
+            "required_1",
+            "D"
+          ],
+          [
+            "enrolled",
+            "S",
+            "C"
+          ],
+          [
+            "members",
+            "D",
+            "S"
+          ],
+          [
+            "members",
+            "D",
+            "required_2"
+          ],
+          [
+            "teaches",
+            "required_2",
+            "C"
+          ]
+        ],
+        "nodes": {
+          "C": {
+            "attributes": {},
+            "class": "Course",
+            "slot": 0
+          },
+          "D": {
+            "attributes": {},
+            "class": "Department",
+            "slot": 0
+          },
+          "S": {
+            "attributes": {},
+            "class": "Student",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "University",
+            "slot": 0
+          },
+          "required_2": {
+            "attributes": {},
+            "class": "Professor",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Course": [
+            0
+          ],
+          "Department": [
+            0
+          ],
+          "Professor": [
+            0
+          ],
+          "Student": [
+            0
+          ],
+          "University": [
+            0
+          ]
+        },
+        "source_links": {
+          "courses": [
+            [
+              0,
+              0
+            ]
+          ],
+          "depts": [
+            [
+              0,
+              0
+            ]
+          ],
+          "enrolled": [
+            [
+              0,
+              0
+            ]
+          ],
+          "members": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "teaches": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "C": "C",
+          "D": "D",
+          "S": "S"
+        }
+      }
+    },
+    "static": {
+      "CDSE3": {
+        "edges": [
+          [
+            "courses",
+            "D",
+            "C"
+          ],
+          [
+            "depts",
+            "required_1",
+            "D"
+          ],
+          [
+            "enrolled",
+            "S",
+            "C"
+          ],
+          [
+            "members",
+            "D",
+            "S"
+          ],
+          [
+            "members",
+            "D",
+            "required_2"
+          ],
+          [
+            "teaches",
+            "required_2",
+            "C"
+          ]
+        ],
+        "nodes": {
+          "C": {
+            "attributes": {},
+            "class": "Course",
+            "slot": 0
+          },
+          "D": {
+            "attributes": {},
+            "class": "Department",
+            "slot": 0
+          },
+          "S": {
+            "attributes": {},
+            "class": "Student",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "University",
+            "slot": 0
+          },
+          "required_2": {
+            "attributes": {},
+            "class": "Professor",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Course": [
+            0
+          ],
+          "Department": [
+            0
+          ],
+          "Professor": [
+            0
+          ],
+          "Student": [
+            0
+          ],
+          "University": [
+            0
+          ]
+        },
+        "source_links": {
+          "courses": [
+            [
+              0,
+              0
+            ]
+          ],
+          "depts": [
+            [
+              0,
+              0
+            ]
+          ],
+          "enrolled": [
+            [
+              0,
+              0
+            ]
+          ],
+          "members": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "teaches": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "C": "C",
+          "D": "D",
+          "S": "S"
+        }
+      }
+    }
+  },
+  "reverse endpoints": {
+    "before": {
+      "CDSE4": {
+        "edges": [
+          [
+            "dst",
+            "D",
+            "B"
+          ],
+          [
+            "dst",
+            "E",
+            "C"
+          ],
+          [
+            "edges",
+            "required_1",
+            "D"
+          ],
+          [
+            "edges",
+            "required_1",
+            "E"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "A"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "B"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "C"
+          ],
+          [
+            "src",
+            "D",
+            "A"
+          ],
+          [
+            "src",
+            "E",
+            "B"
+          ]
+        ],
+        "nodes": {
+          "A": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 0
+          },
+          "B": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 1
+          },
+          "C": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 2
+          },
+          "D": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 0
+          },
+          "E": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 1
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "ComponentModel",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "ComponentModel": [
+            0
+          ],
+          "ComponentNode": [
+            0,
+            1,
+            2
+          ],
+          "Dependency": [
+            0,
+            1
+          ]
+        },
+        "source_links": {
+          "dst": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "nodes": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "src": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D",
+          "E": "E"
+        }
+      }
+    },
+    "static": {
+      "CDSE4": {
+        "edges": [
+          [
+            "dst",
+            "D",
+            "B"
+          ],
+          [
+            "dst",
+            "E",
+            "C"
+          ],
+          [
+            "edges",
+            "required_1",
+            "D"
+          ],
+          [
+            "edges",
+            "required_1",
+            "E"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "A"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "B"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "C"
+          ],
+          [
+            "src",
+            "D",
+            "A"
+          ],
+          [
+            "src",
+            "E",
+            "B"
+          ]
+        ],
+        "nodes": {
+          "A": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 0
+          },
+          "B": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 1
+          },
+          "C": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 2
+          },
+          "D": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 0
+          },
+          "E": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 1
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "ComponentModel",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "ComponentModel": [
+            0
+          ],
+          "ComponentNode": [
+            0,
+            1,
+            2
+          ],
+          "Dependency": [
+            0,
+            1
+          ]
+        },
+        "source_links": {
+          "dst": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "nodes": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "src": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D",
+          "E": "E"
+        }
+      }
+    }
+  },
+  "reverse incoming arc": {
+    "before": {
+      "CDSE8": {
+        "edges": [
+          [
+            "inputArc",
+            "P",
+            "T"
+          ],
+          [
+            "places",
+            "required_1",
+            "P"
+          ],
+          [
+            "transitions",
+            "required_1",
+            "T"
+          ]
+        ],
+        "nodes": {
+          "P": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "T": {
+            "attributes": {},
+            "class": "Transition",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ],
+          "Transition": [
+            0
+          ]
+        },
+        "source_links": {
+          "inputArc": [
+            [
+              0,
+              0
+            ]
+          ],
+          "places": [
+            [
+              0,
+              0
+            ]
+          ],
+          "transitions": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "P",
+          "T": "T"
+        }
+      }
+    },
+    "static": {
+      "CDSE8": {
+        "edges": [
+          [
+            "inputArc",
+            "P",
+            "T"
+          ],
+          [
+            "places",
+            "required_1",
+            "P"
+          ],
+          [
+            "transitions",
+            "required_1",
+            "T"
+          ]
+        ],
+        "nodes": {
+          "P": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "T": {
+            "attributes": {},
+            "class": "Transition",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ],
+          "Transition": [
+            0
+          ]
+        },
+        "source_links": {
+          "inputArc": [
+            [
+              0,
+              0
+            ]
+          ],
+          "places": [
+            [
+              0,
+              0
+            ]
+          ],
+          "transitions": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "P",
+          "T": "T"
+        }
+      }
+    }
+  },
+  "shared resource place": {
+    "before": {
+      "CDSE1": {
+        "edges": [
+          [
+            "resources",
+            "required_1",
+            "X"
+          ],
+          [
+            "root",
+            "required_2",
+            "required_1"
+          ]
+        ],
+        "nodes": {
+          "X": {
+            "attributes": {},
+            "class": "Resource",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Process",
+            "slot": 0
+          },
+          "required_2": {
+            "attributes": {},
+            "class": "Model",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Model": [
+            0
+          ],
+          "Process": [
+            0
+          ],
+          "Resource": [
+            0
+          ]
+        },
+        "source_links": {
+          "resources": [
+            [
+              0,
+              0
+            ]
+          ],
+          "root": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "X": "X"
+        }
+      },
+      "CDSE2": {
+        "edges": [
+          [
+            "resources",
+            "required_1",
+            "s0"
+          ],
+          [
+            "resources",
+            "required_1",
+            "s1"
+          ],
+          [
+            "root",
+            "required_2",
+            "required_1"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Process",
+            "slot": 0
+          },
+          "required_2": {
+            "attributes": {},
+            "class": "Model",
+            "slot": 0
+          },
+          "s0": {
+            "attributes": {},
+            "class": "Resource",
+            "slot": 0
+          },
+          "s1": {
+            "attributes": {},
+            "class": "Resource",
+            "slot": 1
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Model": [
+            0
+          ],
+          "Process": [
+            0
+          ],
+          "Resource": [
+            0,
+            1
+          ]
+        },
+        "source_links": {
+          "resources": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "root": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "A": "s0",
+          "B": "s1"
+        }
+      }
+    },
+    "static": {
+      "CDSE1": {
+        "edges": [
+          [
+            "resources",
+            "required_1",
+            "X"
+          ],
+          [
+            "root",
+            "required_2",
+            "required_1"
+          ]
+        ],
+        "nodes": {
+          "X": {
+            "attributes": {},
+            "class": "Resource",
+            "slot": 0
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "Process",
+            "slot": 0
+          },
+          "required_2": {
+            "attributes": {},
+            "class": "Model",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "Model": [
+            0
+          ],
+          "Process": [
+            0
+          ],
+          "Resource": [
+            0
+          ]
+        },
+        "source_links": {
+          "resources": [
+            [
+              0,
+              0
+            ]
+          ],
+          "root": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "X": "X"
+        }
+      },
+      "CDSE2": {
+        "edges": [
+          [
+            "resources",
+            "required_1",
+            "s0"
+          ],
+          [
+            "resources",
+            "required_1",
+            "s1"
+          ],
+          [
+            "root",
+            "required_2",
+            "required_1"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Process",
+            "slot": 0
+          },
+          "required_2": {
+            "attributes": {},
+            "class": "Model",
+            "slot": 0
+          },
+          "s0": {
+            "attributes": {},
+            "class": "Resource",
+            "slot": 0
+          },
+          "s1": {
+            "attributes": {},
+            "class": "Resource",
+            "slot": 1
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Model": [
+            0
+          ],
+          "Process": [
+            0
+          ],
+          "Resource": [
+            0,
+            1
+          ]
+        },
+        "source_links": {
+          "resources": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "root": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "A": "s0",
+          "B": "s1"
+        }
+      }
+    }
+  },
+  "split relay": {
+    "before": {
+      "CDSE4": {
+        "edges": [
+          [
+            "dst",
+            "D",
+            "B"
+          ],
+          [
+            "dst",
+            "E",
+            "C"
+          ],
+          [
+            "edges",
+            "required_1",
+            "D"
+          ],
+          [
+            "edges",
+            "required_1",
+            "E"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "A"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "B"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "C"
+          ],
+          [
+            "src",
+            "D",
+            "A"
+          ],
+          [
+            "src",
+            "E",
+            "B"
+          ]
+        ],
+        "nodes": {
+          "A": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 0
+          },
+          "B": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 1
+          },
+          "C": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 2
+          },
+          "D": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 0
+          },
+          "E": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 1
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "ComponentModel",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "ComponentModel": [
+            0
+          ],
+          "ComponentNode": [
+            0,
+            1,
+            2
+          ],
+          "Dependency": [
+            0,
+            1
+          ]
+        },
+        "source_links": {
+          "dst": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "nodes": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "src": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D",
+          "E": "E"
+        }
+      }
+    },
+    "static": {
+      "CDSE4": {
+        "edges": [
+          [
+            "dst",
+            "D",
+            "B"
+          ],
+          [
+            "dst",
+            "E",
+            "C"
+          ],
+          [
+            "edges",
+            "required_1",
+            "D"
+          ],
+          [
+            "edges",
+            "required_1",
+            "E"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "A"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "B"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "C"
+          ],
+          [
+            "src",
+            "D",
+            "A"
+          ],
+          [
+            "src",
+            "E",
+            "B"
+          ]
+        ],
+        "nodes": {
+          "A": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 0
+          },
+          "B": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 1
+          },
+          "C": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 2
+          },
+          "D": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 0
+          },
+          "E": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 1
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "ComponentModel",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "ComponentModel": [
+            0
+          ],
+          "ComponentNode": [
+            0,
+            1,
+            2
+          ],
+          "Dependency": [
+            0,
+            1
+          ]
+        },
+        "source_links": {
+          "dst": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "nodes": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "src": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D",
+          "E": "E"
+        }
+      }
+    }
+  },
+  "spurious incoming arc": {
+    "before": {
+      "CDSE10": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "s3"
+          ],
+          [
+            "transitions",
+            "required_1",
+            "s4"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          },
+          "s3": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "s4": {
+            "attributes": {},
+            "class": "Transition",
+            "slot": 0
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ],
+          "Transition": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ],
+          "transitions": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "s3",
+          "T": "s4"
+        }
+      }
+    },
+    "static": {
+      "CDSE10": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "s3"
+          ],
+          [
+            "transitions",
+            "required_1",
+            "s4"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          },
+          "s3": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "s4": {
+            "attributes": {},
+            "class": "Transition",
+            "slot": 0
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ],
+          "Transition": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ],
+          "transitions": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "s3",
+          "T": "s4"
+        }
+      }
+    }
+  }
+}

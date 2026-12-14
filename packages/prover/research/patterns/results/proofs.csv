@@ -1,0 +1,389 @@
+case,mode,requirement,contract,verdict,reason
+U1,static,U1,CDSE1,HOLDS,Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites
+U1,static,U1,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+additional child,before,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+additional child,before,P3,CDSE3,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+additional child,before,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+additional child,before,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+additional child,before,P3,CDSE5,VIOLATED,Replayed on a well-formed source with the full transformation
+ignore enrollment,before,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+ignore enrollment,before,U2,CDSE4,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+ignore enrollment,before,U2,CDSE5,VIOLATED,Replayed on a well-formed source with the full transformation
+D2,before,D2,CDSE3,HOLDS,Stable projection verified across 9 source cases. Trace keys bound distinct roots to 1 creation sites
+P1,before,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P3,core,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+pn2sc_init,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+pn2sc_init,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+pn2sc_init,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+pn2sc_init,static,P5,CDSE8,HOLDS,Stable projection verified across 1 source cases
+pn2sc_init,static,P6,CDSE9,HOLDS,Stable projection verified across 1 source cases
+pn2sc_init,static,P7,CDSE10,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+pn2sc_init,static,P8,CDSE11,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+split relay,static,D3,CDSE4,VIOLATED,Replayed on a well-formed source with the full transformation
+D1,core,D1,CDSE1,HOLDS,Stable projection verified across 2 source cases. Trace keys bound distinct roots to 1 creation sites
+P8,static,P8,CDSE11,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+repeated-2,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-2,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-2,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-2,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-2,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-2,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-2,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-2,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+U2,before,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+U2,before,U2,CDSE4,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+U2,before,U2,CDSE5,HOLDS,"Static absence proof. Every eligible producer of G requires enrolled(S, C)"
+simplepdl2tina,shared,S1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+simplepdl2tina,shared,S2,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+simplepdl2tina,shared,S3,CDSE3,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites
+S1,static,S1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+spurious incoming arc,before,P7,CDSE10,VIOLATED,Replayed on a well-formed source with the full transformation
+P2,before,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P2,before,P2,CDSE3,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+ignore enrollment,static,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+ignore enrollment,static,U2,CDSE4,HOLDS,Static absence proof. Unique owner via courses requires members at G
+ignore enrollment,static,U2,CDSE5,VIOLATED,Replayed on a well-formed source with the full transformation
+P2,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P2,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+shared resource place,before,S2,CDSE1,VIOLATED,Replayed on a well-formed source with the full transformation
+shared resource place,before,S2,CDSE2,VIOLATED,Replayed on a well-formed source with the full transformation
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+S2,before,S2,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+S2,before,S2,CDSE2,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+S1,before,S1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P1,core,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+simplepdl2tina,before,S1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+simplepdl2tina,before,S2,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+simplepdl2tina,before,S2,CDSE2,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+simplepdl2tina,before,S3,CDSE3,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites
+component2deployment,static,D1,CDSE1,HOLDS,Stable projection verified across 2 source cases. Trace keys bound distinct roots to 1 creation sites
+component2deployment,static,D1,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+component2deployment,static,D2,CDSE3,HOLDS,Stable projection verified across 9 source cases. Trace keys bound distinct roots to 1 creation sites
+component2deployment,static,D3,CDSE4,HOLDS,Stable projection verified across 76 source cases
+university2itsystem,static,U1,CDSE1,HOLDS,Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites
+university2itsystem,static,U1,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+university2itsystem,static,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+university2itsystem,static,U2,CDSE4,HOLDS,Static absence proof. Unique owner via courses requires members at G
+university2itsystem,static,U2,CDSE5,HOLDS,"Static absence proof. Every eligible producer of G requires enrolled(S, C)"
+university2itsystem,static,U3,CDSE6,HOLDS,"Static absence proof. Every eligible producer of G requires teaches(P, C)"
+missing membership,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+missing membership,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+missing membership,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+missing membership,static,P3,CDSE4,VIOLATED,Replayed on a well-formed source with the full transformation
+missing membership,static,P3,CDSE5,VIOLATED,Replayed on a well-formed source with the full transformation
+P2,core,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P7,core,P7,CDSE10,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+spurious incoming arc,static,P7,CDSE10,VIOLATED,Replayed on a well-formed source with the full transformation
+reverse incoming arc,static,P5,CDSE8,VIOLATED,Replayed on a well-formed source with the full transformation
+pn2sc_init,shared,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,shared,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,shared,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+pn2sc_init,shared,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,shared,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+pn2sc_init,shared,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,shared,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+pn2sc_init,shared,P5,CDSE8,HOLDS,Stable projection verified across 1 source cases
+pn2sc_init,shared,P6,CDSE9,HOLDS,Stable projection verified across 1 source cases
+pn2sc_init,shared,P7,CDSE10,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+pn2sc_init,shared,P8,CDSE11,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+S3,before,S3,CDSE3,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites
+P6,before,P6,CDSE9,HOLDS,Stable projection verified across 1 source cases
+component2deployment,before,D1,CDSE1,HOLDS,Stable projection verified across 2 source cases. Trace keys bound distinct roots to 1 creation sites
+component2deployment,before,D1,CDSE2,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+component2deployment,before,D2,CDSE3,HOLDS,Stable projection verified across 9 source cases. Trace keys bound distinct roots to 1 creation sites
+component2deployment,before,D3,CDSE4,HOLDS,Stable projection verified across 76 source cases
+reverse endpoints,static,D3,CDSE4,VIOLATED,Replayed on a well-formed source with the full transformation
+D1,before,D1,CDSE1,HOLDS,Stable projection verified across 2 source cases. Trace keys bound distinct roots to 1 creation sites
+D1,before,D1,CDSE2,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+D3,core,D3,CDSE4,HOLDS,Stable projection verified across 76 source cases
+P6,static,P6,CDSE9,HOLDS,Stable projection verified across 1 source cases
+P5,before,P5,CDSE8,HOLDS,Stable projection verified across 1 source cases
+component2deployment,shared,D1,CDSE1,HOLDS,Stable projection verified across 2 source cases. Trace keys bound distinct roots to 1 creation sites
+component2deployment,shared,D1,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+component2deployment,shared,D2,CDSE3,HOLDS,Stable projection verified across 9 source cases. Trace keys bound distinct roots to 1 creation sites
+component2deployment,shared,D3,CDSE4,HOLDS,Stable projection verified across 76 source cases
+repeated-5,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-5,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-5,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-5,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-5,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-5,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+D3,before,D3,CDSE4,HOLDS,Stable projection verified across 76 source cases
+P3,before,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P3,before,P3,CDSE3,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+P3,before,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P3,before,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P3,before,P3,CDSE5,HOLDS,"Stable projection verified across 1 source cases. No 2-witness violation (full pattern, UNSAT)"
+S3,static,S3,CDSE3,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites
+repeated-2,shared,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,shared,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,shared,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-2,shared,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,shared,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-2,shared,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-2,shared,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+S1,core,S1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+U2,core,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+D2,static,D2,CDSE3,HOLDS,Stable projection verified across 9 source cases. Trace keys bound distinct roots to 1 creation sites
+P8,before,P8,CDSE11,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+university2itsystem,shared,U1,CDSE1,HOLDS,Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites
+university2itsystem,shared,U1,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+university2itsystem,shared,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+university2itsystem,shared,U2,CDSE4,HOLDS,Static absence proof. Unique owner via courses requires members at G
+university2itsystem,shared,U2,CDSE5,HOLDS,"Static absence proof. Every eligible producer of G requires enrolled(S, C)"
+university2itsystem,shared,U3,CDSE6,HOLDS,"Static absence proof. Every eligible producer of G requires teaches(P, C)"
+omit student access,static,U2,CDSE3,VIOLATED,Replayed on a well-formed source with the full transformation
+omit student access,static,U2,CDSE4,HOLDS,Static absence proof. No producer of G supports all required traces
+omit student access,static,U2,CDSE5,HOLDS,Static absence proof. No producer of G supports all required traces
+P7,before,P7,CDSE10,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+D1,static,D1,CDSE1,HOLDS,Stable projection verified across 2 source cases. Trace keys bound distinct roots to 1 creation sites
+D1,static,D1,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+P8,core,P8,CDSE11,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+pn2sc_init,before,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,before,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,before,P2,CDSE3,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+pn2sc_init,before,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,before,P3,CDSE3,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+pn2sc_init,before,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,before,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,before,P3,CDSE5,HOLDS,"Stable projection verified across 1 source cases. No 2-witness violation (full pattern, UNSAT)"
+pn2sc_init,before,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+pn2sc_init,before,P4,CDSE7,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+pn2sc_init,before,P5,CDSE8,HOLDS,Stable projection verified across 1 source cases
+pn2sc_init,before,P6,CDSE9,HOLDS,Stable projection verified across 1 source cases
+pn2sc_init,before,P7,CDSE10,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+pn2sc_init,before,P8,CDSE11,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+U1,before,U1,CDSE1,HOLDS,Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites
+U1,before,U1,CDSE2,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+S2,static,S2,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+S2,static,S2,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+university2itsystem,before,U1,CDSE1,HOLDS,Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites
+university2itsystem,before,U1,CDSE2,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+university2itsystem,before,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+university2itsystem,before,U2,CDSE4,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+university2itsystem,before,U2,CDSE5,HOLDS,"Static absence proof. Every eligible producer of G requires enrolled(S, C)"
+university2itsystem,before,U3,CDSE6,HOLDS,"Static absence proof. Every eligible producer of G requires teaches(P, C)"
+P6,core,P6,CDSE9,HOLDS,Stable projection verified across 1 source cases
+reverse incoming arc,before,P5,CDSE8,VIOLATED,Replayed on a well-formed source with the full transformation
+repeated-5,shared,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,shared,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,shared,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-5,shared,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,shared,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-5,shared,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-5,shared,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+S2,core,S2,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+S3,core,S3,CDSE3,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites
+P5,static,P5,CDSE8,HOLDS,Stable projection verified across 1 source cases
+U1,core,U1,CDSE1,HOLDS,Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites
+split relay,before,D3,CDSE4,VIOLATED,Replayed on a well-formed source with the full transformation
+U3,core,U3,CDSE6,HOLDS,"Static absence proof. Every eligible producer of G requires teaches(P, C)"
+omit student access,before,U2,CDSE3,VIOLATED,Replayed on a well-formed source with the full transformation
+omit student access,before,U2,CDSE4,HOLDS,Static absence proof. No producer of G supports all required traces
+omit student access,before,U2,CDSE5,HOLDS,Static absence proof. No producer of G supports all required traces
+D2,core,D2,CDSE3,HOLDS,Stable projection verified across 9 source cases. Trace keys bound distinct roots to 1 creation sites
+U2,static,U2,CDSE3,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites
+U2,static,U2,CDSE4,HOLDS,Static absence proof. Unique owner via courses requires members at G
+U2,static,U2,CDSE5,HOLDS,"Static absence proof. Every eligible producer of G requires enrolled(S, C)"
+P7,static,P7,CDSE10,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+P3,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P3,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+P3,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P3,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P3,static,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+P4,before,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P4,before,P4,CDSE7,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+D3,static,D3,CDSE4,HOLDS,Stable projection verified across 76 source cases
+missing membership,before,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+missing membership,before,P3,CDSE3,HOLDS,"No 1-witness violation (full pattern, UNSAT)"
+missing membership,before,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+missing membership,before,P3,CDSE4,VIOLATED,Replayed on a well-formed source with the full transformation
+missing membership,before,P3,CDSE5,VIOLATED,Replayed on a well-formed source with the full transformation
+U3,static,U3,CDSE6,HOLDS,"Static absence proof. Every eligible producer of G requires teaches(P, C)"
+shared resource place,static,S2,CDSE1,VIOLATED,Replayed on a well-formed source with the full transformation
+shared resource place,static,S2,CDSE2,VIOLATED,Replayed on a well-formed source with the full transformation
+P1,static,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+additional child,static,P3,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+additional child,static,P3,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+additional child,static,P3,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+additional child,static,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+additional child,static,P3,CDSE5,VIOLATED,Replayed on a well-formed source with the full transformation
+U3,before,U3,CDSE6,HOLDS,"Static absence proof. Every eligible producer of G requires teaches(P, C)"
+P5,core,P5,CDSE8,HOLDS,Stable projection verified across 1 source cases
+simplepdl2tina,static,S1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+simplepdl2tina,static,S2,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+simplepdl2tina,static,S2,CDSE2,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+simplepdl2tina,static,S3,CDSE3,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites
+P4,core,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+reverse endpoints,before,D3,CDSE4,VIOLATED,Replayed on a well-formed source with the full transformation
+P4,static,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+P4,static,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,shared,P1,CDSE1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,shared,P2,CDSE2,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,shared,P2,CDSE3,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B
+repeated-10,shared,P3,CDSE4,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,shared,P3,CDSE5,HOLDS,Stable projection verified across 1 source cases. Single fresh child at a unary edge site
+repeated-10,shared,P4,CDSE6,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites
+repeated-10,shared,P4,CDSE7,HOLDS,Static absence proof. Single origin of O excludes sharing by A and B

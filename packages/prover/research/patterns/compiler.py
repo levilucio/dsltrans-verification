@@ -1,14 +1,15 @@
 """CDSE 0.2. Expand semantic phrases before submitting atomic DSLTrans contracts."""
 
-from dataclasses import dataclass
-from pathlib import Path
 import csv
 import json
 import re
+from dataclasses import dataclass
+from pathlib import Path
 
 from pilot import cde
-from dsltrans.parser import parse_dsltrans
+
 from dsltrans.counting import validate_contract
+from dsltrans.parser import ParsedSpec, parse_dsltrans
 from dsltrans.smt_direct import SMTDirectConfig, SMTDirectVerifier
 
 HERE = Path(__file__).resolve().parent
@@ -49,7 +50,7 @@ def expand(domain, sentence):
 @dataclass(frozen=True)
 class Plan:
     domain: str
-    spec: object
+    spec: ParsedSpec
     groups: dict
     blocks: str
 
@@ -100,14 +101,14 @@ def conjunction(results):
     return "UNKNOWN"
 
 
-def verify(plan, keys=None, share=True, first=False, timeout=10000):
+def verify(plan, keys=None, share=True, timeout=10000):
     """Sharing is scoped to the current specification, prover config and run."""
     verifier = SMTDirectVerifier(plan.spec, SMTDirectConfig(timeout_ms=timeout))
     props = {p.name: p for p in plan.spec.properties}
     cache, checks, verdicts = {}, [], []
     for key in plan.groups if keys is None else keys:
         results = []
-        for name in plan.groups[key][:1] if first else plan.groups[key]:
+        for name in plan.groups[key]:
             if not share or name not in cache:
                 result = verifier.verify_property(props[name])
                 checks.append((key, name, result))

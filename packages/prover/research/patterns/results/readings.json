@@ -1,0 +1,453 @@
+[
+  {
+    "change": "additional child",
+    "domain": "pn2sc_init",
+    "original": "both hold",
+    "question": "May the initial OR state contain any other state?",
+    "stronger": {
+      "contracts": [
+        "CDSE2",
+        "CDSE3",
+        "CDSE1",
+        "CDSE4",
+        "CDSE5"
+      ],
+      "result": "VIOLATED",
+      "witness": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "s5"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          },
+          "s5": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          }
+        },
+        "reason": "exactly 1 failed, found at least 2",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "s5"
+        }
+      }
+    },
+    "text": "Initialize each place with its basic state inside its own OR state.",
+    "weaker": {
+      "contracts": [
+        "CDSE2",
+        "CDSE3",
+        "CDSE1",
+        "CDSE4"
+      ],
+      "result": "HOLDS",
+      "witness": null
+    }
+  },
+  {
+    "change": "spurious incoming arc",
+    "domain": "pn2sc_init",
+    "original": "both hold",
+    "question": "May an extra connection appear between two representatives?",
+    "stronger": {
+      "contracts": [
+        "CDSE8",
+        "CDSE10"
+      ],
+      "result": "VIOLATED",
+      "witness": {
+        "edges": [
+          [
+            "places",
+            "required_1",
+            "s3"
+          ],
+          [
+            "transitions",
+            "required_1",
+            "s4"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Net",
+            "slot": 0
+          },
+          "s3": {
+            "attributes": {},
+            "class": "Place",
+            "slot": 0
+          },
+          "s4": {
+            "attributes": {},
+            "class": "Transition",
+            "slot": 0
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Net": [
+            0
+          ],
+          "Place": [
+            0
+          ],
+          "Transition": [
+            0
+          ]
+        },
+        "source_links": {
+          "places": [
+            [
+              0,
+              0
+            ]
+          ],
+          "transitions": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "P": "s3",
+          "T": "s4"
+        }
+      }
+    },
+    "text": "Translate the input arcs into connections between the corresponding states.",
+    "weaker": {
+      "contracts": [
+        "CDSE8"
+      ],
+      "result": "HOLDS",
+      "witness": null
+    }
+  },
+  {
+    "change": "ignore enrollment",
+    "domain": "university2itsystem",
+    "original": "both hold",
+    "question": "Must unmatched student and course pairs have zero such grants?",
+    "stronger": {
+      "contracts": [
+        "CDSE3",
+        "CDSE4",
+        "CDSE5"
+      ],
+      "result": "VIOLATED",
+      "witness": {
+        "edges": [
+          [
+            "courses",
+            "s9",
+            "s6"
+          ],
+          [
+            "depts",
+            "s10",
+            "s9"
+          ],
+          [
+            "members",
+            "s9",
+            "required_1"
+          ],
+          [
+            "members",
+            "s9",
+            "s2"
+          ],
+          [
+            "teaches",
+            "required_1",
+            "s6"
+          ]
+        ],
+        "nodes": {
+          "required_1": {
+            "attributes": {},
+            "class": "Professor",
+            "slot": 0
+          },
+          "s10": {
+            "attributes": {},
+            "class": "University",
+            "slot": 0
+          },
+          "s2": {
+            "attributes": {},
+            "class": "Student",
+            "slot": 0
+          },
+          "s6": {
+            "attributes": {},
+            "class": "Course",
+            "slot": 0
+          },
+          "s9": {
+            "attributes": {},
+            "class": "Department",
+            "slot": 0
+          }
+        },
+        "reason": "absent 0 failed, found at least 1",
+        "source_elements": {
+          "Course": [
+            0
+          ],
+          "Department": [
+            0
+          ],
+          "Professor": [
+            0
+          ],
+          "Student": [
+            0
+          ],
+          "University": [
+            0
+          ]
+        },
+        "source_links": {
+          "courses": [
+            [
+              0,
+              0
+            ]
+          ],
+          "depts": [
+            [
+              0,
+              0
+            ]
+          ],
+          "members": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "teaches": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "C": "s6",
+          "D": "s9",
+          "S": "s2"
+        }
+      }
+    },
+    "text": "Record one grant per enrolled student on courses in their department.",
+    "weaker": {
+      "contracts": [
+        "CDSE3"
+      ],
+      "result": "HOLDS",
+      "witness": null
+    }
+  },
+  {
+    "change": "split relay",
+    "domain": "component2deployment",
+    "original": "both hold",
+    "question": "Must the two connectors meet at the very same deployed node?",
+    "stronger": {
+      "contracts": [
+        "CDSE3",
+        "CDSE4"
+      ],
+      "result": "VIOLATED",
+      "witness": {
+        "edges": [
+          [
+            "dst",
+            "D",
+            "B"
+          ],
+          [
+            "dst",
+            "E",
+            "C"
+          ],
+          [
+            "edges",
+            "required_1",
+            "D"
+          ],
+          [
+            "edges",
+            "required_1",
+            "E"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "A"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "B"
+          ],
+          [
+            "nodes",
+            "required_1",
+            "C"
+          ],
+          [
+            "src",
+            "D",
+            "A"
+          ],
+          [
+            "src",
+            "E",
+            "B"
+          ]
+        ],
+        "nodes": {
+          "A": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 0
+          },
+          "B": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 1
+          },
+          "C": {
+            "attributes": {},
+            "class": "ComponentNode",
+            "slot": 2
+          },
+          "D": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 0
+          },
+          "E": {
+            "attributes": {},
+            "class": "Dependency",
+            "slot": 1
+          },
+          "required_1": {
+            "attributes": {},
+            "class": "ComponentModel",
+            "slot": 0
+          }
+        },
+        "reason": "atleast 1 failed, found 0",
+        "source_elements": {
+          "ComponentModel": [
+            0
+          ],
+          "ComponentNode": [
+            0,
+            1,
+            2
+          ],
+          "Dependency": [
+            0,
+            1
+          ]
+        },
+        "source_links": {
+          "dst": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "nodes": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "src": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "violating_pre_match": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D",
+          "E": "E"
+        }
+      }
+    },
+    "text": "Keep the connections along the route through the relay.",
+    "weaker": {
+      "contracts": [
+        "CDSE3"
+      ],
+      "result": "HOLDS",
+      "witness": null
+    }
+  }
+]

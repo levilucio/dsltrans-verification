@@ -1,0 +1,72 @@
+{
+  "simplepdl2tina": {
+    "S1": [
+      "CDSE1"
+    ],
+    "S2": [
+      "CDSE1",
+      "CDSE2"
+    ],
+    "S3": [
+      "CDSE3"
+    ]
+  },
+  "university2itsystem": {
+    "U1": [
+      "CDSE1",
+      "CDSE2"
+    ],
+    "U2": [
+      "CDSE3",
+      "CDSE4",
+      "CDSE5"
+    ],
+    "U3": [
+      "CDSE6"
+    ]
+  },
+  "component2deployment": {
+    "D1": [
+      "CDSE1",
+      "CDSE2"
+    ],
+    "D2": [
+      "CDSE3"
+    ],
+    "D3": [
+      "CDSE4"
+    ]
+  },
+  "pn2sc_init": {
+    "P1": [
+      "CDSE1"
+    ],
+    "P2": [
+      "CDSE2",
+      "CDSE3"
+    ],
+    "P3": [
+      "CDSE2",
+      "CDSE3",
+      "CDSE1",
+      "CDSE4",
+      "CDSE5"
+    ],
+    "P4": [
+      "CDSE6",
+      "CDSE7"
+    ],
+    "P5": [
+      "CDSE8"
+    ],
+    "P6": [
+      "CDSE9"
+    ],
+    "P7": [
+      "CDSE10"
+    ],
+    "P8": [
+      "CDSE11"
+    ]
+  }
+}

@@ -88,6 +88,12 @@ Start with `Enrollment.only_enrolled` at the bottom of [Absence.lean](DSLTrans/A
 
 These local deductions concern facts of actual executions. They need no global cutoff or stability hypothesis. The [requirements and benchmark](../packages/prover/examples/absence/README.md) exercise the corresponding Python checks.
 
+## Controlled English after interpretation
+
+Begin with `Phrase`, `meaning`, `compile` and `compileCorrect` in [Requirements.lean](DSLTrans/Requirements.lean). The input index ranges over the relevant source matches. A non-sharing condition uses distinct source objects. Read `only` to see why the final count in the [Petri net example](../packages/prover/research/patterns/README.md) must range over all children. The predicates are supplied by a reviewed interpretation of the dictionary.
+
+`exactlyOne`, `connected` and `absent` connect predicates over projected target objects to the existing match and counting semantics. `sharing` removes repeated logical obligations. `singleChild`, `Absence.noSharing` and `Absence.ownerExclusion` establish the sufficient conditions used to avoid solver calls. The proofs do not check the Python parser or prove that the interpretation chosen by an author captures the meaning of free prose.
+
 ## Scope of the result
 
 - This is a normalized mathematical semantics. Supply well-scoped variables and references, globally unique creation-site IDs, declared subclass expansions and total local data expressions. Use a single natural number to encode a record of attributes. Guards and payload functions receive data in declaration order. They cannot inspect object IDs. The dedicated-slot theorems explicitly check site numbering.

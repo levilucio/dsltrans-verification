@@ -1,0 +1,31 @@
+property CDSE1 {
+    precondition {
+        any X : Resource
+    }
+    postcondition exactly 1 Y {
+        Y : ResourcePlace
+        Y <--trace-- X
+    }
+}
+
+property CDSE2 {
+    precondition {
+        any A : Resource
+        any B : Resource
+    }
+    postcondition absent {
+        O : ResourcePlace
+        O <--trace-- A
+        O <--trace-- B
+    }
+}
+
+property CDSE3 {
+    precondition {
+        any X : WorkDefinition
+    }
+    postcondition exactly 2 Y {
+        Y : Place
+        Y <--trace-- X
+    }
+}
