@@ -1,0 +1,13 @@
+{
+  "contents":{"OR state":{"supertype":"state","children":["basic state"]}},
+  "source": {"net":"Net","place":"Place","transition":"Transition"},
+  "target": {"basic state":"Basic","OR state":"OrState","hyperedge":"HyperEdge","state":"State"},
+  "plurals": {"basic states":"Basic","OR states":"OrState","hyperedges":"HyperEdge","states":"State"},
+  "result":"chart",
+  "correspondence":["Place Basic","Place OrState","Transition HyperEdge"],
+  "conditions":{"feeds":"inputArc","produces into":"outputArc","does not feed":"!inputArc","does not produce into":"!outputArc","includes":"places"},
+  "conditions_types":{"feeds":["Place Transition"],"produces into":["Transition Place"],"does not feed":["Place Transition"],"does not produce into":["Transition Place"],"includes":["Net Place"]},
+  "links":{"contains":"contains","precedes":"next"},
+  "links_types":{"contains":["OrState Basic","OrState State"],"precedes":["OrState HyperEdge","HyperEdge OrState"]},
+  "adjectives":{}
+}

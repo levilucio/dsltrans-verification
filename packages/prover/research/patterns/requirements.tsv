@@ -1,0 +1,18 @@
+id	domain	pattern	sentence
+S1	simplepdl2tina	exact	Each resource shall correspond to exactly one resource place.
+S2	simplepdl2tina	own	Each resource shall have its own resource place.
+S3	simplepdl2tina	exact	Each work definition shall correspond to exactly two places.
+U1	university2itsystem	own	Each student shall have its own student account.
+U2	university2itsystem	otherwise	For each department D, student S and course C where D offers C, if S belongs to D and S is enrolled in C, the register shall contain exactly one grant G such that G is logged on a resource R for C and G is issued to a student account A for S, and none otherwise.
+U3	university2itsystem	absence	For each professor P and course C where P does not teach C, the register shall contain no grant G such that G is logged on a resource R for C and G is issued to a staff account A for P.
+D1	component2deployment	own	Each component shall have its own node.
+D2	component2deployment	connection	For each component A, another component B and dependency D where D starts at A and D ends at B, the deployment shall contain exactly one connector X for D such that X starts at a node P for A and X ends at another node Q for B.
+D3	component2deployment	connection	For each component A, another component B, another component C, dependency D and another dependency E where D starts at A and D ends at B and E starts at B and E ends at C, the deployment shall contain at least one connector X for D such that X starts at a node P for A and X ends at another node Q for B and another connector Y for E starts at Q and Y ends at another node R for C.
+P1	pn2sc_init	exact	Each place shall correspond to exactly one basic state.
+P2	pn2sc_init	own	Each place shall have its own OR state.
+P3	pn2sc_init	only	Each place shall have its own OR state containing only its corresponding basic state.
+P4	pn2sc_init	own	Each transition shall have its own hyperedge.
+P5	pn2sc_init	connection	For each place P and transition T where P feeds T, the chart shall contain at least one OR state O for P such that O precedes a hyperedge H for T.
+P6	pn2sc_init	connection	For each transition T and place P where T produces into P, the chart shall contain at least one hyperedge H for T such that H precedes an OR state O for P.
+P7	pn2sc_init	absence	For each place P and transition T where P does not feed T, the chart shall contain no OR state O for P such that O precedes a hyperedge H for T.
+P8	pn2sc_init	absence	For each transition T and place P where T does not produce into P, the chart shall contain no hyperedge H for T such that H precedes an OR state O for P.

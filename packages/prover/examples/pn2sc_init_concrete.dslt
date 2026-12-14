@@ -1,0 +1,54 @@
+// Structural initialization, TTC 2013 section 2.2. Snapshot before reduction.
+// Inputs use explicit directed associations. Outputs store next once, with
+// rnext read as its inverse. No attributes or reduction semantics here.
+metamodel Petri {
+    class Net {}
+    class Place {}
+    class Transition {}
+    containment assoc places : Net[1] -- Place[0..*]
+    containment assoc transitions : Net[1] -- Transition[0..*]
+    assoc inputArc : Place[0..*] -- Transition[0..*]
+    assoc outputArc : Transition[0..*] -- Place[0..*]
+}
+metamodel Chart {
+    abstract class State {}
+    class Basic extends State {}
+    class OrState extends State {}
+    class HyperEdge extends State {}
+    containment assoc contains : OrState[0..1] -- State[0..*]
+    assoc next : State[0..*] -- State[0..*]
+}
+transformation Initialize : Petri -> Chart {
+    layer InitializeNodes {
+        rule PlaceToStates {
+            match { any p : Place }
+            apply {
+                o : OrState
+                b : Basic
+                member : contains -- o.b
+            }
+        }
+        rule TransitionToEdge {
+            match { any t : Transition }
+            apply { h : HyperEdge }
+        }
+    }
+    layer Incidence {
+        rule InputToNext {
+            match {
+                any p : Place any t : Transition
+                direct a : inputArc -- p.t
+            }
+            apply { o : OrState h : HyperEdge n : next -- o.h }
+            backward { o <--trace-- p h <--trace-- t }
+        }
+        rule OutputToNext {
+            match {
+                any p : Place any t : Transition
+                direct a : outputArc -- t.p
+            }
+            apply { o : OrState h : HyperEdge n : next -- h.o }
+            backward { o <--trace-- p h <--trace-- t }
+        }
+    }
+}

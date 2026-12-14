@@ -4,7 +4,9 @@ simple: "Each" SRC "shall correspond to" quantity DST "."
 scoped: scope "," outcome "."
 partition: scope "," "if" conditions "," outcome "," "and none otherwise" "."
 scope: "For each" roles ("where" conditions)?
-roles: role (("," role)* "and" role)?
+roles: role ((_SEP role)* "and" role)?
+// A list separator cannot introduce the outcome or the conditional.
+_SEP.2: /,(?!\s*(?:the|if)\b)/
 role: ANOTHER? SRC NAME
 conditions: test ("and" test)*
 test: NAME SOURCE_VERB NAME -> source_edge
