@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSLTrans · Independent readings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#162e33;font:16px/1.53 system-ui,sans-serif}
+main{width:min(920px,94%);margin:0 auto 5em}header{padding:1.55em 0 .4em}
+small,.kicker{letter-spacing:.09em;font-weight:700;color:#11675a;font-size:.78rem;text-transform:uppercase}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2rem,4vw,2.85rem);margin:.3em 0}
+h2{font-size:1.6rem;margin:.5em 0}
+p{margin:.5em 0 1em} a{color:#006958}section{border:1px solid #d5d9d4;background:white;border-radius:12px;padding:clamp(.9em,3.8vw,2em);margin:1em 0}
+nav,.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+button,select,textarea{font:inherit;border:1px solid #aebfb7;border-radius:7px;padding:.56em .7em;background:white;color:#162e33;max-width:100%}
+button{cursor:pointer;font-weight:600}button.primary{background:#115e54;color:white;border-color:#115e54}
+button:disabled{opacity:.42;cursor:default}#jump{flex:1;min-width:9em}
+button:hover:enabled{box-shadow:0 0 0 2px #71b3a5}
+textarea{width:100%;margin:.5em 0;resize:vertical;min-height:6em}
+label{display:block;font-weight:600;margin-top:1.2em}
+blockquote{font-size:clamp(1.3rem,3vw,1.65rem);padding:0 0 0 .75em;margin:1.15em 0;border-left:3px solid #d99144}
+.muted{color:#486366;font-size:.9em}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86em;background:#142f34;color:#d4ede6;padding:1em;border-radius:6px}
+summary{cursor:pointer;font-weight:600}
+#proposal{background:#edf5f2;padding:1em;border-radius:8px;margin:1em 0}
+#proposal p{font-size:1.07rem}#review{margin-top:1em}progress{accent-color:#117161;flex:1}
+</style>
+<main><header><div class=kicker>DSLTrans &nbsp; / &nbsp; Controlled English 0.1 &nbsp; / &nbsp; External study</div>
+<h1>What does this requirement mean?</h1>
+<p>Check the original source, then write your own interpretation. Reveal the proposed translation to compare scope, identity and counts. All 29 prompts are paraphrases.</p>
+<div class=row><span id=count></span><progress max=29 value=0></progress><button id=download>Export review ↓</button></div>
+<p class=muted>Responses stay on this page. Export your JSON file before closing or refreshing. No answers are sent anywhere.</p></header>
+<nav><button id=prev>← Back</button><select id=jump aria-label="Select requirement"></select><button id=next>Next →</button></nav>
+<section>
+<div class=kicker id=locator></div><h2 id=title></h2><a id=link target=_blank rel=noopener></a>
+<blockquote id=prompt></blockquote>
+<label for=reading>Your reading in domain language or a formula</label>
+<textarea id=reading placeholder="Identify the objects, counts, scope and assumptions. Flag any issue with the paraphrase."></textarea>
+<button id=toggle class=primary aria-expanded=false>Reveal proposed reading</button>
+<div id=review hidden>
+<div class=kicker>Proposed controlled English</div><div id=proposal></div>
+<details id=code><summary>Inspect generated DSLTrans</summary><div id=blocks></div></details>
+<label for=decision>How does the proposal compare with your reading?</label>
+<select id=decision><option value="">Choose a judgment</option><option>Equivalent under assumptions</option><option>Weaker</option><option>Stronger</option><option>Incomparable</option><option>Unresolved</option><option>No proposal</option></select>
+<label for=case>A distinguishing example or necessary assumption</label><textarea id=case placeholder="Describe an input and output accepted by one reading and rejected by the other."></textarea>
+<details id=analysis><summary>Show study assessment and evidence</summary><p id=notes></p><p id=results class=muted></p></details>
+</div></section>
+<p class=muted>“Schema only” means that the generated contracts were type-checked on a reduced model. Verifier outcomes concern repository variants. The full report gives the experimental limits.</p>
+</main>
+<script>
+const [items,sources]=DATA_HERE;
+const $=id=>document.getElementById(id),keys=Object.keys(items),answers={};let i=0;
+for(const k of keys){
+ $('jump').add(new Option(k+' · '+sources[k[0]][0],k));
+ answers[k]={reading:'',decision:'',case:'',revealed:false,beforeReveal:null};
+}
+function progress(){
+ const n=Object.values(answers).filter(x=>x.reading.trim()).length;
+ $('count').textContent=n+' of '+keys.length+' readings written';document.querySelector('progress').value=n;
+}
+function show(){
+ const k=keys[i],item=items[k],a=answers[k],s=sources[k[0]];
+ $('jump').value=k;$('prev').disabled=i===0;$('next').disabled=i===keys.length-1;
+ $('locator').textContent=k+'  /  '+item.locator;$('title').textContent=s[0];
+ $('link').textContent=s[1]+' ↗';$('link').href=s[2];$('prompt').textContent=item.english;
+ for(const id of ['reading','decision','case'])$(id).value=a[id];
+ $('review').hidden=!a.revealed;$('toggle').textContent=a.revealed?'Hide proposed reading':'Reveal proposed reading';
+ $('toggle').setAttribute('aria-expanded',String(a.revealed));
+ $('proposal').replaceChildren();$('blocks').replaceChildren();
+ for(const x of item.controlled.length?item.controlled:['No controlled reading proposed.']){
+ const p=document.createElement('p');p.textContent=x;$('proposal').append(p);}
+ for(const b of item.blocks){const p=document.createElement('pre');p.textContent=b.text;$('blocks').append(p)}
+ $('code').hidden=!item.blocks.length;$('analysis').open=false;$('code').open=false;
+ $('notes').textContent=item.grade+' · '+item.comment;
+ $('results').textContent=s[3]+' '+item.blocks.map(b=>b.status).join(' · ');
+ progress();
+}
+for(const id of ['reading','decision','case'])$(id).oninput=()=>{answers[keys[i]][id]=$(id).value;progress()};
+$('toggle').onclick=()=>{let a=answers[keys[i]];if(a.beforeReveal===null)a.beforeReveal=a.reading;a.revealed=!a.revealed;show()};
+$('jump').onchange=()=>{i=keys.indexOf($('jump').value);show()};
+$('prev').onclick=()=>{i--;show()};$('next').onclick=()=>{i++;show()};
+$('download').onclick=()=>{
+ const link=document.createElement('a');link.download='CDSE-readings.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({study:'CDSE 0.1 external',answers},null,2)],{type:'application/json'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+show();
+</script></html>

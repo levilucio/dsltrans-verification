@@ -1,0 +1,59 @@
+// Each work definition shall correspond to exactly two places.
+property CDES1Part1 {
+    precondition {
+        any X : WorkDefinition
+    }
+    postcondition exactly 2 Y {
+        Y : Place
+        Y <--trace-- X
+    }
+}
+
+// Each work definition shall correspond to exactly one transition.
+property CDES2Part1 {
+    precondition {
+        any X : WorkDefinition
+    }
+    postcondition exactly 1 Y {
+        Y : Transition
+        Y <--trace-- X
+    }
+}
+
+// For each sequence S and work definition W where S starts at W and S ends at W, the net shall contain no arc A for S.
+property CDES3Part1 {
+    precondition {
+        any S : WorkSequence
+        any W : WorkDefinition
+        direct i0 : predecessor -- S.W
+        direct i1 : successor -- S.W
+    }
+    postcondition absent {
+        A : Arc
+        A <--trace-- S
+    }
+}
+
+// Each resource shall correspond to at least one resource place.
+property CDES4aPart1 {
+    precondition {
+        any X : Resource
+    }
+    postcondition atleast 1 Y {
+        Y : ResourcePlace
+        Y <--trace-- X
+    }
+}
+
+// For each resource A and another resource B, the net shall contain no resource place P for A such that P also represents B.
+property CDES4bPart1 {
+    precondition {
+        any A : Resource
+        any B : Resource
+    }
+    postcondition absent {
+        P : ResourcePlace
+        P <--trace-- A
+        P <--trace-- B
+    }
+}

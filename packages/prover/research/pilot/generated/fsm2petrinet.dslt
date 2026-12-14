@@ -1,0 +1,51 @@
+// For each state machine M and state S where M includes S, the net shall contain exactly one place P for S such that a net N for M includes P.
+property CDEF1Part1 {
+    precondition {
+        any M : StateMachine
+        any S : State
+        direct i0 : states -- M.S
+    }
+    postcondition exactly 1 P {
+        P : Place
+        N : Net
+        o0 : places -- N.P
+        P <--trace-- S
+        N <--trace-- M
+    }
+}
+
+// For each state A, another state B and move F where F starts at A and F ends at B, the net shall contain exactly one transition T for F such that T takes input from a place P for A and T feeds another place Q for B.
+property CDEF2Part1 {
+    precondition {
+        any A : State
+        any B : State
+        any F : Transition
+        direct i0 : src -- F.A
+        direct i1 : dst -- F.B
+    }
+    postcondition exactly 1 T {
+        T : Transition
+        P : Place
+        aux2 : Arc
+        Q : Place
+        aux4 : Arc
+        o0 : dstT -- aux2.T
+        o1 : srcP -- aux2.P
+        o2 : srcT -- aux4.T
+        o3 : dstP -- aux4.Q
+        T <--trace-- F
+        P <--trace-- A
+        Q <--trace-- B
+    }
+}
+
+// Each state shall correspond to at most one place.
+property CDEF3Part1 {
+    precondition {
+        any X : State
+    }
+    postcondition atmost 1 Y {
+        Y : Place
+        Y <--trace-- X
+    }
+}

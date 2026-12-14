@@ -1,0 +1,62 @@
+// For each organization O, role A, another role B and delegation D where O lists A and O lists B and O records D and D starts at A and D ends at B, the register shall contain exactly one grant G for D such that G starts at a principal P for A and G ends at another principal Q for B.
+property CDEA1Part1 {
+    precondition {
+        any O : OrgModel
+        any A : Role
+        any B : Role
+        any D : Delegation
+        direct i0 : nodes -- O.A
+        direct i1 : nodes -- O.B
+        direct i2 : edges -- O.D
+        direct i3 : src -- D.A
+        direct i4 : dst -- D.B
+    }
+    postcondition exactly 1 G {
+        G : Grant
+        P : Principal
+        Q : Principal
+        o0 : src -- G.P
+        o1 : dst -- G.Q
+        G <--trace-- D
+        P <--trace-- A
+        Q <--trace-- B
+    }
+}
+
+// For each role A and another role B, the register shall contain at most one grant G such that G starts at a principal P for A and G ends at another principal Q for B.
+property CDEA2Part1 {
+    precondition {
+        any A : Role
+        any B : Role
+    }
+    postcondition atmost 1 G {
+        G : Grant
+        P : Principal
+        Q : Principal
+        o0 : src -- G.P
+        o1 : dst -- G.Q
+        P <--trace-- A
+        Q <--trace-- B
+    }
+}
+
+// For each role A, another role B and delegation D where D starts at A and D ends at B, the register shall contain no grant G for D such that G starts at a principal P for B and G ends at another principal Q for A.
+property CDEA3Part1 {
+    precondition {
+        any A : Role
+        any B : Role
+        any D : Delegation
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+    }
+    postcondition absent {
+        G : Grant
+        P : Principal
+        Q : Principal
+        o0 : src -- G.P
+        o1 : dst -- G.Q
+        G <--trace-- D
+        P <--trace-- B
+        Q <--trace-- A
+    }
+}

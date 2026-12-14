@@ -1,0 +1,25 @@
+id,property,fixture,concrete_result,prematches
+F1,ExternalF1S1C1,one family,holds,4
+F1,ExternalF1S1C1,duplicate role,violated,1
+F1,ExternalF1S1C1,unattached,violated,1
+F1,ExternalF1S2C1,one family,holds,12
+F1,ExternalF1S2C1,duplicate role,precondition_never_matched,0
+F1,ExternalF1S2C1,unattached,precondition_never_matched,0
+F2,ExternalF2S1C1,one family,holds,1
+F2,ExternalF2S1C1,duplicate role,precondition_never_matched,0
+F2,ExternalF2S1C1,unattached,precondition_never_matched,0
+F2,ExternalF2S2C1,one family,holds,1
+F2,ExternalF2S2C1,duplicate role,precondition_never_matched,0
+F2,ExternalF2S2C1,unattached,precondition_never_matched,0
+F3,ExternalF3S1C1,one family,holds,1
+F3,ExternalF3S1C1,duplicate role,holds,1
+F3,ExternalF3S1C1,unattached,precondition_never_matched,0
+F3,ExternalF3S2C1,one family,holds,1
+F3,ExternalF3S2C1,duplicate role,holds,1
+F3,ExternalF3S2C1,unattached,precondition_never_matched,0
+S1,ExternalS1S1C1,ordinary,holds,1
+S1,ExternalS1S1C1,self dependency,holds,1
+S2,ExternalS2S1C1,ordinary,violated,2
+S2,ExternalS2S1C1,self dependency,violated,2
+S4,ExternalS4S1C1,ordinary,holds,1
+S4,ExternalS4S1C1,self dependency,violated,1

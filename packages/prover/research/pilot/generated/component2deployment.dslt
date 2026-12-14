@@ -1,0 +1,72 @@
+// For each component A, another component B, dependency D and another dependency E where D starts at A and D ends at B and E starts at A and E ends at B, the deployment shall contain at least one connector X for D such that X starts at a node P for A and X ends at another node Q for B and another connector Y for E starts at P and Y ends at Q.
+property CDED1Part1 {
+    precondition {
+        any A : ComponentNode
+        any B : ComponentNode
+        any D : Dependency
+        any E : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+        direct i2 : src -- E.A
+        direct i3 : dst -- E.B
+    }
+    postcondition atleast 1 X {
+        X : Connector
+        P : Node
+        Q : Node
+        Y : Connector
+        o0 : src -- X.P
+        o1 : dst -- X.Q
+        o2 : src -- Y.P
+        o3 : dst -- Y.Q
+        X <--trace-- D
+        P <--trace-- A
+        Q <--trace-- B
+        Y <--trace-- E
+    }
+}
+
+// For each component A and dependency D where D starts at A and D ends at A, the deployment shall contain no connector X for D.
+property CDED2Part1 {
+    precondition {
+        any A : ComponentNode
+        any D : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.A
+    }
+    postcondition absent {
+        X : Connector
+        X <--trace-- D
+    }
+}
+
+// For each component A, another component B, another component C, dependency D and another dependency E where D starts at A and D ends at B and E starts at B and E ends at C, the deployment shall contain at least one connector X for D such that X starts at a node P for A and X ends at another node Q for B and another connector Y for E starts at Q and Y ends at another node R for C.
+property CDED3Part1 {
+    precondition {
+        any A : ComponentNode
+        any B : ComponentNode
+        any C : ComponentNode
+        any D : Dependency
+        any E : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+        direct i2 : src -- E.B
+        direct i3 : dst -- E.C
+    }
+    postcondition atleast 1 X {
+        X : Connector
+        P : Node
+        Q : Node
+        Y : Connector
+        R : Node
+        o0 : src -- X.P
+        o1 : dst -- X.Q
+        o2 : src -- Y.Q
+        o3 : dst -- Y.R
+        X <--trace-- D
+        P <--trace-- A
+        Q <--trace-- B
+        Y <--trace-- E
+        R <--trace-- C
+    }
+}

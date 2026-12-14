@@ -1,0 +1,28 @@
+// Slot terminals at the bottom are provided by the selected dictionary.
+start: simple | scoped | partition
+simple: "Each" SRC "shall correspond to" quantity DST "."
+scoped: scope "," outcome "."
+partition: scope "," "if" conditions "," outcome "," "and none otherwise" "."
+scope: "For each" roles ("where" conditions)?
+roles: role (("," role)* "and" role)?
+role: ANOTHER? SRC NAME
+conditions: test ("and" test)*
+test: NAME SOURCE_VERB NAME -> source_edge
+    | NAME ADJECTIVE        -> source_filter
+outcome: "the" RESULT "shall contain" quantity target ("such that" fact ("and" fact)*)?
+quantity: "exactly" number  -> exactly
+        | "at least" number -> atleast
+        | "at most" number  -> atmost
+        | "no"              -> absent
+?number: NUMBER
+target: DST NAME ("for" NAME)?
+?endpoint: NAME -> use
+         | ARTICLE target -> introduce
+fact: endpoint TARGET_VERB endpoint -> target_edge
+    | NAME "also represents" NAME    -> trace
+ARTICLE: "a" | "an" | "another"
+ANOTHER: "another"
+NAME: /[A-Z][a-zA-Z0-9]*/
+NUMBER: "one"|"two"|"three"|/[1-9][0-9]*/
+%import common.WS
+%ignore WS

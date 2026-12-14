@@ -1,0 +1,62 @@
+// For each exclusive gateway A, another exclusive gateway B, sequence flow F and another sequence flow H where F starts at A and F ends at B and H starts at A and H ends at B, the net shall contain at least one transition T for F such that T takes input from a place P for A and T feeds another place Q for B and another transition U for H takes input from P and U feeds Q.
+property CDEB1Part1 {
+    precondition {
+        any A : ExclusiveGateway
+        any B : ExclusiveGateway
+        any F : SequenceFlow
+        any H : SequenceFlow
+        direct i0 : sourceRef -- F.A
+        direct i1 : targetRef -- F.B
+        direct i2 : sourceRef -- H.A
+        direct i3 : targetRef -- H.B
+    }
+    postcondition atleast 1 T {
+        T : Transition
+        P : Place
+        aux2 : InputArc
+        Q : Place
+        aux4 : OutputArc
+        U : Transition
+        aux6 : InputArc
+        aux7 : OutputArc
+        o0 : outputTransition -- aux2.T
+        o1 : inputPlace -- aux2.P
+        o2 : inputTransition -- aux4.T
+        o3 : outputPlace -- aux4.Q
+        o4 : outputTransition -- aux6.U
+        o5 : inputPlace -- aux6.P
+        o6 : inputTransition -- aux7.U
+        o7 : outputPlace -- aux7.Q
+        T <--trace-- F
+        P <--trace-- A
+        Q <--trace-- B
+        U <--trace-- H
+    }
+}
+
+// For each exclusive gateway A, another exclusive gateway B, sequence flow F and another sequence flow H where F starts at A and F ends at B and H starts at A and H ends at B, the net shall contain no transition T for F such that T takes input from a place P for A and T takes input from another place Q.
+property CDEB2Part1 {
+    precondition {
+        any A : ExclusiveGateway
+        any B : ExclusiveGateway
+        any F : SequenceFlow
+        any H : SequenceFlow
+        direct i0 : sourceRef -- F.A
+        direct i1 : targetRef -- F.B
+        direct i2 : sourceRef -- H.A
+        direct i3 : targetRef -- H.B
+    }
+    postcondition absent {
+        T : Transition
+        P : Place
+        aux2 : InputArc
+        Q : Place
+        aux4 : InputArc
+        o0 : outputTransition -- aux2.T
+        o1 : inputPlace -- aux2.P
+        o2 : outputTransition -- aux4.T
+        o3 : inputPlace -- aux4.Q
+        T <--trace-- F
+        P <--trace-- A
+    }
+}

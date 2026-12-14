@@ -1,0 +1,200 @@
+{
+  "F": {
+    "result": "directory",
+    "source": {
+      "family": "Family",
+      "member": "Member"
+    },
+    "target": {
+      "man": "Man",
+      "woman": "Woman",
+      "person": "Person"
+    },
+    "correspondence": [
+      "Member Person",
+      "Member Woman",
+      "Member Man"
+    ],
+    "conditions": {
+      "has father": "father",
+      "has mother": "mother",
+      "has son": "son",
+      "has daughter": "daughter"
+    },
+    "conditions_types": {
+      "has father": [
+        "Family Member"
+      ],
+      "has mother": [
+        "Family Member"
+      ],
+      "has son": [
+        "Family Member"
+      ],
+      "has daughter": [
+        "Family Member"
+      ]
+    },
+    "links": {},
+    "links_types": {},
+    "adjectives": {},
+    "plurals": {}
+  },
+  "P": {
+    "result": "chart",
+    "source": {
+      "place": "Place",
+      "transition": "Transition",
+      "net": "Net"
+    },
+    "target": {
+      "basic state": "Basic",
+      "OR state": "OrState",
+      "hyperedge": "HyperEdge",
+      "state": "State",
+      "statechart": "Statechart"
+    },
+    "correspondence": [
+      "Place Basic",
+      "Place OrState",
+      "Transition HyperEdge",
+      "Net Statechart"
+    ],
+    "conditions": {
+      "includes": "places"
+    },
+    "conditions_types": {
+      "includes": [
+        "Net Place"
+      ]
+    },
+    "links": {
+      "contains": "contains"
+    },
+    "links_types": {
+      "contains": [
+        "OrState State",
+        "OrState Basic"
+      ]
+    },
+    "adjectives": {},
+    "plurals": {}
+  },
+  "S": {
+    "result": "net",
+    "source": {
+      "resource": "Resource",
+      "work definition": "WorkDefinition",
+      "sequence": "WorkSequence",
+      "process": "Process"
+    },
+    "target": {
+      "arc": "Arc",
+      "place": "Place",
+      "resource place": "ResourcePlace",
+      "transition": "Transition",
+      "net": "Net"
+    },
+    "conditions": {
+      "starts at": "predecessor",
+      "ends at": "successor"
+    },
+    "links": {},
+    "correspondence": [
+      "WorkDefinition Place",
+      "WorkDefinition Transition",
+      "WorkSequence Arc",
+      "Resource ResourcePlace",
+      "Process Net"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "arcs": "Arc",
+      "places": "Place",
+      "resource places": "ResourcePlace",
+      "transitions": "Transition"
+    },
+    "conditions_types": {
+      "starts at": [
+        "WorkSequence WorkDefinition"
+      ],
+      "ends at": [
+        "WorkSequence WorkDefinition"
+      ]
+    },
+    "links_types": {}
+  },
+  "G": {
+    "result": "graph",
+    "source": {
+      "edge": "Edge",
+      "node": "Node"
+    },
+    "target": {
+      "arc": "Arc",
+      "vertex": "Vertex"
+    },
+    "correspondence": [
+      "Edge Arc",
+      "Node Vertex"
+    ],
+    "conditions": {
+      "starts at": "src",
+      "ends at": "dst"
+    },
+    "conditions_types": {
+      "starts at": [
+        "Edge Node"
+      ],
+      "ends at": [
+        "Edge Node"
+      ]
+    },
+    "links": {
+      "starts at": "src",
+      "ends at": "dst"
+    },
+    "links_types": {
+      "starts at": [
+        "Arc Vertex"
+      ],
+      "ends at": [
+        "Arc Vertex"
+      ]
+    },
+    "adjectives": {},
+    "plurals": {}
+  },
+  "R": {
+    "result": "graph",
+    "source": {
+      "row": "Row",
+      "cell": "Cell"
+    },
+    "target": {
+      "literal triple": "LiteralTriple",
+      "type triple": "TypeTriple"
+    },
+    "correspondence": [
+      "Cell LiteralTriple",
+      "Row TypeTriple"
+    ],
+    "conditions": {},
+    "conditions_types": {},
+    "links": {},
+    "links_types": {},
+    "adjectives": {
+      "is populated": [
+        "Cell",
+        "isNull",
+        false
+      ],
+      "is null": [
+        "Cell",
+        "isNull",
+        true
+      ]
+    },
+    "plurals": {}
+  }
+}

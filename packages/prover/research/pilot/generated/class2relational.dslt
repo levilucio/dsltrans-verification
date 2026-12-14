@@ -1,0 +1,48 @@
+// For each model M and package P where M contains P, the database shall contain exactly one schema S for P such that a database root R for M includes S.
+property CDER1Part1 {
+    precondition {
+        any M : Model
+        any P : Package
+        direct i0 : root -- M.P
+    }
+    postcondition exactly 1 S {
+        S : Schema
+        R : Model
+        o0 : root -- R.S
+        S <--trace-- P
+        R <--trace-- M
+    }
+}
+
+// For each model M, package P and class C where M contains P and P declares C and C is abstract, the database shall contain at most one schema S for P.
+property CDER2Part1 {
+    precondition {
+        any M : Model
+        any P : Package
+        any C : Class where C.isAbstract == true
+        direct i0 : root -- M.P
+        direct i1 : packagedElement -- P.C
+    }
+    postcondition atmost 1 S {
+        S : Schema
+        S <--trace-- P
+    }
+}
+
+// For each model M and package P where M does not contain P, the database shall contain no schema S for P such that a database root R for M includes S.
+property CDER3Part1 {
+    precondition {
+        any M : Model
+        any P : Package
+    }
+    without {
+        direct n0 : root -- M.P
+    }
+    postcondition absent {
+        S : Schema
+        R : Model
+        o0 : root -- R.S
+        S <--trace-- P
+        R <--trace-- M
+    }
+}

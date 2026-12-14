@@ -1,0 +1,89 @@
+metamodel Input { class Edge {} class Node {}
+assoc src : Edge[0..*] -- Node[1]
+assoc dst : Edge[0..*] -- Node[1] }
+metamodel Output { class Arc {} class Vertex {}
+assoc src : Arc[0..*] -- Vertex[1]
+assoc dst : Arc[0..*] -- Vertex[1] }
+transformation SchemaOnly : Input -> Output {}
+// For each edge E and node A where E starts at A and E ends at A, the graph shall contain exactly one arc X for E such that X starts at a vertex V for A and X ends at V.
+property ExternalG1S1C1 {
+    precondition {
+        any E : Edge
+        any A : Node
+        direct i0 : src -- E.A
+        direct i1 : dst -- E.A
+    }
+    postcondition exactly 1 X {
+        X : Arc
+        V : Vertex
+        o0 : src -- X.V
+        o1 : dst -- X.V
+        X <--trace-- E
+        V <--trace-- A
+    }
+}
+
+// For each edge E, node A and another node B where E starts at A and E ends at B, the graph shall contain exactly one arc X for E such that X starts at a vertex V for B and X ends at another vertex W for A.
+property ExternalG1S2C1 {
+    precondition {
+        any E : Edge
+        any A : Node
+        any B : Node
+        direct i0 : src -- E.A
+        direct i1 : dst -- E.B
+    }
+    postcondition exactly 1 X {
+        X : Arc
+        V : Vertex
+        W : Vertex
+        o0 : src -- X.V
+        o1 : dst -- X.W
+        X <--trace-- E
+        V <--trace-- B
+        W <--trace-- A
+    }
+}
+
+// For each edge E, node A and another node B where E starts at A and E ends at B, the graph shall contain at least one arc X such that X starts at a vertex V for A and X ends at another vertex W for B.
+property ExternalG4S1C1 {
+    precondition {
+        any E : Edge
+        any A : Node
+        any B : Node
+        direct i0 : src -- E.A
+        direct i1 : dst -- E.B
+    }
+    postcondition atleast 1 X {
+        X : Arc
+        V : Vertex
+        W : Vertex
+        o0 : src -- X.V
+        o1 : dst -- X.W
+        V <--trace-- A
+        W <--trace-- B
+    }
+}
+
+// For each edge E, another edge F, node A, another node B and another node C where E starts at A and E ends at B and F starts at B and F ends at C, the graph shall contain at least one arc X such that X starts at a vertex V for A and X ends at another vertex W for C.
+property ExternalG4S2C1 {
+    precondition {
+        any E : Edge
+        any F : Edge
+        any A : Node
+        any B : Node
+        any C : Node
+        direct i0 : src -- E.A
+        direct i1 : dst -- E.B
+        direct i2 : src -- F.B
+        direct i3 : dst -- F.C
+    }
+    postcondition atleast 1 X {
+        X : Arc
+        V : Vertex
+        W : Vertex
+        o0 : src -- X.V
+        o1 : dst -- X.W
+        V <--trace-- A
+        W <--trace-- C
+    }
+}

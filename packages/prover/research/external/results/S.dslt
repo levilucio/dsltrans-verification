@@ -1,0 +1,32 @@
+// Each process shall correspond to exactly one net.
+property ExternalS1S1C1 {
+    precondition {
+        any X : Process
+    }
+    postcondition exactly 1 Y {
+        Y : Net
+        Y <--trace-- X
+    }
+}
+
+// Each work definition shall correspond to at least 4 places.
+property ExternalS2S1C1 {
+    precondition {
+        any X : WorkDefinition
+    }
+    postcondition atleast 4 Y {
+        Y : Place
+        Y <--trace-- X
+    }
+}
+
+// Each sequence shall correspond to at least one arc.
+property ExternalS4S1C1 {
+    precondition {
+        any X : WorkSequence
+    }
+    postcondition atleast 1 Y {
+        Y : Arc
+        Y <--trace-- X
+    }
+}

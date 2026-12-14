@@ -1,0 +1,8 @@
+{
+"F":["Families → Persons","Freddy Allilaire and Frédéric Jouault, ATLAS, 2007","https://eclipse.dev/atl/documentation/old/ATLUseCase_Families2Persons.pdf","The mapping on slides 24–25 uses each member as the unit of creation. The repository has different type names and input constraints."],
+"P":["Petri nets → Statecharts","Pieter Van Gorp and Louis M. Rose, TTC 2013, EPTCS 135, 16–31","https://arxiv.org/pdf/1312.0342","The equation “o.contains = {b}” in §2.2 refers to initialization. Section 2.4 describes the final result after reduction."],
+"S":["SimplePDL → Petri nets","Benoit Combemale, Eclipse ATL, 2007","https://eclipse.dev/atl/usecases/simplepdl2tina/","The translation schema separates four lifecycle places from a local clock with five places. The repository implements a simplified fragment."],
+"G":["Graph updates and migration","Steffen Mazanek, Hello World! An Instructive Case, TTC 2011, EPTCS 74, 22–26","https://arxiv.org/pdf/1111.4739","Sections 2.3, 2.4 and 2.6 are separate tasks. Before and after graphs are compared through element identity in the update tasks."],
+"J":["Java → State machine","Tassilo Horn, Program Understanding, TTC 2011, EPTCS 74, 17–21","https://arxiv.org/pdf/1111.4738","Section 2 describes code conventions for extraction. Inputs are Java syntax models. An already extracted call graph would change the problem."],
+"R":["Relational database → RDF","Marcelo Arenas, Alexandre Bertails, Eric Prud’hommeaux and Juan Sequeda, W3C Recommendation, 27 September 2012","https://www.w3.org/TR/rdb-direct-mapping/","Sections 2.1 and 3 specify how rows contribute to a graph. This adjacent data-mapping standard tests generalization beyond MDE examples."]
+}

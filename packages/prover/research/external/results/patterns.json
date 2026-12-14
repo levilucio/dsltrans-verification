@@ -1,0 +1,791 @@
+{
+  "ExternalF1S1C1": {
+    "key": "F1",
+    "sentence": "Each member shall correspond to exactly one person.",
+    "pattern": {
+      "source": {
+        "X": "Member"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "Person"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalF1S2C1": {
+    "key": "F1",
+    "sentence": "For each member A and another member B, the directory shall contain no person P for A such that P also represents B.",
+    "pattern": {
+      "source": {
+        "A": "Member",
+        "B": "Member"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "P": "Person"
+      },
+      "links": [],
+      "traces": [
+        [
+          "P",
+          "A"
+        ],
+        [
+          "P",
+          "B"
+        ]
+      ]
+    }
+  },
+  "ExternalF2S1C1": {
+    "key": "F2",
+    "sentence": "For each family F and member M where F has mother M, the directory shall contain at least one woman W for M.",
+    "pattern": {
+      "source": {
+        "F": "Family",
+        "M": "Member"
+      },
+      "filters": {},
+      "required": [
+        [
+          "mother",
+          "F",
+          "M"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "W",
+      "target": {
+        "W": "Woman"
+      },
+      "links": [],
+      "traces": [
+        [
+          "W",
+          "M"
+        ]
+      ]
+    }
+  },
+  "ExternalF2S2C1": {
+    "key": "F2",
+    "sentence": "For each family F and member M where F has daughter M, the directory shall contain at least one woman W for M.",
+    "pattern": {
+      "source": {
+        "F": "Family",
+        "M": "Member"
+      },
+      "filters": {},
+      "required": [
+        [
+          "daughter",
+          "F",
+          "M"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "W",
+      "target": {
+        "W": "Woman"
+      },
+      "links": [],
+      "traces": [
+        [
+          "W",
+          "M"
+        ]
+      ]
+    }
+  },
+  "ExternalF3S1C1": {
+    "key": "F3",
+    "sentence": "For each family F and member M where F has father M, the directory shall contain at least one man W for M.",
+    "pattern": {
+      "source": {
+        "F": "Family",
+        "M": "Member"
+      },
+      "filters": {},
+      "required": [
+        [
+          "father",
+          "F",
+          "M"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "W",
+      "target": {
+        "W": "Man"
+      },
+      "links": [],
+      "traces": [
+        [
+          "W",
+          "M"
+        ]
+      ]
+    }
+  },
+  "ExternalF3S2C1": {
+    "key": "F3",
+    "sentence": "For each family F and member M where F has son M, the directory shall contain at least one man W for M.",
+    "pattern": {
+      "source": {
+        "F": "Family",
+        "M": "Member"
+      },
+      "filters": {},
+      "required": [
+        [
+          "son",
+          "F",
+          "M"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "W",
+      "target": {
+        "W": "Man"
+      },
+      "links": [],
+      "traces": [
+        [
+          "W",
+          "M"
+        ]
+      ]
+    }
+  },
+  "ExternalP1S1C1": {
+    "key": "P1",
+    "sentence": "Each place shall correspond to exactly one basic state.",
+    "pattern": {
+      "source": {
+        "X": "Place"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "Basic"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalP2S1C1": {
+    "key": "P2",
+    "sentence": "Each place shall correspond to exactly one OR state.",
+    "pattern": {
+      "source": {
+        "X": "Place"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "OrState"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalP2S2C1": {
+    "key": "P2",
+    "sentence": "For each place P and another place Q, the chart shall contain no OR state O for P such that O also represents Q.",
+    "pattern": {
+      "source": {
+        "P": "Place",
+        "Q": "Place"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "O": "OrState"
+      },
+      "links": [],
+      "traces": [
+        [
+          "O",
+          "P"
+        ],
+        [
+          "O",
+          "Q"
+        ]
+      ]
+    }
+  },
+  "ExternalP3S1C1": {
+    "key": "P3",
+    "sentence": "For each net N and place P where N includes P, the chart shall contain exactly one basic state B for P such that an OR state O for P contains B.",
+    "pattern": {
+      "source": {
+        "N": "Net",
+        "P": "Place"
+      },
+      "filters": {},
+      "required": [
+        [
+          "places",
+          "N",
+          "P"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "B",
+      "target": {
+        "B": "Basic",
+        "O": "OrState"
+      },
+      "links": [
+        [
+          "contains",
+          "O",
+          "B"
+        ]
+      ],
+      "traces": [
+        [
+          "B",
+          "P"
+        ],
+        [
+          "O",
+          "P"
+        ]
+      ]
+    }
+  },
+  "ExternalP3S2C1": {
+    "key": "P3",
+    "sentence": "For each net N and place P where N includes P, the chart shall contain exactly one state S such that an OR state O for P contains S.",
+    "pattern": {
+      "source": {
+        "N": "Net",
+        "P": "Place"
+      },
+      "filters": {},
+      "required": [
+        [
+          "places",
+          "N",
+          "P"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "S",
+      "target": {
+        "S": "State",
+        "O": "OrState"
+      },
+      "links": [
+        [
+          "contains",
+          "O",
+          "S"
+        ]
+      ],
+      "traces": [
+        [
+          "O",
+          "P"
+        ]
+      ]
+    }
+  },
+  "ExternalP4S1C1": {
+    "key": "P4",
+    "sentence": "Each transition shall correspond to exactly one hyperedge.",
+    "pattern": {
+      "source": {
+        "X": "Transition"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "HyperEdge"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalP6S1C1": {
+    "key": "P6",
+    "sentence": "Each net shall correspond to exactly one statechart.",
+    "pattern": {
+      "source": {
+        "X": "Net"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "Statechart"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalS1S1C1": {
+    "key": "S1",
+    "sentence": "Each process shall correspond to exactly one net.",
+    "pattern": {
+      "source": {
+        "X": "Process"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "Net"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalS2S1C1": {
+    "key": "S2",
+    "sentence": "Each work definition shall correspond to at least 4 places.",
+    "pattern": {
+      "source": {
+        "X": "WorkDefinition"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 4,
+      "root": "Y",
+      "target": {
+        "Y": "Place"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalS4S1C1": {
+    "key": "S4",
+    "sentence": "Each sequence shall correspond to at least one arc.",
+    "pattern": {
+      "source": {
+        "X": "WorkSequence"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "Arc"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalG1S1C1": {
+    "key": "G1",
+    "sentence": "For each edge E and node A where E starts at A and E ends at A, the graph shall contain exactly one arc X for E such that X starts at a vertex V for A and X ends at V.",
+    "pattern": {
+      "source": {
+        "E": "Edge",
+        "A": "Node"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "E",
+          "A"
+        ],
+        [
+          "dst",
+          "E",
+          "A"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "X",
+      "target": {
+        "X": "Arc",
+        "V": "Vertex"
+      },
+      "links": [
+        [
+          "src",
+          "X",
+          "V"
+        ],
+        [
+          "dst",
+          "X",
+          "V"
+        ]
+      ],
+      "traces": [
+        [
+          "X",
+          "E"
+        ],
+        [
+          "V",
+          "A"
+        ]
+      ]
+    }
+  },
+  "ExternalG1S2C1": {
+    "key": "G1",
+    "sentence": "For each edge E, node A and another node B where E starts at A and E ends at B, the graph shall contain exactly one arc X for E such that X starts at a vertex V for B and X ends at another vertex W for A.",
+    "pattern": {
+      "source": {
+        "E": "Edge",
+        "A": "Node",
+        "B": "Node"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "E",
+          "A"
+        ],
+        [
+          "dst",
+          "E",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "X",
+      "target": {
+        "X": "Arc",
+        "V": "Vertex",
+        "W": "Vertex"
+      },
+      "links": [
+        [
+          "src",
+          "X",
+          "V"
+        ],
+        [
+          "dst",
+          "X",
+          "W"
+        ]
+      ],
+      "traces": [
+        [
+          "X",
+          "E"
+        ],
+        [
+          "V",
+          "B"
+        ],
+        [
+          "W",
+          "A"
+        ]
+      ]
+    }
+  },
+  "ExternalG4S1C1": {
+    "key": "G4",
+    "sentence": "For each edge E, node A and another node B where E starts at A and E ends at B, the graph shall contain at least one arc X such that X starts at a vertex V for A and X ends at another vertex W for B.",
+    "pattern": {
+      "source": {
+        "E": "Edge",
+        "A": "Node",
+        "B": "Node"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "E",
+          "A"
+        ],
+        [
+          "dst",
+          "E",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "X",
+      "target": {
+        "X": "Arc",
+        "V": "Vertex",
+        "W": "Vertex"
+      },
+      "links": [
+        [
+          "src",
+          "X",
+          "V"
+        ],
+        [
+          "dst",
+          "X",
+          "W"
+        ]
+      ],
+      "traces": [
+        [
+          "V",
+          "A"
+        ],
+        [
+          "W",
+          "B"
+        ]
+      ]
+    }
+  },
+  "ExternalG4S2C1": {
+    "key": "G4",
+    "sentence": "For each edge E, another edge F, node A, another node B and another node C where E starts at A and E ends at B and F starts at B and F ends at C, the graph shall contain at least one arc X such that X starts at a vertex V for A and X ends at another vertex W for C.",
+    "pattern": {
+      "source": {
+        "E": "Edge",
+        "F": "Edge",
+        "A": "Node",
+        "B": "Node",
+        "C": "Node"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "E",
+          "A"
+        ],
+        [
+          "dst",
+          "E",
+          "B"
+        ],
+        [
+          "src",
+          "F",
+          "B"
+        ],
+        [
+          "dst",
+          "F",
+          "C"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "X",
+      "target": {
+        "X": "Arc",
+        "V": "Vertex",
+        "W": "Vertex"
+      },
+      "links": [
+        [
+          "src",
+          "X",
+          "V"
+        ],
+        [
+          "dst",
+          "X",
+          "W"
+        ]
+      ],
+      "traces": [
+        [
+          "V",
+          "A"
+        ],
+        [
+          "W",
+          "C"
+        ]
+      ]
+    }
+  },
+  "ExternalR1S1C1": {
+    "key": "R1",
+    "sentence": "Each row shall correspond to exactly one type triple.",
+    "pattern": {
+      "source": {
+        "X": "Row"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "TypeTriple"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "ExternalR2S1C1": {
+    "key": "R2",
+    "sentence": "For each cell C where C is populated, the graph shall contain exactly one literal triple T for C.",
+    "pattern": {
+      "source": {
+        "C": "Cell"
+      },
+      "filters": {
+        "C": [
+          "isNull",
+          false
+        ]
+      },
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "T",
+      "target": {
+        "T": "LiteralTriple"
+      },
+      "links": [],
+      "traces": [
+        [
+          "T",
+          "C"
+        ]
+      ]
+    }
+  },
+  "ExternalR2S2C1": {
+    "key": "R2",
+    "sentence": "For each cell C where C is null, the graph shall contain no literal triple T for C.",
+    "pattern": {
+      "source": {
+        "C": "Cell"
+      },
+      "filters": {
+        "C": [
+          "isNull",
+          true
+        ]
+      },
+      "required": [],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "T": "LiteralTriple"
+      },
+      "links": [],
+      "traces": [
+        [
+          "T",
+          "C"
+        ]
+      ]
+    }
+  }
+}

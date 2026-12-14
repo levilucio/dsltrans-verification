@@ -1,0 +1,113 @@
+// Each student shall correspond to exactly one student account.
+property CDEU1Part1 {
+    precondition {
+        any X : Student
+    }
+    postcondition exactly 1 Y {
+        Y : StudentAccount
+        Y <--trace-- X
+    }
+}
+
+// For each department D, student S and course C where D offers C, if S belongs to D and S is enrolled in C, the register shall contain exactly one grant G such that G is logged on a resource R for C and G is issued to a student account A for S, and none otherwise.
+property CDEU2Part1 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+        direct i1 : members -- D.S
+        direct i2 : enrolled -- S.C
+    }
+    postcondition exactly 1 G {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- S
+    }
+}
+
+// For each department D, student S and course C where D offers C, if S belongs to D and S is enrolled in C, the register shall contain exactly one grant G such that G is logged on a resource R for C and G is issued to a student account A for S, and none otherwise.
+property CDEU2Part2 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+    }
+    without {
+        direct n0 : members -- D.S
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- S
+    }
+}
+
+// For each department D, student S and course C where D offers C, if S belongs to D and S is enrolled in C, the register shall contain exactly one grant G such that G is logged on a resource R for C and G is issued to a student account A for S, and none otherwise.
+property CDEU2Part3 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+    }
+    without {
+        direct n0 : enrolled -- S.C
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- S
+    }
+}
+
+// For each professor P and course C where P does not teach C, the register shall contain no grant G such that G is logged on a resource R for C and G is issued to a staff account A for P.
+property CDEU3Part1 {
+    precondition {
+        any P : Professor
+        any C : Course
+    }
+    without {
+        direct n0 : teaches -- P.C
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StaffAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- P
+    }
+}
+
+// For each student S and course C where S is enrolled in C, the register shall contain at least one grant G such that G is logged on a resource R for C and G is issued to a student account A for S.
+property CDEU4Part1 {
+    precondition {
+        any S : Student
+        any C : Course
+        direct i0 : enrolled -- S.C
+    }
+    postcondition atleast 1 G {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R <--trace-- C
+        A <--trace-- S
+    }
+}

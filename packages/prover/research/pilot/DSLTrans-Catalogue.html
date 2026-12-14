@@ -1,0 +1,603 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One grammar, nine domains · DSLTrans</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163136;background:#f4f4ef;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,94%);margin:0 auto 6em}h1,h2,.quote{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,6vw,67px);line-height:1.04;margin:.25em 0}h2{font-size:30px;line-height:1.2;margin:1.3em 0 .45em}
+.top{border-top:6px solid #006e67;padding:2em 0 1em}.top p{max-width:780px}h3,.tag,header{font:650 12px/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .6em}
+.tag,h3,strong,em{color:#006e67}em{font-style:normal;font-weight:650;margin-right:6px}header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header span{flex:1}header b{font-size:11px;background:#e6eced;padding:4px 8px;border-radius:4px}
+.HOLDS{background:#d6f1e7;color:#064c39}.VIOLATED{background:#fce0d4;color:#802c16}.OPEN,.WITHHELD{background:#fbecbd;color:#704905}
+.columns{display:grid;grid-template-columns:1fr 1.24fr;gap:18px}.columns>div{min-width:0}
+article,.box{background:#fff;border:1px solid #d5dedb;border-radius:10px;padding:24px;margin:16px 0}
+.controlled p{margin:0 0 .75em;font-size:17px}.quote{font-size:22px;line-height:1.35}
+aside{padding:13px 15px;margin-top:12px;background:#f1f6f5;font-size:15px}
+summary{cursor:pointer;color:#005851;font-weight:600;margin-top:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px;color:#d9f4ed;background:#173236;padding:16px;border-radius:6px}
+select,input{font:inherit;color:#12383c;border:1px solid #789591;background:white;padding:8px 10px;border-radius:5px;max-width:100%}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.controls label{flex:1 1 175px}
+output{display:block;color:#005851;font-weight:600;margin-top:12px}
+#sample{font:23px Georgia,serif;line-height:1.4;padding-top:10px}small{font-size:14px;color:#445f60}
+.live{display:none}.js .live{display:block} details>section{min-width:0}section h4{margin-bottom:5px}
+@media(max-width:670px){.columns{display:block}.controlled{margin-top:20px}article,.box{padding:16px}.quote{font-size:20px}header span{flex-basis:65%}.controls label{flex:1 1 145px;min-width:0}}
+@media print{.live{display:none!important}article{break-inside:avoid}article[hidden]{display:block}}
+</style></head><body><main>
+<div class="top"><div class="tag">DSLTrans &nbsp; / &nbsp; Controlled English 0.1</div>
+<h1>One grammar, nine domains</h1>
+<p>Read the domain sentence first. Compare the proposed interpretation, then decide whether you would accept it before inspecting the generated contract. Results apply to that reading on the sample transformation.</p>
+<small>32 English requirements · 27 controlled sentences · 29 generated contracts · Revision 5e7ae3a</small></div>
+<div class="box live"><h3>Try Form A · Direct correspondence</h3>
+<div class="controls"><label>Domain and noun pair<select id="pair"><option value="0">University to IT system · student → student account</option><option value="1">University to IT system · professor → staff account</option><option value="2">University to IT system · course → resource</option><option value="3">Component to deployment · dependency → connector</option><option value="4">Component to deployment · component → node</option><option value="5">SimplePDL to TINA · work definition → place</option><option value="6">SimplePDL to TINA · work definition → transition</option><option value="7">SimplePDL to TINA · sequence → arc</option><option value="8">SimplePDL to TINA · resource → resource place</option><option value="9">Class to relational database · model → database root</option><option value="10">Class to relational database · package → schema</option><option value="11">Organization to access control · delegation → grant</option><option value="12">Organization to access control · role → principal</option><option value="13">BPMN to Petri net · exclusive gateway → place</option><option value="14">BPMN to Petri net · sequence flow → transition</option><option value="15">UML to Java · interface → interface declaration</option><option value="16">UML to Java · operation → method</option><option value="17">UML to Java · enumeration → enum declaration</option><option value="18">UML to Java · literal → constant</option><option value="19">BibTeX to DocBook · article → article entry</option><option value="20">BibTeX to DocBook · book → book entry</option><option value="21">BibTeX to DocBook · keyword → subject term</option><option value="22">BibTeX to DocBook · author → author entry</option><option value="23">Finite-state machine to Petri net · state machine → net</option><option value="24">Finite-state machine to Petri net · move → transition</option><option value="25">Finite-state machine to Petri net · state → place</option></select></label>
+<label>Quantity<select id="qty"><option>exactly one</option><option>exactly two</option><option>at least one</option><option>at most one</option><option>no</option></select></label></div>
+<div id="sample"></div><details><summary>Show the pattern preview</summary><pre id="preview"></pre></details>
+<small>This local preview fills the blanks. It does not run the prover. The catalogue below contains recorded results.</small></div>
+<h2>How to read the examples</h2>
+<p><strong>A</strong> counts representatives of one input object. <strong>B</strong> counts objects within a configuration. <strong>C</strong> specifies both a count and a zero case. Repeating a letter means the same object. Using “another” requires a different one. Only the object immediately following the quantity is counted.</p>
+<p><small>HOLDS and VIOLATED are prover verdicts. UNKNOWN indicates a proof limit. WITHHELD flags an input model problem. OPEN means the grammar leaves the requirement untranslated. These categories provide no automatic measure of agreement with an author's intention.</small></p>
+<h2>Review the catalogue</h2><div class="live"><div class="controls"><label>Transformation<select id="domain"><option value="">All domains</option><option value="university2itsystem">University to IT system</option><option value="component2deployment">Component to deployment</option><option value="simplepdl2tina">SimplePDL to TINA</option><option value="class2relational">Class to relational database</option><option value="organization2accesscontrol">Organization to access control</option><option value="bpmn2petri">BPMN to Petri net</option><option value="uml2java">UML to Java</option><option value="bibtex2docbook">BibTeX to DocBook</option><option value="fsm2petrinet">Finite-state machine to Petri net</option></select></label>
+<label>Outcome<select id="status"><option value="">All outcomes</option><option value="HOLDS">HOLDS</option><option value="VIOLATED">VIOLATED</option><option value="UNKNOWN">UNKNOWN</option><option value="WITHHELD">WITHHELD</option><option value="OPEN">OPEN</option></select></label>
+<label>Find a term<input type="search" id="search" placeholder="e.g. relay"></label></div><output id="count"></output></div><article data-domain="university2itsystem" data-status="HOLDS" id="U1"><header><span>U1 &nbsp; / &nbsp; University to IT system</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Give each student a single account in the generated directory.</div></div><div class="controlled"><h3>Controlled reading · A</h3><p><strong>Each </strong>student<strong> shall correspond to </strong>exactly one student account.</p></div></div>
+    <aside><em>Review</em> “One” counts distinct StudentAccount objects per student. Sharing would need a separate prohibition.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEU1Part1 · Exactly 1 × Y (StudentAccount)</h4><pre>property CDEU1Part1 {
+    precondition {
+        any X : Student
+    }
+    postcondition exactly 1 Y {
+        Y : StudentAccount
+        Y &lt;--trace-- X
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites</small></section></details></article><article data-domain="university2itsystem" data-status="HOLDS" id="U2"><header><span>U2 &nbsp; / &nbsp; University to IT system</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">In the course register, make one entry against the student&#x27;s account for each enrollment in a course offered by their department. Leave no entry for that student and course in any other case.</div></div><div class="controlled"><h3>Controlled reading · C</h3><p><strong>For each </strong>department D, student S and course C<strong> where </strong>D offers C,<strong> if </strong>S belongs to D and S is enrolled in C, the register<strong> shall contain </strong>exactly one grant G<strong> such that </strong>G is logged on a resource R for C and G is issued to a student account A for S,<strong> and none otherwise</strong>.</p></div></div>
+    <aside><em>Review</em> The reviewed policy excludes visiting students. A grant is identified through its linked account and resource, without requiring the grant itself to carry either trace.</aside><details><summary>Inspect 3 generated contracts</summary><section><h4>CDEU2Part1 · Exactly 1 × G (AccessRecord)</h4><pre>property CDEU2Part1 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+        direct i1 : members -- D.S
+        direct i2 : enrolled -- S.C
+    }
+    postcondition exactly 1 G {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R &lt;--trace-- C
+        A &lt;--trace-- S
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites</small></section><section><h4>CDEU2Part2 · No complete match</h4><pre>property CDEU2Part2 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+    }
+    without {
+        direct n0 : members -- D.S
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R &lt;--trace-- C
+        A &lt;--trace-- S
+    }
+}
+</pre><small>HOLDS · No 1-witness violation (full pattern, UNSAT)</small></section><section><h4>CDEU2Part3 · No complete match</h4><pre>property CDEU2Part3 {
+    precondition {
+        any D : Department
+        any S : Student
+        any C : Course
+        direct i0 : courses -- D.C
+    }
+    without {
+        direct n0 : enrolled -- S.C
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R &lt;--trace-- C
+        A &lt;--trace-- S
+    }
+}
+</pre><small>HOLDS · Static absence proof. Every eligible producer of G requires enrolled(S, C)</small></section></details></article><article data-domain="university2itsystem" data-status="HOLDS" id="U3"><header><span>U3 &nbsp; / &nbsp; University to IT system</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">The register must never show a grant to a professor for a course they do not teach.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>professor P and course C<strong> where </strong>P does not teach C, the register<strong> shall contain </strong>no grant G<strong> such that </strong>G is logged on a resource R for C and G is issued to a staff account A for P.</p></div></div>
+    <aside><em>Review</em> “No grant” concerns the structure of the generated register. It does not assert runtime enforcement.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEU3Part1 · No complete match</h4><pre>property CDEU3Part1 {
+    precondition {
+        any P : Professor
+        any C : Course
+    }
+    without {
+        direct n0 : teaches -- P.C
+    }
+    postcondition absent {
+        G : AccessRecord
+        R : Resource
+        A : StaffAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R &lt;--trace-- C
+        A &lt;--trace-- P
+    }
+}
+</pre><small>HOLDS · Static absence proof. Every eligible producer of G requires teaches(P, C)</small></section></details></article><article data-domain="university2itsystem" data-status="VIOLATED" id="U4"><header><span>U4 &nbsp; / &nbsp; University to IT system</span><b class="VIOLATED">VIOLATED</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Every student should have a grant for every course they take, including courses in other departments.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>student S and course C<strong> where </strong>S is enrolled in C, the register<strong> shall contain </strong>at least one grant G<strong> such that </strong>G is logged on a resource R for C and G is issued to a student account A for S.</p></div></div>
+    <aside><em>Review</em> The unrestricted reading deliberately includes visitors. A local-only rule leaves the visiting student without a record.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEU4Part1 · At least 1 × G (AccessRecord)</h4><pre>property CDEU4Part1 {
+    precondition {
+        any S : Student
+        any C : Course
+        direct i0 : enrolled -- S.C
+    }
+    postcondition atleast 1 G {
+        G : AccessRecord
+        R : Resource
+        A : StudentAccount
+        o0 : accessLogs -- R.G
+        o1 : grantedTo -- G.A
+        R &lt;--trace-- C
+        A &lt;--trace-- S
+    }
+}
+</pre><small>VIOLATED · Replayed on a well-formed source with the full transformation / atleast 1 failed, found 0</small></section></details></article><article data-domain="university2itsystem" data-status="OPEN" id="U5"><header><span>U5 &nbsp; / &nbsp; University to IT system</span><b class="OPEN">OPEN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">There should be exactly as many student accounts as students, including students who take no courses.</div></div><div class="controlled"><h3>Controlled reading · Open</h3><p>Outside the proposed grammar.</p></div></div>
+    <aside><em>Review</em> Open. This compares two unbounded totals. One account per student alone permits shared accounts and unrelated extras.</aside></article><article data-domain="component2deployment" data-status="HOLDS" id="D1"><header><span>D1 &nbsp; / &nbsp; Component to deployment</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Keep parallel dependencies separate even when they connect the same two components in the same direction.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>component A, another component B, dependency D and another dependency E<strong> where </strong>D starts at A and D ends at B and E starts at A and E ends at B, the deployment<strong> shall contain </strong>at least one connector X for D<strong> such that </strong>X starts at a node P for A and X ends at another node Q for B and another connector Y for E starts at P and Y ends at Q.</p></div></div>
+    <aside><em>Review</em> The proposed reading covers different endpoint components. It requires two distinct connectors sharing the same two nodes. Review loopback dependencies separately.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDED1Part1 · At least 1 × X (Connector)</h4><pre>property CDED1Part1 {
+    precondition {
+        any A : ComponentNode
+        any B : ComponentNode
+        any D : Dependency
+        any E : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+        direct i2 : src -- E.A
+        direct i3 : dst -- E.B
+    }
+    postcondition atleast 1 X {
+        X : Connector
+        P : Node
+        Q : Node
+        Y : Connector
+        o0 : src -- X.P
+        o1 : dst -- X.Q
+        o2 : src -- Y.P
+        o3 : dst -- Y.Q
+        X &lt;--trace-- D
+        P &lt;--trace-- A
+        Q &lt;--trace-- B
+        Y &lt;--trace-- E
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 24 source cases</small></section></details></article><article data-domain="component2deployment" data-status="HOLDS" id="D2"><header><span>D2 &nbsp; / &nbsp; Component to deployment</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">When a component depends on itself, omit the loopback connector.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>component A and dependency D<strong> where </strong>D starts at A and D ends at A, the deployment<strong> shall contain </strong>no connector X for D.</p></div></div>
+    <aside><em>Review</em> Reusing A at both ends expresses a loop without naming a second component.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDED2Part1 · No complete match</h4><pre>property CDED2Part1 {
+    precondition {
+        any A : ComponentNode
+        any D : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.A
+    }
+    postcondition absent {
+        X : Connector
+        X &lt;--trace-- D
+    }
+}
+</pre><small>HOLDS · Static absence proof. Every eligible producer of X needs distinct src and dst endpoints</small></section></details></article><article data-domain="component2deployment" data-status="HOLDS" id="D3"><header><span>D3 &nbsp; / &nbsp; Component to deployment</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">In a two-hop route through three different components, the handoff must go through the very same deployed relay on both hops.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>component A, another component B, another component C, dependency D and another dependency E<strong> where </strong>D starts at A and D ends at B and E starts at B and E ends at C, the deployment<strong> shall contain </strong>at least one connector X for D<strong> such that </strong>X starts at a node P for A and X ends at another node Q for B and another connector Y for E starts at Q and Y ends at another node R for C.</p></div></div>
+    <aside><em>Review</em> Both hops bind Q. Separate sentences could select different deployed nodes for the same relay.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDED3Part1 · At least 1 × X (Connector)</h4><pre>property CDED3Part1 {
+    precondition {
+        any A : ComponentNode
+        any B : ComponentNode
+        any C : ComponentNode
+        any D : Dependency
+        any E : Dependency
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+        direct i2 : src -- E.B
+        direct i3 : dst -- E.C
+    }
+    postcondition atleast 1 X {
+        X : Connector
+        P : Node
+        Q : Node
+        Y : Connector
+        R : Node
+        o0 : src -- X.P
+        o1 : dst -- X.Q
+        o2 : src -- Y.Q
+        o3 : dst -- Y.R
+        X &lt;--trace-- D
+        P &lt;--trace-- A
+        Q &lt;--trace-- B
+        Y &lt;--trace-- E
+        R &lt;--trace-- C
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 76 source cases</small></section></details></article><article data-domain="component2deployment" data-status="OPEN" id="D4"><header><span>D4 &nbsp; / &nbsp; Component to deployment</span><b class="OPEN">OPEN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Every connector in the deployment should be justified by some source dependency.</div></div><div class="controlled"><h3>Controlled reading · Open</h3><p>Outside the proposed grammar.</p></div></div>
+    <aside><em>Review</em> Open. This quantifies over arbitrary output connectors, including untraced ones. Checking every source dependency in the forward direction leaves those extras unconstrained.</aside></article><article data-domain="simplepdl2tina" data-status="HOLDS" id="S1"><header><span>S1 &nbsp; / &nbsp; SimplePDL to TINA</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Give each work definition two places in the net.</div></div><div class="controlled"><h3>Controlled reading · A</h3><p><strong>Each </strong>work definition<strong> shall correspond to </strong>exactly two places.</p></div></div>
+    <aside><em>Review</em> The count says nothing about which of the two places is a pre-place or post-place.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDES1Part1 · Exactly 2 × Y (Place)</h4><pre>property CDES1Part1 {
+    precondition {
+        any X : WorkDefinition
+    }
+    postcondition exactly 2 Y {
+        Y : Place
+        Y &lt;--trace-- X
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites</small></section></details></article><article data-domain="simplepdl2tina" data-status="VIOLATED" id="S2"><header><span>S2 &nbsp; / &nbsp; SimplePDL to TINA</span><b class="VIOLATED">VIOLATED</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Each work definition should have just one transition, even when it participates in a sequence.</div></div><div class="controlled"><h3>Controlled reading · A</h3><p><strong>Each </strong>work definition<strong> shall correspond to </strong>exactly one transition.</p></div></div>
+    <aside><em>Review</em> Sequence2Arc creates extra transitions and traces both to both work items. Verify whether provenance captures the intended meaning of “its transition”.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDES2Part1 · Exactly 1 × Y (Transition)</h4><pre>property CDES2Part1 {
+    precondition {
+        any X : WorkDefinition
+    }
+    postcondition exactly 1 Y {
+        Y : Transition
+        Y &lt;--trace-- X
+    }
+}
+</pre><small>VIOLATED · Replayed on a well-formed source with the full transformation / exactly 1 failed, found at least 2</small></section></details></article><article data-domain="simplepdl2tina" data-status="HOLDS" id="S3"><header><span>S3 &nbsp; / &nbsp; SimplePDL to TINA</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">A sequence from a work definition back to itself must not introduce an arc.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>sequence S and work definition W<strong> where </strong>S starts at W and S ends at W, the net<strong> shall contain </strong>no arc A for S.</p></div></div>
+    <aside><em>Review</em> One work definition fills both roles. The rule matching two distinct work definitions cannot fire in this case.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDES3Part1 · No complete match</h4><pre>property CDES3Part1 {
+    precondition {
+        any S : WorkSequence
+        any W : WorkDefinition
+        direct i0 : predecessor -- S.W
+        direct i1 : successor -- S.W
+    }
+    postcondition absent {
+        A : Arc
+        A &lt;--trace-- S
+    }
+}
+</pre><small>HOLDS · Static absence proof. Every eligible producer of A needs distinct predecessor and successor endpoints</small></section></details></article><article data-domain="simplepdl2tina" data-status="HOLDS" id="S4"><header><span>S4 &nbsp; / &nbsp; SimplePDL to TINA</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Every resource needs a place of its own in the generated resource pool.</div></div><div class="controlled"><h3>Controlled reading · A + B</h3><p><strong>Each </strong>resource<strong> shall correspond to </strong>at least one resource place.</p><p><strong>For each </strong>resource A and another resource B, the net<strong> shall contain </strong>no resource place P for A<strong> such that </strong>P also represents B.</p></div></div>
+    <aside><em>Review</em> The two contracts require existence and prohibit sharing. The resource pool is read as the set of generated ResourcePlace objects. Membership under a particular net would require an explicit link.</aside><details><summary>Inspect 2 generated contracts</summary><section><h4>CDES4aPart1 · At least 1 × Y (ResourcePlace)</h4><pre>property CDES4aPart1 {
+    precondition {
+        any X : Resource
+    }
+    postcondition atleast 1 Y {
+        Y : ResourcePlace
+        Y &lt;--trace-- X
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 1 source cases</small></section><section><h4>CDES4bPart1 · No complete match</h4><pre>property CDES4bPart1 {
+    precondition {
+        any A : Resource
+        any B : Resource
+    }
+    postcondition absent {
+        P : ResourcePlace
+        P &lt;--trace-- A
+        P &lt;--trace-- B
+    }
+}
+</pre><small>HOLDS · No 1-witness violation (full pattern, UNSAT)</small></section></details></article><article data-domain="class2relational" data-status="HOLDS" id="R1"><header><span>R1 &nbsp; / &nbsp; Class to relational database</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Give each package exactly one schema under the database root for its model.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>model M and package P<strong> where </strong>M contains P, the database<strong> shall contain </strong>exactly one schema S for P<strong> such that </strong>a database root R for M includes S.</p></div></div>
+    <aside><em>Review</em> Only a schema linked to the corresponding database root qualifies.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDER1Part1 · Exactly 1 × S (Schema)</h4><pre>property CDER1Part1 {
+    precondition {
+        any M : Model
+        any P : Package
+        direct i0 : root -- M.P
+    }
+    postcondition exactly 1 S {
+        S : Schema
+        R : Model
+        o0 : root -- R.S
+        S &lt;--trace-- P
+        R &lt;--trace-- M
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 1 source cases. Inferred traces bound distinct roots to 1 creation sites</small></section></details></article><article data-domain="class2relational" data-status="VIOLATED" id="R2"><header><span>R2 &nbsp; / &nbsp; Class to relational database</span><b class="VIOLATED">VIOLATED</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Even when a package contains an abstract class, there should be no second schema for the package, including unattached schemas.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>model M, package P and class C<strong> where </strong>M contains P and P declares C and C is abstract, the database<strong> shall contain </strong>at most one schema S for P.</p></div></div>
+    <aside><em>Review</em> The unrestricted count includes unattached schemas. The abstract-class rule can create a second one. The input filter uses the declared isAbstract Boolean.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDER2Part1 · At most 1 × S (Schema)</h4><pre>property CDER2Part1 {
+    precondition {
+        any M : Model
+        any P : Package
+        any C : Class where C.isAbstract == true
+        direct i0 : root -- M.P
+        direct i1 : packagedElement -- P.C
+    }
+    postcondition atmost 1 S {
+        S : Schema
+        S &lt;--trace-- P
+    }
+}
+</pre><small>VIOLATED · Replayed on a well-formed source with the full transformation / atmost 1 failed, found at least 2</small></section></details></article><article data-domain="class2relational" data-status="HOLDS" id="R3"><header><span>R3 &nbsp; / &nbsp; Class to relational database</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">A database must never include a schema for a package outside its model.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>model M and package P<strong> where </strong>M does not contain P, the database<strong> shall contain </strong>no schema S for P<strong> such that </strong>a database root R for M includes S.</p></div></div>
+    <aside><em>Review</em> The negative condition excludes a particular ownership link. It does not require the package to be unowned.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDER3Part1 · No complete match</h4><pre>property CDER3Part1 {
+    precondition {
+        any M : Model
+        any P : Package
+    }
+    without {
+        direct n0 : root -- M.P
+    }
+    postcondition absent {
+        S : Schema
+        R : Model
+        o0 : root -- R.S
+        S &lt;--trace-- P
+        R &lt;--trace-- M
+    }
+}
+</pre><small>HOLDS · Static absence proof. Every eligible producer of S requires root(M, P)</small></section></details></article><article data-domain="class2relational" data-status="OPEN" id="R4"><header><span>R4 &nbsp; / &nbsp; Class to relational database</span><b class="OPEN">OPEN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Keep the package name as the schema name.</div></div><div class="controlled"><h3>Controlled reading · Open</h3><p>Outside the proposed grammar.</p></div></div>
+    <aside><em>Review</em> Open. Requires an equality between a source attribute and a target attribute. A correspondence does not entail equal values.</aside></article><article data-domain="organization2accesscontrol" data-status="HOLDS" id="A1"><header><span>A1 &nbsp; / &nbsp; Organization to access control</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Each delegation between different roles in one organization must produce a single correctly directed grant.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>organization O, role A, another role B and delegation D<strong> where </strong>O lists A and O lists B and O records D and D starts at A and D ends at B, the register<strong> shall contain </strong>exactly one grant G for D<strong> such that </strong>G starts at a principal P for A and G ends at another principal Q for B.</p></div></div>
+    <aside><em>Review</em> One grant per delegation and endpoints. This permits parallel grants arising from different delegations.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEA1Part1 · Exactly 1 × G (Grant)</h4><pre>property CDEA1Part1 {
+    precondition {
+        any O : OrgModel
+        any A : Role
+        any B : Role
+        any D : Delegation
+        direct i0 : nodes -- O.A
+        direct i1 : nodes -- O.B
+        direct i2 : edges -- O.D
+        direct i3 : src -- D.A
+        direct i4 : dst -- D.B
+    }
+    postcondition exactly 1 G {
+        G : Grant
+        P : Principal
+        Q : Principal
+        o0 : src -- G.P
+        o1 : dst -- G.Q
+        G &lt;--trace-- D
+        P &lt;--trace-- A
+        Q &lt;--trace-- B
+    }
+}
+</pre><small>HOLDS · Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites</small></section></details></article><article data-domain="organization2accesscontrol" data-status="VIOLATED" id="A2"><header><span>A2 &nbsp; / &nbsp; Organization to access control</span><b class="VIOLATED">VIOLATED</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Collapse repeated delegations so that there is at most one grant from one role to another in the same direction.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>role A and another role B, the register<strong> shall contain </strong>at most one grant G<strong> such that </strong>G starts at a principal P for A and G ends at another principal Q for B.</p></div></div>
+    <aside><em>Review</em> One grant at most per ordered pair of distinct roles, including all delegations. Two parallel delegations produce two grants in the control model. Interpreting “collapse” as requiring existence as well would need A1 or an appropriate existence clause.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEA2Part1 · At most 1 × G (Grant)</h4><pre>property CDEA2Part1 {
+    precondition {
+        any A : Role
+        any B : Role
+    }
+    postcondition atmost 1 G {
+        G : Grant
+        P : Principal
+        Q : Principal
+        o0 : src -- G.P
+        o1 : dst -- G.Q
+        P &lt;--trace-- A
+        Q &lt;--trace-- B
+    }
+}
+</pre><small>VIOLATED · Replayed on a well-formed source with the full transformation / atmost 1 failed, found at least 2</small></section></details></article><article data-domain="organization2accesscontrol" data-status="HOLDS" id="A3"><header><span>A3 &nbsp; / &nbsp; Organization to access control</span><b class="HOLDS">HOLDS</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">A delegation between different roles must never give rise to a grant in the reverse direction.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>role A, another role B and delegation D<strong> where </strong>D starts at A and D ends at B, the register<strong> shall contain </strong>no grant G for D<strong> such that </strong>G starts at a principal P for B and G ends at another principal Q for A.</p></div></div>
+    <aside><em>Review</em> A reversed grant must be traced to that delegation. An independently authorized reverse delegation remains legal.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEA3Part1 · No complete match</h4><pre>property CDEA3Part1 {
+    precondition {
+        any A : Role
+        any B : Role
+        any D : Delegation
+        direct i0 : src -- D.A
+        direct i1 : dst -- D.B
+    }
+    postcondition absent {
+        G : Grant
+        P : Principal
+        Q : Principal
+        o0 : src -- G.P
+        o1 : dst -- G.Q
+        G &lt;--trace-- D
+        P &lt;--trace-- B
+        Q &lt;--trace-- A
+    }
+}
+</pre><small>HOLDS · No 1-witness violation (full pattern, UNSAT)</small></section></details></article><article data-domain="bpmn2petri" data-status="WITHHELD" id="B1"><header><span>B1 &nbsp; / &nbsp; BPMN to Petri net</span><b class="WITHHELD">WITHHELD</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Two direct alternatives between the same exclusive gateways must survive as separate transitions between the same two places.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>exclusive gateway A, another exclusive gateway B, sequence flow F and another sequence flow H<strong> where </strong>F starts at A and F ends at B and H starts at A and H ends at B, the net<strong> shall contain </strong>at least one transition T for F<strong> such that </strong>T takes input from a place P for A and T feeds another place Q for B and another transition U for H takes input from P and U feeds Q.</p></div></div>
+    <aside><em>Review</em> The reading covers distinct gateways with two direct flows. It requires a joint configuration and allows additional transitions. It makes no claim about reachable markings.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEB1Part1 · At least 1 × T (Transition)</h4><pre>property CDEB1Part1 {
+    precondition {
+        any A : ExclusiveGateway
+        any B : ExclusiveGateway
+        any F : SequenceFlow
+        any H : SequenceFlow
+        direct i0 : sourceRef -- F.A
+        direct i1 : targetRef -- F.B
+        direct i2 : sourceRef -- H.A
+        direct i3 : targetRef -- H.B
+    }
+    postcondition atleast 1 T {
+        T : Transition
+        P : Place
+        aux2 : InputArc
+        Q : Place
+        aux4 : OutputArc
+        U : Transition
+        aux6 : InputArc
+        aux7 : OutputArc
+        o0 : outputTransition -- aux2.T
+        o1 : inputPlace -- aux2.P
+        o2 : inputTransition -- aux4.T
+        o3 : outputPlace -- aux4.Q
+        o4 : outputTransition -- aux6.U
+        o5 : inputPlace -- aux6.P
+        o6 : inputTransition -- aux7.U
+        o7 : outputPlace -- aux7.Q
+        T &lt;--trace-- F
+        P &lt;--trace-- A
+        Q &lt;--trace-- B
+        U &lt;--trace-- H
+    }
+}
+</pre><small>WITHHELD · Conflicting containment requirements. No legal input for these patterns.</small></section></details></article><article data-domain="bpmn2petri" data-status="WITHHELD" id="B2"><header><span>B2 &nbsp; / &nbsp; BPMN to Petri net</span><b class="WITHHELD">WITHHELD</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Do not add synchronization to either alternative. Each transition should take input only from the first gateway&#x27;s place.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>exclusive gateway A, another exclusive gateway B, sequence flow F and another sequence flow H<strong> where </strong>F starts at A and F ends at B and H starts at A and H ends at B, the net<strong> shall contain </strong>no transition T for F<strong> such that </strong>T takes input from a place P for A and T takes input from another place Q.</p></div></div>
+    <aside><em>Review</em> A prohibition of an extra distinct input place. Retain B1 and review the identity assumptions described in the main text. An extra arc from the same place is a separate issue.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEB2Part1 · No complete match</h4><pre>property CDEB2Part1 {
+    precondition {
+        any A : ExclusiveGateway
+        any B : ExclusiveGateway
+        any F : SequenceFlow
+        any H : SequenceFlow
+        direct i0 : sourceRef -- F.A
+        direct i1 : targetRef -- F.B
+        direct i2 : sourceRef -- H.A
+        direct i3 : targetRef -- H.B
+    }
+    postcondition absent {
+        T : Transition
+        P : Place
+        aux2 : InputArc
+        Q : Place
+        aux4 : InputArc
+        o0 : outputTransition -- aux2.T
+        o1 : inputPlace -- aux2.P
+        o2 : outputTransition -- aux4.T
+        o3 : inputPlace -- aux4.Q
+        T &lt;--trace-- F
+        P &lt;--trace-- A
+    }
+}
+</pre><small>WITHHELD · Conflicting containment requirements. No legal input for these patterns.</small></section></details></article><article data-domain="bpmn2petri" data-status="OPEN" id="B3"><header><span>B3 &nbsp; / &nbsp; BPMN to Petri net</span><b class="OPEN">OPEN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Keep both alternatives available whenever the first gateway is reached.</div></div><div class="controlled"><h3>Controlled reading · Open</h3><p>Outside the proposed grammar.</p></div></div>
+    <aside><em>Review</em> Open. Availability is a behavioural statement requiring markings and firing semantics. Structural incidence alone cannot establish it.</aside></article><article data-domain="uml2java" data-status="UNKNOWN" id="J1"><header><span>J1 &nbsp; / &nbsp; UML to Java</span><b class="UNKNOWN">UNKNOWN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Each interface operation should appear once as a method of the corresponding Java interface.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>interface I and operation O<strong> where </strong>I declares O, the Java model<strong> shall contain </strong>exactly one method M for O<strong> such that </strong>an interface declaration D for I declares M.</p></div></div>
+    <aside><em>Review</em> Count methods linked to the interface declaration. The contract still needs review if “once” excludes unlinked extra methods too.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEJ1Part1 · Exactly 1 × M (MethodDeclaration)</h4><pre>property CDEJ1Part1 {
+    precondition {
+        any I : Interface
+        any O : Operation
+        direct i0 : interfaceOperation -- I.O
+    }
+    postcondition exactly 1 M {
+        M : MethodDeclaration
+        D : InterfaceDeclaration
+        o0 : bodyDeclarations -- D.M
+        M &lt;--trace-- O
+        D &lt;--trace-- I
+    }
+}
+</pre><small>UNKNOWN · Unbounded or non-finite attribute: name</small></section></details></article><article data-domain="uml2java" data-status="OPEN" id="J2"><header><span>J2 &nbsp; / &nbsp; UML to Java</span><b class="OPEN">OPEN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">The order of parameters in a generated method must match their order in the operation.</div></div><div class="controlled"><h3>Controlled reading · Open</h3><p>Outside the proposed grammar.</p></div></div>
+    <aside><em>Review</em> Open. The author needs an ordering relation or position attributes and a preservation rule. An unordered association cannot distinguish permutations.</aside></article><article data-domain="uml2java" data-status="UNKNOWN" id="J3"><header><span>J3 &nbsp; / &nbsp; UML to Java</span><b class="UNKNOWN">UNKNOWN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Every enumeration literal should become exactly one constant inside its own enum.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>enumeration E and literal L<strong> where </strong>E declares L, the Java model<strong> shall contain </strong>exactly one constant C for L<strong> such that </strong>an enum declaration D for E declares C.</p></div></div>
+    <aside><em>Review</em> The same owner-and-member construction as J1 with a different vocabulary.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEJ3Part1 · Exactly 1 × C (EnumConstant)</h4><pre>property CDEJ3Part1 {
+    precondition {
+        any E : Enumeration
+        any L : EnumerationLiteral
+        direct i0 : ownedLiteral -- E.L
+    }
+    postcondition exactly 1 C {
+        C : EnumConstant
+        D : EnumDeclaration
+        o0 : enumConstants -- D.C
+        C &lt;--trace-- L
+        D &lt;--trace-- E
+    }
+}
+</pre><small>UNKNOWN · Unbounded or non-finite attribute: name</small></section></details></article><article data-domain="bibtex2docbook" data-status="UNKNOWN" id="L1"><header><span>L1 &nbsp; / &nbsp; BibTeX to DocBook</span><b class="UNKNOWN">UNKNOWN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">List every author of an article exactly once under that article.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>article A and author H<strong> where </strong>A credits H, the bibliography<strong> shall contain </strong>exactly one author entry N for H<strong> such that </strong>an article entry E for A lists N.</p></div></div>
+    <aside><em>Review</em> Author identity is the input Author object. Identification by human name, ordering and exact spelling are separate decisions.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEL1Part1 · Exactly 1 × N (PersonName)</h4><pre>property CDEL1Part1 {
+    precondition {
+        any A : Article
+        any H : Author
+        direct i0 : authors -- A.H
+    }
+    postcondition exactly 1 N {
+        N : PersonName
+        E : DBArticle
+        o0 : authors -- E.N
+        N &lt;--trace-- H
+        E &lt;--trace-- A
+    }
+}
+</pre><small>UNKNOWN · Unbounded or non-finite attribute: key</small></section></details></article><article data-domain="bibtex2docbook" data-status="UNKNOWN" id="L2"><header><span>L2 &nbsp; / &nbsp; BibTeX to DocBook</span><b class="UNKNOWN">UNKNOWN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Do not add a subject term to a book for a keyword that does not belong to it.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>book B and keyword K<strong> where </strong>B does not use K, the bibliography<strong> shall contain </strong>no subject term S for K<strong> such that </strong>a book entry E for B lists S.</p></div></div>
+    <aside><em>Review</em> An entry for another book&#x27;s keyword must not be listed on this book. Terms without a keyword correspondence fall outside this reading.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEL2Part1 · No complete match</h4><pre>property CDEL2Part1 {
+    precondition {
+        any B : Book
+        any K : Keyword
+    }
+    without {
+        direct n0 : keywords -- B.K
+    }
+    postcondition absent {
+        S : SubjectTerm
+        E : DBBook
+        o0 : subjects -- E.S
+        S &lt;--trace-- K
+        E &lt;--trace-- B
+    }
+}
+</pre><small>UNKNOWN · Unbounded or non-finite attribute: key</small></section></details></article><article data-domain="bibtex2docbook" data-status="OPEN" id="L3"><header><span>L3 &nbsp; / &nbsp; BibTeX to DocBook</span><b class="OPEN">OPEN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">Keep the authors&#x27; names in the original spelling, including accents.</div></div><div class="controlled"><h3>Controlled reading · Open</h3><p>Outside the proposed grammar.</p></div></div>
+    <aside><em>Review</em> Open. Exact string preservation, including normalization policy, needs an explicit value comparison.</aside></article><article data-domain="fsm2petrinet" data-status="UNKNOWN" id="F1"><header><span>F1 &nbsp; / &nbsp; Finite-state machine to Petri net</span><b class="UNKNOWN">UNKNOWN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">A state should be represented by one place in its machine&#x27;s net.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>state machine M and state S<strong> where </strong>M includes S, the net<strong> shall contain </strong>exactly one place P for S<strong> such that </strong>a net N for M includes P.</p></div></div>
+    <aside><em>Review</em> Count only the state&#x27;s places belonging to the matching machine&#x27;s net.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEF1Part1 · Exactly 1 × P (Place)</h4><pre>property CDEF1Part1 {
+    precondition {
+        any M : StateMachine
+        any S : State
+        direct i0 : states -- M.S
+    }
+    postcondition exactly 1 P {
+        P : Place
+        N : Net
+        o0 : places -- N.P
+        P &lt;--trace-- S
+        N &lt;--trace-- M
+    }
+}
+</pre><small>UNKNOWN · Unbounded or non-finite attribute: name</small></section></details></article><article data-domain="fsm2petrinet" data-status="UNKNOWN" id="F2"><header><span>F2 &nbsp; / &nbsp; Finite-state machine to Petri net</span><b class="UNKNOWN">UNKNOWN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">For a move between different states, generate one transition taking input from the old state&#x27;s place and feeding the new state&#x27;s place.</div></div><div class="controlled"><h3>Controlled reading · B</h3><p><strong>For each </strong>state A, another state B and move F<strong> where </strong>F starts at A and F ends at B, the net<strong> shall contain </strong>exactly one transition T for F<strong> such that </strong>T takes input from a place P for A and T feeds another place Q for B.</p></div></div>
+    <aside><em>Review</em> “Taking input from” and “feeding” use the same domain phrases as B1 but expand through a single Arc class. Different endpoint states are required.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEF2Part1 · Exactly 1 × T (Transition)</h4><pre>property CDEF2Part1 {
+    precondition {
+        any A : State
+        any B : State
+        any F : Transition
+        direct i0 : src -- F.A
+        direct i1 : dst -- F.B
+    }
+    postcondition exactly 1 T {
+        T : Transition
+        P : Place
+        aux2 : Arc
+        Q : Place
+        aux4 : Arc
+        o0 : dstT -- aux2.T
+        o1 : srcP -- aux2.P
+        o2 : srcT -- aux4.T
+        o3 : dstP -- aux4.Q
+        T &lt;--trace-- F
+        P &lt;--trace-- A
+        Q &lt;--trace-- B
+    }
+}
+</pre><small>UNKNOWN · Unbounded or non-finite attribute: name</small></section></details></article><article data-domain="fsm2petrinet" data-status="UNKNOWN" id="F3"><header><span>F3 &nbsp; / &nbsp; Finite-state machine to Petri net</span><b class="UNKNOWN">UNKNOWN</b></header>
+    <div class="columns"><div><h3>Domain English</h3><div class="quote">There must be no more than one place for each state.</div></div><div class="controlled"><h3>Controlled reading · A</h3><p><strong>Each </strong>state<strong> shall correspond to </strong>at most one place.</p></div></div>
+    <aside><em>Review</em> This upper bound permits an omitted state. It also counts places unattached to any net.</aside><details><summary>Inspect 1 generated contract</summary><section><h4>CDEF3Part1 · At most 1 × Y (Place)</h4><pre>property CDEF3Part1 {
+    precondition {
+        any X : State
+    }
+    postcondition atmost 1 Y {
+        Y : Place
+        Y &lt;--trace-- X
+    }
+}
+</pre><small>UNKNOWN · Unbounded or non-finite attribute: name</small></section></details></article></main>
+<script>document.body.classList.add('js');
+const pairs=[["University to IT system", "student", "student account", "student accounts", "Student", "StudentAccount"], ["University to IT system", "professor", "staff account", "staff accounts", "Professor", "StaffAccount"], ["University to IT system", "course", "resource", "resources", "Course", "Resource"], ["Component to deployment", "dependency", "connector", "connectors", "Dependency", "Connector"], ["Component to deployment", "component", "node", "nodes", "ComponentNode", "Node"], ["SimplePDL to TINA", "work definition", "place", "places", "WorkDefinition", "Place"], ["SimplePDL to TINA", "work definition", "transition", "transitions", "WorkDefinition", "Transition"], ["SimplePDL to TINA", "sequence", "arc", "arcs", "WorkSequence", "Arc"], ["SimplePDL to TINA", "resource", "resource place", "resource places", "Resource", "ResourcePlace"], ["Class to relational database", "model", "database root", "database roots", "Model", "Model"], ["Class to relational database", "package", "schema", "schemas", "Package", "Schema"], ["Organization to access control", "delegation", "grant", "grants", "Delegation", "Grant"], ["Organization to access control", "role", "principal", "principals", "Role", "Principal"], ["BPMN to Petri net", "exclusive gateway", "place", "places", "ExclusiveGateway", "Place"], ["BPMN to Petri net", "sequence flow", "transition", "transitions", "SequenceFlow", "Transition"], ["UML to Java", "interface", "interface declaration", "interface declarations", "Interface", "InterfaceDeclaration"], ["UML to Java", "operation", "method", "methods", "Operation", "MethodDeclaration"], ["UML to Java", "enumeration", "enum declaration", "enum declarations", "Enumeration", "EnumDeclaration"], ["UML to Java", "literal", "constant", "constants", "EnumerationLiteral", "EnumConstant"], ["BibTeX to DocBook", "article", "article entry", "article entrys", "Article", "DBArticle"], ["BibTeX to DocBook", "book", "book entry", "book entrys", "Book", "DBBook"], ["BibTeX to DocBook", "keyword", "subject term", "subject terms", "Keyword", "SubjectTerm"], ["BibTeX to DocBook", "author", "author entry", "author entrys", "Author", "PersonName"], ["Finite-state machine to Petri net", "state machine", "net", "nets", "StateMachine", "Net"], ["Finite-state machine to Petri net", "move", "transition", "transitions", "Transition", "Transition"], ["Finite-state machine to Petri net", "state", "place", "places", "State", "Place"]];
+const get=id=>document.getElementById(id);
+function draw(){
+ const [domain,src,one,many,a,b]=pairs[+get('pair').value], q=get('qty').value;
+ get('sample').textContent='Each '+src+' shall correspond to '+q+' '+(q.endsWith('two')?many:one)+'.';
+ const k={'exactly one':'exactly 1 Y','exactly two':'exactly 2 Y','at least one':'atleast 1 Y','at most one':'atmost 1 Y','no':'absent'}[q];
+ get('preview').textContent='property Preview {\n    precondition { any X : '+a+' }\n    postcondition '+k+' {\n        Y : '+b+'\n        Y <--trace-- X\n    }\n}';
+}
+function filter(){
+ let n=0,s=get('status').value,d=get('domain').value,q=get('search').value.toLowerCase().trim();
+ document.querySelectorAll('article').forEach(el=>{
+ el.hidden=!!((d&&d!==el.dataset.domain)||(s&&!el.dataset.status.split(' ').includes(s))||!el.textContent.toLowerCase().includes(q));
+ if(!el.hidden)n++;
+ });get('count').textContent=n+' of 32 requirements';
+}
+for(const id of ['pair','qty'])get(id).onchange=draw;
+for(const id of ['domain','status','search'])get(id).oninput=filter;
+get('pair').value=pairs.findIndex(a=>a[1]==='work definition');get('qty').value='exactly two';draw();filter();
+</script></body></html>

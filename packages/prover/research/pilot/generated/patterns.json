@@ -1,0 +1,1456 @@
+{
+  "CDEU1Part1": {
+    "id": "U1",
+    "domain": "university2itsystem",
+    "pattern": {
+      "source": {
+        "X": "Student"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "StudentAccount"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "CDEU2Part1": {
+    "id": "U2",
+    "domain": "university2itsystem",
+    "pattern": {
+      "source": {
+        "D": "Department",
+        "S": "Student",
+        "C": "Course"
+      },
+      "filters": {},
+      "required": [
+        [
+          "courses",
+          "D",
+          "C"
+        ],
+        [
+          "members",
+          "D",
+          "S"
+        ],
+        [
+          "enrolled",
+          "S",
+          "C"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "G",
+      "target": {
+        "G": "AccessRecord",
+        "R": "Resource",
+        "A": "StudentAccount"
+      },
+      "links": [
+        [
+          "accessLogs",
+          "R",
+          "G"
+        ],
+        [
+          "grantedTo",
+          "G",
+          "A"
+        ]
+      ],
+      "traces": [
+        [
+          "R",
+          "C"
+        ],
+        [
+          "A",
+          "S"
+        ]
+      ]
+    }
+  },
+  "CDEU2Part2": {
+    "id": "U2",
+    "domain": "university2itsystem",
+    "pattern": {
+      "source": {
+        "D": "Department",
+        "S": "Student",
+        "C": "Course"
+      },
+      "filters": {},
+      "required": [
+        [
+          "courses",
+          "D",
+          "C"
+        ]
+      ],
+      "excluded": [
+        [
+          "members",
+          "D",
+          "S"
+        ]
+      ],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "G": "AccessRecord",
+        "R": "Resource",
+        "A": "StudentAccount"
+      },
+      "links": [
+        [
+          "accessLogs",
+          "R",
+          "G"
+        ],
+        [
+          "grantedTo",
+          "G",
+          "A"
+        ]
+      ],
+      "traces": [
+        [
+          "R",
+          "C"
+        ],
+        [
+          "A",
+          "S"
+        ]
+      ]
+    }
+  },
+  "CDEU2Part3": {
+    "id": "U2",
+    "domain": "university2itsystem",
+    "pattern": {
+      "source": {
+        "D": "Department",
+        "S": "Student",
+        "C": "Course"
+      },
+      "filters": {},
+      "required": [
+        [
+          "courses",
+          "D",
+          "C"
+        ]
+      ],
+      "excluded": [
+        [
+          "enrolled",
+          "S",
+          "C"
+        ]
+      ],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "G": "AccessRecord",
+        "R": "Resource",
+        "A": "StudentAccount"
+      },
+      "links": [
+        [
+          "accessLogs",
+          "R",
+          "G"
+        ],
+        [
+          "grantedTo",
+          "G",
+          "A"
+        ]
+      ],
+      "traces": [
+        [
+          "R",
+          "C"
+        ],
+        [
+          "A",
+          "S"
+        ]
+      ]
+    }
+  },
+  "CDEU3Part1": {
+    "id": "U3",
+    "domain": "university2itsystem",
+    "pattern": {
+      "source": {
+        "P": "Professor",
+        "C": "Course"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [
+        [
+          "teaches",
+          "P",
+          "C"
+        ]
+      ],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "G": "AccessRecord",
+        "R": "Resource",
+        "A": "StaffAccount"
+      },
+      "links": [
+        [
+          "accessLogs",
+          "R",
+          "G"
+        ],
+        [
+          "grantedTo",
+          "G",
+          "A"
+        ]
+      ],
+      "traces": [
+        [
+          "R",
+          "C"
+        ],
+        [
+          "A",
+          "P"
+        ]
+      ]
+    }
+  },
+  "CDEU4Part1": {
+    "id": "U4",
+    "domain": "university2itsystem",
+    "pattern": {
+      "source": {
+        "S": "Student",
+        "C": "Course"
+      },
+      "filters": {},
+      "required": [
+        [
+          "enrolled",
+          "S",
+          "C"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "G",
+      "target": {
+        "G": "AccessRecord",
+        "R": "Resource",
+        "A": "StudentAccount"
+      },
+      "links": [
+        [
+          "accessLogs",
+          "R",
+          "G"
+        ],
+        [
+          "grantedTo",
+          "G",
+          "A"
+        ]
+      ],
+      "traces": [
+        [
+          "R",
+          "C"
+        ],
+        [
+          "A",
+          "S"
+        ]
+      ]
+    }
+  },
+  "CDED1Part1": {
+    "id": "D1",
+    "domain": "component2deployment",
+    "pattern": {
+      "source": {
+        "A": "ComponentNode",
+        "B": "ComponentNode",
+        "D": "Dependency",
+        "E": "Dependency"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "D",
+          "A"
+        ],
+        [
+          "dst",
+          "D",
+          "B"
+        ],
+        [
+          "src",
+          "E",
+          "A"
+        ],
+        [
+          "dst",
+          "E",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "X",
+      "target": {
+        "X": "Connector",
+        "P": "Node",
+        "Q": "Node",
+        "Y": "Connector"
+      },
+      "links": [
+        [
+          "src",
+          "X",
+          "P"
+        ],
+        [
+          "dst",
+          "X",
+          "Q"
+        ],
+        [
+          "src",
+          "Y",
+          "P"
+        ],
+        [
+          "dst",
+          "Y",
+          "Q"
+        ]
+      ],
+      "traces": [
+        [
+          "X",
+          "D"
+        ],
+        [
+          "P",
+          "A"
+        ],
+        [
+          "Q",
+          "B"
+        ],
+        [
+          "Y",
+          "E"
+        ]
+      ]
+    }
+  },
+  "CDED2Part1": {
+    "id": "D2",
+    "domain": "component2deployment",
+    "pattern": {
+      "source": {
+        "A": "ComponentNode",
+        "D": "Dependency"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "D",
+          "A"
+        ],
+        [
+          "dst",
+          "D",
+          "A"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "X": "Connector"
+      },
+      "links": [],
+      "traces": [
+        [
+          "X",
+          "D"
+        ]
+      ]
+    }
+  },
+  "CDED3Part1": {
+    "id": "D3",
+    "domain": "component2deployment",
+    "pattern": {
+      "source": {
+        "A": "ComponentNode",
+        "B": "ComponentNode",
+        "C": "ComponentNode",
+        "D": "Dependency",
+        "E": "Dependency"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "D",
+          "A"
+        ],
+        [
+          "dst",
+          "D",
+          "B"
+        ],
+        [
+          "src",
+          "E",
+          "B"
+        ],
+        [
+          "dst",
+          "E",
+          "C"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "X",
+      "target": {
+        "X": "Connector",
+        "P": "Node",
+        "Q": "Node",
+        "Y": "Connector",
+        "R": "Node"
+      },
+      "links": [
+        [
+          "src",
+          "X",
+          "P"
+        ],
+        [
+          "dst",
+          "X",
+          "Q"
+        ],
+        [
+          "src",
+          "Y",
+          "Q"
+        ],
+        [
+          "dst",
+          "Y",
+          "R"
+        ]
+      ],
+      "traces": [
+        [
+          "X",
+          "D"
+        ],
+        [
+          "P",
+          "A"
+        ],
+        [
+          "Q",
+          "B"
+        ],
+        [
+          "Y",
+          "E"
+        ],
+        [
+          "R",
+          "C"
+        ]
+      ]
+    }
+  },
+  "CDES1Part1": {
+    "id": "S1",
+    "domain": "simplepdl2tina",
+    "pattern": {
+      "source": {
+        "X": "WorkDefinition"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 2,
+      "root": "Y",
+      "target": {
+        "Y": "Place"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "CDES2Part1": {
+    "id": "S2",
+    "domain": "simplepdl2tina",
+    "pattern": {
+      "source": {
+        "X": "WorkDefinition"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "Transition"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "CDES3Part1": {
+    "id": "S3",
+    "domain": "simplepdl2tina",
+    "pattern": {
+      "source": {
+        "S": "WorkSequence",
+        "W": "WorkDefinition"
+      },
+      "filters": {},
+      "required": [
+        [
+          "predecessor",
+          "S",
+          "W"
+        ],
+        [
+          "successor",
+          "S",
+          "W"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "A": "Arc"
+      },
+      "links": [],
+      "traces": [
+        [
+          "A",
+          "S"
+        ]
+      ]
+    }
+  },
+  "CDES4aPart1": {
+    "id": "S4a",
+    "domain": "simplepdl2tina",
+    "pattern": {
+      "source": {
+        "X": "Resource"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "ResourcePlace"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  },
+  "CDES4bPart1": {
+    "id": "S4b",
+    "domain": "simplepdl2tina",
+    "pattern": {
+      "source": {
+        "A": "Resource",
+        "B": "Resource"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "P": "ResourcePlace"
+      },
+      "links": [],
+      "traces": [
+        [
+          "P",
+          "A"
+        ],
+        [
+          "P",
+          "B"
+        ]
+      ]
+    }
+  },
+  "CDER1Part1": {
+    "id": "R1",
+    "domain": "class2relational",
+    "pattern": {
+      "source": {
+        "M": "Model",
+        "P": "Package"
+      },
+      "filters": {},
+      "required": [
+        [
+          "root",
+          "M",
+          "P"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "S",
+      "target": {
+        "S": "Schema",
+        "R": "Model"
+      },
+      "links": [
+        [
+          "root",
+          "R",
+          "S"
+        ]
+      ],
+      "traces": [
+        [
+          "S",
+          "P"
+        ],
+        [
+          "R",
+          "M"
+        ]
+      ]
+    }
+  },
+  "CDER2Part1": {
+    "id": "R2",
+    "domain": "class2relational",
+    "pattern": {
+      "source": {
+        "M": "Model",
+        "P": "Package",
+        "C": "Class"
+      },
+      "filters": {
+        "C": [
+          "isAbstract",
+          true
+        ]
+      },
+      "required": [
+        [
+          "root",
+          "M",
+          "P"
+        ],
+        [
+          "packagedElement",
+          "P",
+          "C"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atmost",
+      "k": 1,
+      "root": "S",
+      "target": {
+        "S": "Schema"
+      },
+      "links": [],
+      "traces": [
+        [
+          "S",
+          "P"
+        ]
+      ]
+    }
+  },
+  "CDER3Part1": {
+    "id": "R3",
+    "domain": "class2relational",
+    "pattern": {
+      "source": {
+        "M": "Model",
+        "P": "Package"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [
+        [
+          "root",
+          "M",
+          "P"
+        ]
+      ],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "S": "Schema",
+        "R": "Model"
+      },
+      "links": [
+        [
+          "root",
+          "R",
+          "S"
+        ]
+      ],
+      "traces": [
+        [
+          "S",
+          "P"
+        ],
+        [
+          "R",
+          "M"
+        ]
+      ]
+    }
+  },
+  "CDEA1Part1": {
+    "id": "A1",
+    "domain": "organization2accesscontrol",
+    "pattern": {
+      "source": {
+        "O": "OrgModel",
+        "A": "Role",
+        "B": "Role",
+        "D": "Delegation"
+      },
+      "filters": {},
+      "required": [
+        [
+          "nodes",
+          "O",
+          "A"
+        ],
+        [
+          "nodes",
+          "O",
+          "B"
+        ],
+        [
+          "edges",
+          "O",
+          "D"
+        ],
+        [
+          "src",
+          "D",
+          "A"
+        ],
+        [
+          "dst",
+          "D",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "G",
+      "target": {
+        "G": "Grant",
+        "P": "Principal",
+        "Q": "Principal"
+      },
+      "links": [
+        [
+          "src",
+          "G",
+          "P"
+        ],
+        [
+          "dst",
+          "G",
+          "Q"
+        ]
+      ],
+      "traces": [
+        [
+          "G",
+          "D"
+        ],
+        [
+          "P",
+          "A"
+        ],
+        [
+          "Q",
+          "B"
+        ]
+      ]
+    }
+  },
+  "CDEA2Part1": {
+    "id": "A2",
+    "domain": "organization2accesscontrol",
+    "pattern": {
+      "source": {
+        "A": "Role",
+        "B": "Role"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "atmost",
+      "k": 1,
+      "root": "G",
+      "target": {
+        "G": "Grant",
+        "P": "Principal",
+        "Q": "Principal"
+      },
+      "links": [
+        [
+          "src",
+          "G",
+          "P"
+        ],
+        [
+          "dst",
+          "G",
+          "Q"
+        ]
+      ],
+      "traces": [
+        [
+          "P",
+          "A"
+        ],
+        [
+          "Q",
+          "B"
+        ]
+      ]
+    }
+  },
+  "CDEA3Part1": {
+    "id": "A3",
+    "domain": "organization2accesscontrol",
+    "pattern": {
+      "source": {
+        "A": "Role",
+        "B": "Role",
+        "D": "Delegation"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "D",
+          "A"
+        ],
+        [
+          "dst",
+          "D",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "G": "Grant",
+        "P": "Principal",
+        "Q": "Principal"
+      },
+      "links": [
+        [
+          "src",
+          "G",
+          "P"
+        ],
+        [
+          "dst",
+          "G",
+          "Q"
+        ]
+      ],
+      "traces": [
+        [
+          "G",
+          "D"
+        ],
+        [
+          "P",
+          "B"
+        ],
+        [
+          "Q",
+          "A"
+        ]
+      ]
+    }
+  },
+  "CDEB1Part1": {
+    "id": "B1",
+    "domain": "bpmn2petri",
+    "pattern": {
+      "source": {
+        "A": "ExclusiveGateway",
+        "B": "ExclusiveGateway",
+        "F": "SequenceFlow",
+        "H": "SequenceFlow"
+      },
+      "filters": {},
+      "required": [
+        [
+          "sourceRef",
+          "F",
+          "A"
+        ],
+        [
+          "targetRef",
+          "F",
+          "B"
+        ],
+        [
+          "sourceRef",
+          "H",
+          "A"
+        ],
+        [
+          "targetRef",
+          "H",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "atleast",
+      "k": 1,
+      "root": "T",
+      "target": {
+        "T": "Transition",
+        "P": "Place",
+        "aux2": "InputArc",
+        "Q": "Place",
+        "aux4": "OutputArc",
+        "U": "Transition",
+        "aux6": "InputArc",
+        "aux7": "OutputArc"
+      },
+      "links": [
+        [
+          "outputTransition",
+          "aux2",
+          "T"
+        ],
+        [
+          "inputPlace",
+          "aux2",
+          "P"
+        ],
+        [
+          "inputTransition",
+          "aux4",
+          "T"
+        ],
+        [
+          "outputPlace",
+          "aux4",
+          "Q"
+        ],
+        [
+          "outputTransition",
+          "aux6",
+          "U"
+        ],
+        [
+          "inputPlace",
+          "aux6",
+          "P"
+        ],
+        [
+          "inputTransition",
+          "aux7",
+          "U"
+        ],
+        [
+          "outputPlace",
+          "aux7",
+          "Q"
+        ]
+      ],
+      "traces": [
+        [
+          "T",
+          "F"
+        ],
+        [
+          "P",
+          "A"
+        ],
+        [
+          "Q",
+          "B"
+        ],
+        [
+          "U",
+          "H"
+        ]
+      ]
+    }
+  },
+  "CDEB2Part1": {
+    "id": "B2",
+    "domain": "bpmn2petri",
+    "pattern": {
+      "source": {
+        "A": "ExclusiveGateway",
+        "B": "ExclusiveGateway",
+        "F": "SequenceFlow",
+        "H": "SequenceFlow"
+      },
+      "filters": {},
+      "required": [
+        [
+          "sourceRef",
+          "F",
+          "A"
+        ],
+        [
+          "targetRef",
+          "F",
+          "B"
+        ],
+        [
+          "sourceRef",
+          "H",
+          "A"
+        ],
+        [
+          "targetRef",
+          "H",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "T": "Transition",
+        "P": "Place",
+        "aux2": "InputArc",
+        "Q": "Place",
+        "aux4": "InputArc"
+      },
+      "links": [
+        [
+          "outputTransition",
+          "aux2",
+          "T"
+        ],
+        [
+          "inputPlace",
+          "aux2",
+          "P"
+        ],
+        [
+          "outputTransition",
+          "aux4",
+          "T"
+        ],
+        [
+          "inputPlace",
+          "aux4",
+          "Q"
+        ]
+      ],
+      "traces": [
+        [
+          "T",
+          "F"
+        ],
+        [
+          "P",
+          "A"
+        ]
+      ]
+    }
+  },
+  "CDEJ1Part1": {
+    "id": "J1",
+    "domain": "uml2java",
+    "pattern": {
+      "source": {
+        "I": "Interface",
+        "O": "Operation"
+      },
+      "filters": {},
+      "required": [
+        [
+          "interfaceOperation",
+          "I",
+          "O"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "M",
+      "target": {
+        "M": "MethodDeclaration",
+        "D": "InterfaceDeclaration"
+      },
+      "links": [
+        [
+          "bodyDeclarations",
+          "D",
+          "M"
+        ]
+      ],
+      "traces": [
+        [
+          "M",
+          "O"
+        ],
+        [
+          "D",
+          "I"
+        ]
+      ]
+    }
+  },
+  "CDEJ3Part1": {
+    "id": "J3",
+    "domain": "uml2java",
+    "pattern": {
+      "source": {
+        "E": "Enumeration",
+        "L": "EnumerationLiteral"
+      },
+      "filters": {},
+      "required": [
+        [
+          "ownedLiteral",
+          "E",
+          "L"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "C",
+      "target": {
+        "C": "EnumConstant",
+        "D": "EnumDeclaration"
+      },
+      "links": [
+        [
+          "enumConstants",
+          "D",
+          "C"
+        ]
+      ],
+      "traces": [
+        [
+          "C",
+          "L"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ]
+    }
+  },
+  "CDEL1Part1": {
+    "id": "L1",
+    "domain": "bibtex2docbook",
+    "pattern": {
+      "source": {
+        "A": "Article",
+        "H": "Author"
+      },
+      "filters": {},
+      "required": [
+        [
+          "authors",
+          "A",
+          "H"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "N",
+      "target": {
+        "N": "PersonName",
+        "E": "DBArticle"
+      },
+      "links": [
+        [
+          "authors",
+          "E",
+          "N"
+        ]
+      ],
+      "traces": [
+        [
+          "N",
+          "H"
+        ],
+        [
+          "E",
+          "A"
+        ]
+      ]
+    }
+  },
+  "CDEL2Part1": {
+    "id": "L2",
+    "domain": "bibtex2docbook",
+    "pattern": {
+      "source": {
+        "B": "Book",
+        "K": "Keyword"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [
+        [
+          "keywords",
+          "B",
+          "K"
+        ]
+      ],
+      "quantifier": "absent",
+      "k": 0,
+      "root": null,
+      "target": {
+        "S": "SubjectTerm",
+        "E": "DBBook"
+      },
+      "links": [
+        [
+          "subjects",
+          "E",
+          "S"
+        ]
+      ],
+      "traces": [
+        [
+          "S",
+          "K"
+        ],
+        [
+          "E",
+          "B"
+        ]
+      ]
+    }
+  },
+  "CDEF1Part1": {
+    "id": "F1",
+    "domain": "fsm2petrinet",
+    "pattern": {
+      "source": {
+        "M": "StateMachine",
+        "S": "State"
+      },
+      "filters": {},
+      "required": [
+        [
+          "states",
+          "M",
+          "S"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "P",
+      "target": {
+        "P": "Place",
+        "N": "Net"
+      },
+      "links": [
+        [
+          "places",
+          "N",
+          "P"
+        ]
+      ],
+      "traces": [
+        [
+          "P",
+          "S"
+        ],
+        [
+          "N",
+          "M"
+        ]
+      ]
+    }
+  },
+  "CDEF2Part1": {
+    "id": "F2",
+    "domain": "fsm2petrinet",
+    "pattern": {
+      "source": {
+        "A": "State",
+        "B": "State",
+        "F": "Transition"
+      },
+      "filters": {},
+      "required": [
+        [
+          "src",
+          "F",
+          "A"
+        ],
+        [
+          "dst",
+          "F",
+          "B"
+        ]
+      ],
+      "excluded": [],
+      "quantifier": "exactly",
+      "k": 1,
+      "root": "T",
+      "target": {
+        "T": "Transition",
+        "P": "Place",
+        "aux2": "Arc",
+        "Q": "Place",
+        "aux4": "Arc"
+      },
+      "links": [
+        [
+          "dstT",
+          "aux2",
+          "T"
+        ],
+        [
+          "srcP",
+          "aux2",
+          "P"
+        ],
+        [
+          "srcT",
+          "aux4",
+          "T"
+        ],
+        [
+          "dstP",
+          "aux4",
+          "Q"
+        ]
+      ],
+      "traces": [
+        [
+          "T",
+          "F"
+        ],
+        [
+          "P",
+          "A"
+        ],
+        [
+          "Q",
+          "B"
+        ]
+      ]
+    }
+  },
+  "CDEF3Part1": {
+    "id": "F3",
+    "domain": "fsm2petrinet",
+    "pattern": {
+      "source": {
+        "X": "State"
+      },
+      "filters": {},
+      "required": [],
+      "excluded": [],
+      "quantifier": "atmost",
+      "k": 1,
+      "root": "Y",
+      "target": {
+        "Y": "Place"
+      },
+      "links": [],
+      "traces": [
+        [
+          "Y",
+          "X"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+id	controlled
+U1	Each student shall correspond to exactly one student account.
+U2	For each department D, student S and course C where D offers C, if S belongs to D and S is enrolled in C, the register shall contain exactly one grant G such that G is logged on a resource R for C and G is issued to a student account A for S, and none otherwise.
+U3	For each professor P and course C where P does not teach C, the register shall contain no grant G such that G is logged on a resource R for C and G is issued to a staff account A for P.
+U4	For each student S and course C where S is enrolled in C, the register shall contain at least one grant G such that G is logged on a resource R for C and G is issued to a student account A for S.
+D1	For each component A, another component B, dependency D and another dependency E where D starts at A and D ends at B and E starts at A and E ends at B, the deployment shall contain at least one connector X for D such that X starts at a node P for A and X ends at another node Q for B and another connector Y for E starts at P and Y ends at Q.
+D2	For each component A and dependency D where D starts at A and D ends at A, the deployment shall contain no connector X for D.
+D3	For each component A, another component B, another component C, dependency D and another dependency E where D starts at A and D ends at B and E starts at B and E ends at C, the deployment shall contain at least one connector X for D such that X starts at a node P for A and X ends at another node Q for B and another connector Y for E starts at Q and Y ends at another node R for C.
+S1	Each work definition shall correspond to exactly two places.
+S2	Each work definition shall correspond to exactly one transition.
+S3	For each sequence S and work definition W where S starts at W and S ends at W, the net shall contain no arc A for S.
+S4a	Each resource shall correspond to at least one resource place.
+S4b	For each resource A and another resource B, the net shall contain no resource place P for A such that P also represents B.
+R1	For each model M and package P where M contains P, the database shall contain exactly one schema S for P such that a database root R for M includes S.
+R2	For each model M, package P and class C where M contains P and P declares C and C is abstract, the database shall contain at most one schema S for P.
+R3	For each model M and package P where M does not contain P, the database shall contain no schema S for P such that a database root R for M includes S.
+A1	For each organization O, role A, another role B and delegation D where O lists A and O lists B and O records D and D starts at A and D ends at B, the register shall contain exactly one grant G for D such that G starts at a principal P for A and G ends at another principal Q for B.
+A2	For each role A and another role B, the register shall contain at most one grant G such that G starts at a principal P for A and G ends at another principal Q for B.
+A3	For each role A, another role B and delegation D where D starts at A and D ends at B, the register shall contain no grant G for D such that G starts at a principal P for B and G ends at another principal Q for A.
+B1	For each exclusive gateway A, another exclusive gateway B, sequence flow F and another sequence flow H where F starts at A and F ends at B and H starts at A and H ends at B, the net shall contain at least one transition T for F such that T takes input from a place P for A and T feeds another place Q for B and another transition U for H takes input from P and U feeds Q.
+B2	For each exclusive gateway A, another exclusive gateway B, sequence flow F and another sequence flow H where F starts at A and F ends at B and H starts at A and H ends at B, the net shall contain no transition T for F such that T takes input from a place P for A and T takes input from another place Q.
+J1	For each interface I and operation O where I declares O, the Java model shall contain exactly one method M for O such that an interface declaration D for I declares M.
+J3	For each enumeration E and literal L where E declares L, the Java model shall contain exactly one constant C for L such that an enum declaration D for E declares C.
+L1	For each article A and author H where A credits H, the bibliography shall contain exactly one author entry N for H such that an article entry E for A lists N.
+L2	For each book B and keyword K where B does not use K, the bibliography shall contain no subject term S for K such that a book entry E for B lists S.
+F1	For each state machine M and state S where M includes S, the net shall contain exactly one place P for S such that a net N for M includes P.
+F2	For each state A, another state B and move F where F starts at A and F ends at B, the net shall contain exactly one transition T for F such that T takes input from a place P for A and T feeds another place Q for B.
+F3	Each state shall correspond to at most one place.

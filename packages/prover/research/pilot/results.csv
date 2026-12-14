@@ -1,0 +1,30 @@
+domain,contract,result,reason,agreeing_active_fixtures
+bibtex2docbook,CDEL1Part1,UNKNOWN,Unbounded or non-finite attribute: key,
+bibtex2docbook,CDEL2Part1,UNKNOWN,Unbounded or non-finite attribute: key,
+bpmn2petri,CDEB1Part1,WITHHELD,Conflicting containment requirements. No legal input for these patterns.,
+bpmn2petri,CDEB2Part1,WITHHELD,Conflicting containment requirements. No legal input for these patterns.,
+class2relational,CDER1Part1,HOLDS,Stable projection verified across 1 source cases. Inferred traces bound distinct roots to 1 creation sites,fixture(1)
+class2relational,CDER2Part1,VIOLATED,"Replayed on a well-formed source with the full transformation / atmost 1 failed, found at least 2",fixture(1)
+class2relational,CDER3Part1,HOLDS,"Static absence proof. Every eligible producer of S requires root(M, P)",fixture(1)
+component2deployment,CDED1Part1,HOLDS,Stable projection verified across 24 source cases,D03Parallel(2)
+component2deployment,CDED2Part1,HOLDS,Static absence proof. Every eligible producer of X needs distinct src and dst endpoints,D10Loopback(1)
+component2deployment,CDED3Part1,HOLDS,Stable projection verified across 76 source cases,D01Relay(1)
+fsm2petrinet,CDEF1Part1,UNKNOWN,Unbounded or non-finite attribute: name,
+fsm2petrinet,CDEF2Part1,UNKNOWN,Unbounded or non-finite attribute: name,
+fsm2petrinet,CDEF3Part1,UNKNOWN,Unbounded or non-finite attribute: name,
+organization2accesscontrol,CDEA1Part1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 1 creation sites,fixture(2)
+organization2accesscontrol,CDEA2Part1,VIOLATED,"Replayed on a well-formed source with the full transformation / atmost 1 failed, found at least 2",fixture(2)
+organization2accesscontrol,CDEA3Part1,HOLDS,"No 1-witness violation (full pattern, UNSAT)",fixture(2)
+simplepdl2tina,CDES1Part1,HOLDS,Stable projection verified across 1 source cases. Trace keys bound distinct roots to 2 creation sites,fixture(2)
+simplepdl2tina,CDES2Part1,VIOLATED,"Replayed on a well-formed source with the full transformation / exactly 1 failed, found at least 2",fixture(2)
+simplepdl2tina,CDES3Part1,HOLDS,Static absence proof. Every eligible producer of A needs distinct predecessor and successor endpoints,fixture(1)
+simplepdl2tina,CDES4aPart1,HOLDS,Stable projection verified across 1 source cases,fixture(2)
+simplepdl2tina,CDES4bPart1,HOLDS,"No 1-witness violation (full pattern, UNSAT)",fixture(2)
+uml2java,CDEJ1Part1,UNKNOWN,Unbounded or non-finite attribute: name,
+uml2java,CDEJ3Part1,UNKNOWN,Unbounded or non-finite attribute: name,
+university2itsystem,CDEU1Part1,HOLDS,Stable projection verified across 3 source cases. Trace keys bound distinct roots to 1 creation sites,"fixture(1), U03Enrollment(1), U09Visiting(1), U10Separate(2)"
+university2itsystem,CDEU2Part1,HOLDS,Stable projection verified across 2 source cases. Inferred traces bound distinct roots to 1 creation sites,"fixture(1), U03Enrollment(1), U10Separate(2)"
+university2itsystem,CDEU2Part2,HOLDS,"No 1-witness violation (full pattern, UNSAT)",U09Visiting(1)
+university2itsystem,CDEU2Part3,HOLDS,"Static absence proof. Every eligible producer of G requires enrolled(S, C)",U10Separate(2)
+university2itsystem,CDEU3Part1,HOLDS,"Static absence proof. Every eligible producer of G requires teaches(P, C)","fixture(1), U10Separate(2)"
+university2itsystem,CDEU4Part1,VIOLATED,"Replayed on a well-formed source with the full transformation / atleast 1 failed, found 0",U09Visiting(1)

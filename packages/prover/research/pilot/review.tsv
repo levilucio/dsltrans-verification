@@ -1,0 +1,33 @@
+id	review
+U1	“One” counts distinct StudentAccount objects per student. Sharing would need a separate prohibition.
+U2	The reviewed policy excludes visiting students. A grant is identified through its linked account and resource, without requiring the grant itself to carry either trace.
+U3	“No grant” concerns the structure of the generated register. It does not assert runtime enforcement.
+U4	The unrestricted reading deliberately includes visitors. A local-only rule leaves the visiting student without a record.
+U5	Open. This compares two unbounded totals. One account per student alone permits shared accounts and unrelated extras.
+D1	The proposed reading covers different endpoint components. It requires two distinct connectors sharing the same two nodes. Review loopback dependencies separately.
+D2	Reusing A at both ends expresses a loop without naming a second component.
+D3	Both hops bind Q. Separate sentences could select different deployed nodes for the same relay.
+D4	Open. This quantifies over arbitrary output connectors, including untraced ones. Checking every source dependency in the forward direction leaves those extras unconstrained.
+S1	The count says nothing about which of the two places is a pre-place or post-place.
+S2	Sequence2Arc creates extra transitions and traces both to both work items. Verify whether provenance captures the intended meaning of “its transition”.
+S3	One work definition fills both roles. The rule matching two distinct work definitions cannot fire in this case.
+S4	The two contracts require existence and prohibit sharing. The resource pool is read as the set of generated ResourcePlace objects. Membership under a particular net would require an explicit link.
+R1	Only a schema linked to the corresponding database root qualifies.
+R2	The unrestricted count includes unattached schemas. The abstract-class rule can create a second one. The input filter uses the declared isAbstract Boolean.
+R3	The negative condition excludes a particular ownership link. It does not require the package to be unowned.
+R4	Open. Requires an equality between a source attribute and a target attribute. A correspondence does not entail equal values.
+A1	One grant per delegation and endpoints. This permits parallel grants arising from different delegations.
+A2	One grant at most per ordered pair of distinct roles, including all delegations. Two parallel delegations produce two grants in the control model. Interpreting “collapse” as requiring existence as well would need A1 or an appropriate existence clause.
+A3	A reversed grant must be traced to that delegation. An independently authorized reverse delegation remains legal.
+B1	The reading covers distinct gateways with two direct flows. It requires a joint configuration and allows additional transitions. It makes no claim about reachable markings.
+B2	A prohibition of an extra distinct input place. Retain B1 and review the identity assumptions described in the main text. An extra arc from the same place is a separate issue.
+B3	Open. Availability is a behavioural statement requiring markings and firing semantics. Structural incidence alone cannot establish it.
+J1	Count methods linked to the interface declaration. The contract still needs review if “once” excludes unlinked extra methods too.
+J2	Open. The author needs an ordering relation or position attributes and a preservation rule. An unordered association cannot distinguish permutations.
+J3	The same owner-and-member construction as J1 with a different vocabulary.
+L1	Author identity is the input Author object. Identification by human name, ordering and exact spelling are separate decisions.
+L2	An entry for another book's keyword must not be listed on this book. Terms without a keyword correspondence fall outside this reading.
+L3	Open. Exact string preservation, including normalization policy, needs an explicit value comparison.
+F1	Count only the state's places belonging to the matching machine's net.
+F2	“Taking input from” and “feeding” use the same domain phrases as B1 but expand through a single Arc class. Different endpoint states are required.
+F3	This upper bound permits an omitted state. It also counts places unattached to any net.

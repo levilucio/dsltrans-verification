@@ -1,0 +1,475 @@
+{
+  "university2itsystem": {
+    "result": "register",
+    "source": {
+      "student": "Student",
+      "course": "Course",
+      "department": "Department",
+      "professor": "Professor"
+    },
+    "target": {
+      "student account": "StudentAccount",
+      "resource": "Resource",
+      "grant": "AccessRecord",
+      "staff account": "StaffAccount"
+    },
+    "conditions": {
+      "offers": "courses",
+      "belongs to": "~members",
+      "is enrolled in": "enrolled",
+      "does not teach": "!teaches",
+      "is not enrolled in": "!enrolled"
+    },
+    "links": {
+      "is logged on": "~accessLogs",
+      "is issued to": "grantedTo"
+    },
+    "correspondence": [
+      "Student StudentAccount",
+      "Professor StaffAccount",
+      "Course Resource"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "student accounts": "StudentAccount",
+      "resources": "Resource",
+      "grants": "AccessRecord",
+      "staff accounts": "StaffAccount"
+    },
+    "conditions_types": {
+      "offers": [
+        "Department Course"
+      ],
+      "belongs to": [
+        "Student Department"
+      ],
+      "is enrolled in": [
+        "Student Course"
+      ],
+      "does not teach": [
+        "Professor Course"
+      ],
+      "is not enrolled in": [
+        "Student Course"
+      ]
+    },
+    "links_types": {
+      "is logged on": [
+        "AccessRecord Resource"
+      ],
+      "is issued to": [
+        "AccessRecord StudentAccount",
+        "AccessRecord StaffAccount"
+      ]
+    }
+  },
+  "component2deployment": {
+    "result": "deployment",
+    "source": {
+      "component": "ComponentNode",
+      "dependency": "Dependency"
+    },
+    "target": {
+      "connector": "Connector",
+      "node": "Node"
+    },
+    "conditions": {
+      "starts at": "src",
+      "ends at": "dst"
+    },
+    "links": {
+      "starts at": "src",
+      "ends at": "dst"
+    },
+    "correspondence": [
+      "Dependency Connector",
+      "ComponentNode Node"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "connectors": "Connector",
+      "nodes": "Node"
+    },
+    "conditions_types": {
+      "starts at": [
+        "Dependency ComponentNode"
+      ],
+      "ends at": [
+        "Dependency ComponentNode"
+      ]
+    },
+    "links_types": {
+      "starts at": [
+        "Connector Node"
+      ],
+      "ends at": [
+        "Connector Node"
+      ]
+    }
+  },
+  "simplepdl2tina": {
+    "result": "net",
+    "source": {
+      "resource": "Resource",
+      "work definition": "WorkDefinition",
+      "sequence": "WorkSequence"
+    },
+    "target": {
+      "arc": "Arc",
+      "place": "Place",
+      "resource place": "ResourcePlace",
+      "transition": "Transition"
+    },
+    "conditions": {
+      "starts at": "predecessor",
+      "ends at": "successor"
+    },
+    "links": {},
+    "correspondence": [
+      "WorkDefinition Place",
+      "WorkDefinition Transition",
+      "WorkSequence Arc",
+      "Resource ResourcePlace"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "arcs": "Arc",
+      "places": "Place",
+      "resource places": "ResourcePlace",
+      "transitions": "Transition"
+    },
+    "conditions_types": {
+      "starts at": [
+        "WorkSequence WorkDefinition"
+      ],
+      "ends at": [
+        "WorkSequence WorkDefinition"
+      ]
+    },
+    "links_types": {}
+  },
+  "class2relational": {
+    "result": "database",
+    "source": {
+      "model": "Model",
+      "package": "Package",
+      "class": "Class"
+    },
+    "target": {
+      "database root": "Model",
+      "schema": "Schema"
+    },
+    "conditions": {
+      "contains": "root",
+      "does not contain": "!root",
+      "declares": "packagedElement"
+    },
+    "links": {
+      "includes": "root"
+    },
+    "correspondence": [
+      "Model Model",
+      "Package Schema"
+    ],
+    "adjectives": {
+      "is abstract": [
+        "Class",
+        "isAbstract",
+        true
+      ]
+    },
+    "plurals": {
+      "database roots": "Model",
+      "schemas": "Schema"
+    },
+    "conditions_types": {
+      "contains": [
+        "Model Package"
+      ],
+      "does not contain": [
+        "Model Package"
+      ],
+      "declares": [
+        "Package Class"
+      ]
+    },
+    "links_types": {
+      "includes": [
+        "Model Schema"
+      ]
+    }
+  },
+  "organization2accesscontrol": {
+    "result": "register",
+    "source": {
+      "organization": "OrgModel",
+      "role": "Role",
+      "delegation": "Delegation"
+    },
+    "target": {
+      "grant": "Grant",
+      "principal": "Principal"
+    },
+    "conditions": {
+      "starts at": "src",
+      "ends at": "dst",
+      "lists": "nodes",
+      "records": "edges"
+    },
+    "links": {
+      "starts at": "src",
+      "ends at": "dst"
+    },
+    "correspondence": [
+      "Delegation Grant",
+      "Role Principal"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "grants": "Grant",
+      "principals": "Principal"
+    },
+    "conditions_types": {
+      "starts at": [
+        "Delegation Role"
+      ],
+      "ends at": [
+        "Delegation Role"
+      ],
+      "lists": [
+        "OrgModel Role"
+      ],
+      "records": [
+        "OrgModel Delegation"
+      ]
+    },
+    "links_types": {
+      "starts at": [
+        "Grant Principal"
+      ],
+      "ends at": [
+        "Grant Principal"
+      ]
+    }
+  },
+  "bpmn2petri": {
+    "result": "net",
+    "source": {
+      "sequence flow": "SequenceFlow",
+      "exclusive gateway": "ExclusiveGateway"
+    },
+    "target": {
+      "transition": "Transition",
+      "place": "Place"
+    },
+    "conditions": {
+      "starts at": "sourceRef",
+      "ends at": "targetRef"
+    },
+    "links": {
+      "takes input from": [
+        "InputArc",
+        "outputTransition",
+        "inputPlace"
+      ],
+      "feeds": [
+        "OutputArc",
+        "inputTransition",
+        "outputPlace"
+      ]
+    },
+    "correspondence": [
+      "ExclusiveGateway Place",
+      "SequenceFlow Transition"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "transitions": "Transition",
+      "places": "Place"
+    },
+    "conditions_types": {
+      "starts at": [
+        "SequenceFlow ExclusiveGateway"
+      ],
+      "ends at": [
+        "SequenceFlow ExclusiveGateway"
+      ]
+    },
+    "links_types": {
+      "takes input from": [
+        "Transition Place"
+      ],
+      "feeds": [
+        "Transition Place"
+      ]
+    }
+  },
+  "uml2java": {
+    "result": "Java model",
+    "source": {
+      "interface": "Interface",
+      "operation": "Operation",
+      "enumeration": "Enumeration",
+      "literal": "EnumerationLiteral"
+    },
+    "target": {
+      "interface declaration": "InterfaceDeclaration",
+      "method": "MethodDeclaration",
+      "enum declaration": "EnumDeclaration",
+      "constant": "EnumConstant"
+    },
+    "conditions": {
+      "declares": {
+        "Interface": "interfaceOperation",
+        "Enumeration": "ownedLiteral"
+      }
+    },
+    "links": {
+      "declares": {
+        "InterfaceDeclaration": "bodyDeclarations",
+        "EnumDeclaration": "enumConstants"
+      }
+    },
+    "correspondence": [
+      "Interface InterfaceDeclaration",
+      "Operation MethodDeclaration",
+      "Enumeration EnumDeclaration",
+      "EnumerationLiteral EnumConstant"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "interface declarations": "InterfaceDeclaration",
+      "methods": "MethodDeclaration",
+      "enum declarations": "EnumDeclaration",
+      "constants": "EnumConstant"
+    },
+    "conditions_types": {
+      "declares": [
+        "Interface Operation",
+        "Enumeration EnumerationLiteral"
+      ]
+    },
+    "links_types": {
+      "declares": [
+        "InterfaceDeclaration MethodDeclaration",
+        "EnumDeclaration EnumConstant"
+      ]
+    }
+  },
+  "bibtex2docbook": {
+    "result": "bibliography",
+    "source": {
+      "article": "Article",
+      "book": "Book",
+      "author": "Author",
+      "keyword": "Keyword"
+    },
+    "target": {
+      "article entry": "DBArticle",
+      "book entry": "DBBook",
+      "author entry": "PersonName",
+      "subject term": "SubjectTerm"
+    },
+    "conditions": {
+      "credits": "authors",
+      "does not use": "!keywords"
+    },
+    "links": {
+      "lists": {
+        "DBArticle": "authors",
+        "DBBook": "subjects"
+      }
+    },
+    "correspondence": [
+      "Article DBArticle",
+      "Book DBBook",
+      "Keyword SubjectTerm",
+      "Author PersonName"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "article entrys": "DBArticle",
+      "book entrys": "DBBook",
+      "author entrys": "PersonName",
+      "subject terms": "SubjectTerm"
+    },
+    "conditions_types": {
+      "credits": [
+        "Article Author"
+      ],
+      "does not use": [
+        "Book Keyword"
+      ]
+    },
+    "links_types": {
+      "lists": [
+        "DBArticle PersonName",
+        "DBBook SubjectTerm"
+      ]
+    }
+  },
+  "fsm2petrinet": {
+    "result": "net",
+    "source": {
+      "state machine": "StateMachine",
+      "state": "State",
+      "move": "Transition"
+    },
+    "target": {
+      "net": "Net",
+      "transition": "Transition",
+      "place": "Place"
+    },
+    "conditions": {
+      "includes": "states",
+      "starts at": "src",
+      "ends at": "dst"
+    },
+    "links": {
+      "includes": "places",
+      "takes input from": [
+        "Arc",
+        "dstT",
+        "srcP"
+      ],
+      "feeds": [
+        "Arc",
+        "srcT",
+        "dstP"
+      ]
+    },
+    "correspondence": [
+      "StateMachine Net",
+      "Transition Transition",
+      "State Place"
+    ],
+    "adjectives": {},
+    "plurals": {
+      "nets": "Net",
+      "transitions": "Transition",
+      "places": "Place"
+    },
+    "conditions_types": {
+      "includes": [
+        "StateMachine State"
+      ],
+      "starts at": [
+        "Transition State"
+      ],
+      "ends at": [
+        "Transition State"
+      ]
+    },
+    "links_types": {
+      "includes": [
+        "Net Place"
+      ],
+      "takes input from": [
+        "Transition Place"
+      ],
+      "feeds": [
+        "Transition Place"
+      ]
+    }
+  }
+}

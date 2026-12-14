@@ -1,0 +1,10 @@
+id,property,verdict,reason
+F1,ExternalF1S1C1,UNKNOWN,Unbounded or non-finite attribute: roleTag
+F1,ExternalF1S2C1,UNKNOWN,Unbounded or non-finite attribute: roleTag
+F2,ExternalF2S1C1,UNKNOWN,Unbounded or non-finite attribute: roleTag
+F2,ExternalF2S2C1,UNKNOWN,Unbounded or non-finite attribute: roleTag
+F3,ExternalF3S1C1,UNKNOWN,Unbounded or non-finite attribute: roleTag
+F3,ExternalF3S2C1,UNKNOWN,Unbounded or non-finite attribute: roleTag
+S1,ExternalS1S1C1,HOLDS,Stable projection verified across 2 source cases. Trace keys bound distinct roots to 1 creation sites
+S2,ExternalS2S1C1,VIOLATED,Replayed on a well-formed source with the full transformation
+S4,ExternalS4S1C1,VIOLATED,Replayed on a well-formed source with the full transformation

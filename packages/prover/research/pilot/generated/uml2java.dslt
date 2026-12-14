@@ -1,0 +1,31 @@
+// For each interface I and operation O where I declares O, the Java model shall contain exactly one method M for O such that an interface declaration D for I declares M.
+property CDEJ1Part1 {
+    precondition {
+        any I : Interface
+        any O : Operation
+        direct i0 : interfaceOperation -- I.O
+    }
+    postcondition exactly 1 M {
+        M : MethodDeclaration
+        D : InterfaceDeclaration
+        o0 : bodyDeclarations -- D.M
+        M <--trace-- O
+        D <--trace-- I
+    }
+}
+
+// For each enumeration E and literal L where E declares L, the Java model shall contain exactly one constant C for L such that an enum declaration D for E declares C.
+property CDEJ3Part1 {
+    precondition {
+        any E : Enumeration
+        any L : EnumerationLiteral
+        direct i0 : ownedLiteral -- E.L
+    }
+    postcondition exactly 1 C {
+        C : EnumConstant
+        D : EnumDeclaration
+        o0 : enumConstants -- D.C
+        C <--trace-- L
+        D <--trace-- E
+    }
+}

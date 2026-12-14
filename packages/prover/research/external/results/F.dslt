@@ -1,0 +1,75 @@
+// Each member shall correspond to exactly one person.
+property ExternalF1S1C1 {
+    precondition {
+        any X : Member
+    }
+    postcondition exactly 1 Y {
+        Y : Person
+        Y <--trace-- X
+    }
+}
+
+// For each member A and another member B, the directory shall contain no person P for A such that P also represents B.
+property ExternalF1S2C1 {
+    precondition {
+        any A : Member
+        any B : Member
+    }
+    postcondition absent {
+        P : Person
+        P <--trace-- A
+        P <--trace-- B
+    }
+}
+
+// For each family F and member M where F has mother M, the directory shall contain at least one woman W for M.
+property ExternalF2S1C1 {
+    precondition {
+        any F : Family
+        any M : Member
+        direct i0 : mother -- F.M
+    }
+    postcondition atleast 1 W {
+        W : Woman
+        W <--trace-- M
+    }
+}
+
+// For each family F and member M where F has daughter M, the directory shall contain at least one woman W for M.
+property ExternalF2S2C1 {
+    precondition {
+        any F : Family
+        any M : Member
+        direct i0 : daughter -- F.M
+    }
+    postcondition atleast 1 W {
+        W : Woman
+        W <--trace-- M
+    }
+}
+
+// For each family F and member M where F has father M, the directory shall contain at least one man W for M.
+property ExternalF3S1C1 {
+    precondition {
+        any F : Family
+        any M : Member
+        direct i0 : father -- F.M
+    }
+    postcondition atleast 1 W {
+        W : Man
+        W <--trace-- M
+    }
+}
+
+// For each family F and member M where F has son M, the directory shall contain at least one man W for M.
+property ExternalF3S2C1 {
+    precondition {
+        any F : Family
+        any M : Member
+        direct i0 : son -- F.M
+    }
+    postcondition atleast 1 W {
+        W : Man
+        W <--trace-- M
+    }
+}

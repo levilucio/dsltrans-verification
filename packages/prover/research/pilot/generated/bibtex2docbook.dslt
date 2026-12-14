@@ -1,0 +1,33 @@
+// For each article A and author H where A credits H, the bibliography shall contain exactly one author entry N for H such that an article entry E for A lists N.
+property CDEL1Part1 {
+    precondition {
+        any A : Article
+        any H : Author
+        direct i0 : authors -- A.H
+    }
+    postcondition exactly 1 N {
+        N : PersonName
+        E : DBArticle
+        o0 : authors -- E.N
+        N <--trace-- H
+        E <--trace-- A
+    }
+}
+
+// For each book B and keyword K where B does not use K, the bibliography shall contain no subject term S for K such that a book entry E for B lists S.
+property CDEL2Part1 {
+    precondition {
+        any B : Book
+        any K : Keyword
+    }
+    without {
+        direct n0 : keywords -- B.K
+    }
+    postcondition absent {
+        S : SubjectTerm
+        E : DBBook
+        o0 : subjects -- E.S
+        S <--trace-- K
+        E <--trace-- B
+    }
+}

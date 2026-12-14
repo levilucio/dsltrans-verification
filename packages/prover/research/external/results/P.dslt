@@ -1,0 +1,91 @@
+metamodel Input { class Net {} class Place {} class Transition {} containment assoc places : Net[1] -- Place[0..*] }
+metamodel Output { abstract class State {} class Basic extends State {} class OrState extends State {} class HyperEdge extends State {} class Statechart {}
+containment assoc contains : OrState[0..1] -- State[0..*] }
+transformation SchemaOnly : Input -> Output {}
+// Each place shall correspond to exactly one basic state.
+property ExternalP1S1C1 {
+    precondition {
+        any X : Place
+    }
+    postcondition exactly 1 Y {
+        Y : Basic
+        Y <--trace-- X
+    }
+}
+
+// Each place shall correspond to exactly one OR state.
+property ExternalP2S1C1 {
+    precondition {
+        any X : Place
+    }
+    postcondition exactly 1 Y {
+        Y : OrState
+        Y <--trace-- X
+    }
+}
+
+// For each place P and another place Q, the chart shall contain no OR state O for P such that O also represents Q.
+property ExternalP2S2C1 {
+    precondition {
+        any P : Place
+        any Q : Place
+    }
+    postcondition absent {
+        O : OrState
+        O <--trace-- P
+        O <--trace-- Q
+    }
+}
+
+// For each net N and place P where N includes P, the chart shall contain exactly one basic state B for P such that an OR state O for P contains B.
+property ExternalP3S1C1 {
+    precondition {
+        any N : Net
+        any P : Place
+        direct i0 : places -- N.P
+    }
+    postcondition exactly 1 B {
+        B : Basic
+        O : OrState
+        o0 : contains -- O.B
+        B <--trace-- P
+        O <--trace-- P
+    }
+}
+
+// For each net N and place P where N includes P, the chart shall contain exactly one state S such that an OR state O for P contains S.
+property ExternalP3S2C1 {
+    precondition {
+        any N : Net
+        any P : Place
+        direct i0 : places -- N.P
+    }
+    postcondition exactly 1 S {
+        S : State
+        O : OrState
+        o0 : contains -- O.S
+        O <--trace-- P
+    }
+}
+
+// Each transition shall correspond to exactly one hyperedge.
+property ExternalP4S1C1 {
+    precondition {
+        any X : Transition
+    }
+    postcondition exactly 1 Y {
+        Y : HyperEdge
+        Y <--trace-- X
+    }
+}
+
+// Each net shall correspond to exactly one statechart.
+property ExternalP6S1C1 {
+    precondition {
+        any X : Net
+    }
+    postcondition exactly 1 Y {
+        Y : Statechart
+        Y <--trace-- X
+    }
+}

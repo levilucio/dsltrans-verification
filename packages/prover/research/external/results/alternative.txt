@@ -1,0 +1,10 @@
+// Each work definition shall correspond to exactly 4 places.
+property NaiveTotal {
+    precondition {
+        any X : WorkDefinition
+    }
+    postcondition exactly 4 Y {
+        Y : Place
+        Y <--trace-- X
+    }
+}

@@ -1,0 +1,33 @@
+id	domain	english
+U1	university2itsystem	Give each student a single account in the generated directory.
+U2	university2itsystem	In the course register, make one entry against the student's account for each enrollment in a course offered by their department. Leave no entry for that student and course in any other case.
+U3	university2itsystem	The register must never show a grant to a professor for a course they do not teach.
+U4	university2itsystem	Every student should have a grant for every course they take, including courses in other departments.
+U5	university2itsystem	There should be exactly as many student accounts as students, including students who take no courses.
+D1	component2deployment	Keep parallel dependencies separate even when they connect the same two components in the same direction.
+D2	component2deployment	When a component depends on itself, omit the loopback connector.
+D3	component2deployment	In a two-hop route through three different components, the handoff must go through the very same deployed relay on both hops.
+D4	component2deployment	Every connector in the deployment should be justified by some source dependency.
+S1	simplepdl2tina	Give each work definition two places in the net.
+S2	simplepdl2tina	Each work definition should have just one transition, even when it participates in a sequence.
+S3	simplepdl2tina	A sequence from a work definition back to itself must not introduce an arc.
+S4	simplepdl2tina	Every resource needs a place of its own in the generated resource pool.
+R1	class2relational	Give each package exactly one schema under the database root for its model.
+R2	class2relational	Even when a package contains an abstract class, there should be no second schema for the package, including unattached schemas.
+R3	class2relational	A database must never include a schema for a package outside its model.
+R4	class2relational	Keep the package name as the schema name.
+A1	organization2accesscontrol	Each delegation between different roles in one organization must produce a single correctly directed grant.
+A2	organization2accesscontrol	Collapse repeated delegations so that there is at most one grant from one role to another in the same direction.
+A3	organization2accesscontrol	A delegation between different roles must never give rise to a grant in the reverse direction.
+B1	bpmn2petri	Two direct alternatives between the same exclusive gateways must survive as separate transitions between the same two places.
+B2	bpmn2petri	Do not add synchronization to either alternative. Each transition should take input only from the first gateway's place.
+B3	bpmn2petri	Keep both alternatives available whenever the first gateway is reached.
+J1	uml2java	Each interface operation should appear once as a method of the corresponding Java interface.
+J2	uml2java	The order of parameters in a generated method must match their order in the operation.
+J3	uml2java	Every enumeration literal should become exactly one constant inside its own enum.
+L1	bibtex2docbook	List every author of an article exactly once under that article.
+L2	bibtex2docbook	Do not add a subject term to a book for a keyword that does not belong to it.
+L3	bibtex2docbook	Keep the authors' names in the original spelling, including accents.
+F1	fsm2petrinet	A state should be represented by one place in its machine's net.
+F2	fsm2petrinet	For a move between different states, generate one transition taking input from the old state's place and feeding the new state's place.
+F3	fsm2petrinet	There must be no more than one place for each state.

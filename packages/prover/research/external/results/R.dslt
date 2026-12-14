@@ -1,0 +1,35 @@
+metamodel Input { class Row {} class Cell { isNull: Bool } }
+metamodel Output { class TypeTriple {} class LiteralTriple {} }
+transformation SchemaOnly : Input -> Output {}
+// Each row shall correspond to exactly one type triple.
+property ExternalR1S1C1 {
+    precondition {
+        any X : Row
+    }
+    postcondition exactly 1 Y {
+        Y : TypeTriple
+        Y <--trace-- X
+    }
+}
+
+// For each cell C where C is populated, the graph shall contain exactly one literal triple T for C.
+property ExternalR2S1C1 {
+    precondition {
+        any C : Cell where C.isNull == false
+    }
+    postcondition exactly 1 T {
+        T : LiteralTriple
+        T <--trace-- C
+    }
+}
+
+// For each cell C where C is null, the graph shall contain no literal triple T for C.
+property ExternalR2S2C1 {
+    precondition {
+        any C : Cell where C.isNull == true
+    }
+    postcondition absent {
+        T : LiteralTriple
+        T <--trace-- C
+    }
+}
