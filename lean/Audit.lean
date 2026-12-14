@@ -44,3 +44,11 @@ run_cmd do
 #print axioms DSLTrans.Absence.loop
 #print axioms DSLTrans.Absence.Enrollment.only_enrolled
 #print axioms DSLTrans.Absence.inferred_bound
+#print axioms DSLTrans.Absence.noSharing
+#print axioms DSLTrans.Absence.ownerExclusion
+#print axioms DSLTrans.Requirements.singleChild
+#print axioms DSLTrans.Requirements.exactlyOne
+#print axioms DSLTrans.Requirements.absent
+#print axioms DSLTrans.Requirements.connected
+#print axioms DSLTrans.Requirements.compileCorrect
+#print axioms DSLTrans.Requirements.sharing

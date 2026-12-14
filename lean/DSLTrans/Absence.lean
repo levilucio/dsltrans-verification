@@ -195,6 +195,52 @@ theorem loop {s g p b t q x i z} {a d : Arc} (v : Valid s g) (m : Hit p g b)
   have second := v.functional d fd _ (m.live i hi) _ (h.hit.live _ yk) _ hz dk ld
   exact distinct h.hit.inj yl yk ne (first.trans second.symm)
 
+/-- A witness sharing a target between two distinct pre-variables
+contradicts the one compatible origin column test. -/
+theorem noSharing {t g p b q i j x} (m : Hit p g b)
+    (hx : x ∈ q.vars) (hi : i ∈ p.vars) (hj : j ∈ p.vars) (ne : i ≠ j)
+    (sameTypes : p.types i = p.types j)
+    (ti : Trace t p q i x) (tj : Trace t p q j x)
+    (ok : single t (q.types x) (p.types i)) : ¬ Witness (run g t) q b := by
+  rintro ⟨w,post⟩
+  have pm : Match (run g t) q b w := post
+  obtain ⟨live,typ⟩ := pm.2.1 x hx
+  exact distinct m.inj hi hj ne (single_origin ok live typ
+    (trace_sound m hi pm ti) (trace_sound m hj pm tj)
+    (m.typed i hi) (sameTypes.symm ▸ m.typed j hj))
+
+/-- Each eligible producer must link the traced endpoints to the same owner.
+The owner itself need not have an explicit trace in the property. -/
+def needsOwner (p : Pattern) (i j : Nat) (a d : Arc) (r : Rule) :=
+  r.pat.links.any fun l => r.pat.links.any fun k =>
+    l.arc == a && k.arc == d && l.src == k.src &&
+    options r.pat (p.types i) == [l.dst] && options r.pat (p.types j) == [k.dst]
+
+theorem ownerExclusion {s g p b t q x i j z} {a d : Arc}
+    (v : Valid s g) (m : Hit p g b) (hx : x ∈ q.vars)
+    (hi : i ∈ p.vars) (hj : j ∈ p.vars) (hz : z ∈ g.nodes)
+    (ti : Trace t p q i x) (tj : Trace t p q j x)
+    (fa : a.flip ∈ s.functional) (owns : a.has g z (b i)) (no : ¬ d.has g z (b j))
+    (ok : (sites t p ⟨[i,j],q.types x,fun _ _ => true⟩).all fun rf =>
+      needsOwner p i j a d rf.1) : ¬ Witness (run g t) q b := by
+  apply exclude m hx (is := [i,j])
+  · intro y hy
+    simp at hy
+    rcases hy with rfl|rfl
+    · exact ⟨hi,ti⟩
+    · exact ⟨hj,tj⟩
+  intro r f hr u h
+  have test := List.all_eq_true.mp ok (r,f) hr
+  simp only [needsOwner,List.any_eq_true,Bool.and_eq_true,beq_iff_eq] at test
+  obtain ⟨l,hl,k,hk,⟨⟨⟨ea,ed⟩,sameSrc⟩,left⟩,right⟩ := test
+  obtain ⟨xl,_,al⟩ := h.hit.edge l hl
+  obtain ⟨_,_,dk⟩ := h.hit.edge k hk
+  rw [ea, fixed h (i := i) (by simp) left] at al
+  have eq := v.functional a.flip fa _ (m.live i hi) _ (h.hit.live _ xl) _ hz
+    (Arc.flip_has al) (Arc.flip_has owns)
+  rw [ed, ← sameSrc, eq, fixed h (i := j) (by simp) right] at dk
+  exact no dk
+
 /-- A trace inferred for every witness can strengthen the input of the
 creation-site test without changing the property under investigation. -/
 theorem inferred_bound {s t g p b q root n} {extra : List (Nat × Nat)}

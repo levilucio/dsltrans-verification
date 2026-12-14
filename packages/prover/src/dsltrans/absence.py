@@ -8,7 +8,7 @@ from collections import defaultdict, deque
 from itertools import combinations
 
 
-def analyze(t, prop):
+def analyze(t, prop, *, semantic=True):
     """Return an exclusion reason or the extra traces justified on every match."""
     p, q = prop.precondition, prop.postcondition
     src, dst = t.source_metamodel, t.target_metamodel
@@ -80,10 +80,10 @@ def analyze(t, prop):
 
     def requires(r, missing):
         return any(
-            l.assoc_type == missing.assoc_type
-            and columns(r, missing.source) == [l.source]
-            and columns(r, missing.target) == [l.target]
-            for l in r.match_links
+            link.assoc_type == missing.assoc_type
+            and columns(r, missing.source) == [link.source]
+            and columns(r, missing.target) == [link.target]
+            for link in r.match_links
         )
 
     def splits(r, first, second):
@@ -98,14 +98,64 @@ def analyze(t, prop):
         )
 
     functional = (
-        [l for l in p.links if src.assoc_by_name[str(l.assoc_type)].target_mult[1] == 1]
+        [
+            edge
+            for edge in p.links
+            if src.assoc_by_name[str(edge.assoc_type)].target_mult[1] == 1
+        ]
         if p
         else []
     )
+    # For owner -- item, a given item has at most one owner. A producer
+    # matching this same item and another endpoint must therefore use
+    # the pre-match owner if it tests both associations on one variable.
+    owned = (
+        [
+            edge
+            for edge in p.links
+            if src.assoc_by_name[str(edge.assoc_type)].source_mult[1] == 1
+        ]
+        if semantic and p and prop.without
+        else []
+    )
+
+    def needs_owner(r, owner, missing):
+        return any(
+            a.assoc_type == owner.assoc_type
+            and b.assoc_type == missing.assoc_type
+            and a.source == b.source
+            and columns(r, owner.target) == [a.target]
+            and columns(r, missing.target) == [b.target]
+            for a in r.match_links
+            for b in r.match_links
+        )
+
     for x, producers in sites.items():
         if not any(all(columns(r, i) for i in known[x]) for r in producers):
             return f"No producer of {x} supports all required traces", ()
+        if semantic:
+            # Distinct pre-variables cannot share a target if each fresh
+            # site has just one possible origin of their common type.
+            for i, j in combinations(sorted(known[x]), 2):
+                if inputs[i] == inputs[j] and all(
+                    len(columns(r, i)) <= 1 for r in producers
+                ):
+                    return f"Single origin of {x} excludes sharing by {i} and {j}", ()
         for link in prop.without:
+            for owner in owned:
+                if (
+                    owner.source == link.source
+                    and {owner.target, link.target} <= known[x]
+                    and all(
+                        needs_owner(r, owner, link)
+                        for r in producers
+                        if columns(r, owner.target) and columns(r, link.target)
+                    )
+                ):
+                    return (
+                        f"Unique owner via {owner.assoc_type} requires {link.assoc_type} at {x}",
+                        (),
+                    )
             if {link.source, link.target} <= known[x] and all(
                 requires(r, link)
                 for r in producers

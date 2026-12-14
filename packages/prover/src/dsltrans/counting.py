@@ -327,6 +327,36 @@ def site_bound(t, prop):
     return total
 
 
+def single_child(t, prop):
+    """One edge site, both ends fresh, with a unary input fixed by the owner.
+
+    Unlike a bound on the child's class, this includes *all* child types.
+    It cannot use a declared target multiplicity as a transformation guarantee.
+    """
+    q = prop.postcondition
+    for link in q.links:
+        if link.target != prop.cardinality.root or not any(
+            owner == link.source for owner, _ in q.trace_links
+        ):
+            continue
+        emitters = [
+            (r, edge)
+            for r in t.all_rules
+            for edge in r.apply_links
+            if edge.assoc_type == link.assoc_type
+        ]
+        if len(emitters) == 1:
+            r, edge = emitters[0]
+            reused = r.backward_link_apply_elements
+            if (
+                len(r.match_elements) == 1
+                and edge.source not in reused
+                and edge.target not in reused
+            ):
+                return True
+    return False
+
+
 def upper(t, prop, reads, deadline):
     count = prop.cardinality
     if count.root is not None:
@@ -335,6 +365,8 @@ def upper(t, prop, reads, deadline):
             return cert.Certificate(
                 "HOLDS", f"Trace keys bound distinct roots to {cap} creation sites"
             )
+        if count.threshold >= 1 and single_child(t, prop):
+            return cert.Certificate("HOLDS", "Single fresh child at a unary edge site")
         pre = prop.precondition
         guarded = pre and any(e.where_clause is not None for e in pre.elements)
         if pre and (cap is not None or guarded):
