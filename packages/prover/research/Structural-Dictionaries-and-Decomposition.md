@@ -57,6 +57,39 @@ Define the meaning of $q$ independently of the compiler. One implication guards 
 
 The [Lean theorem `compileCorrect`](../../../lean/DSLTrans/Requirements.lean) establishes equivalence for four interpreted phrase constructors and their lists of propositions. It assumes vocabulary and scope resolution. Proving that an editor selects the intended relations and that emitted DSLTrans blocks implement those propositions remains separate work.
 
+## What we already formalized in Lean
+
+The earlier signature sketch used source and target predicates of types `S → Prop` and `T → Prop`, correspondences of type `S → T → Prop` and containment of type `T → T → Prop`. The current Lean development captures much of that interface **at the point where a template consumes its predicates**. The steps that select and interpret dictionary entries are still open.
+
+[Graph.lean](../../../lean/DSLTrans/Graph.lean) supplies the structural vocabulary for source graphs. `Arc` records a relation and its direction. `Schema` describes typing, demands, bounds, functionality and containment. `Valid` states when a graph meets those constraints. This distinction between declaring a law and showing that it holds matters whenever we use a law to simplify a requirement.
+
+[Requirements.lean](../../../lean/DSLTrans/Requirements.lean) gives each interpreted template its own signature.
+
+```lean
+inductive Phrase (I G : Type) where
+  | own (O : I → Obj → Prop)
+  | singleton (O B : I → Obj → Prop) (C : Obj → Obj → Prop)
+  | partition (guards : List G) (test : I → G → Prop) (positive zero : I → Prop)
+  | incidence (source target : I → Prop)
+```
+
+Here `I` indexes eligible source bindings. A binding can be a whole tuple, such as a department, student and course. `G` indexes guard tests. `Obj` is an output object at the chosen snapshot. For P3, `O i` selects the OR representatives of place `i`, `B i` its basic representatives and `C o x` the immediate containment edge. The template supplies the quantifiers. The caller supplies the relations.
+
+This explains exactly how an incorrect dictionary can survive a correct proof. Substitute for `C` a relation that keeps only basic children. It has the right Lean type. `compileCorrect` still holds for that interpretation, yet both sides miss an extra hyperedge. The missing obligation is to show that the supplied relation denotes **all** children along the selected association within the agreed scope.
+
+## A proposed interface for generated and human contributions
+
+Keep `Phrase` as the semantic destination. Put a small typed language of references in front of it. A predicate of type `Obj → Obj → Prop` alone cannot tell a compiler which association to emit or which endpoint to count. A reference can retain both pieces of information and have a separately defined interpretation.
+
+| Step | What to keep | What to establish |
+| --- | --- | --- |
+| Generate | Qualified class and association identifiers, direction, declared extent and bounds | Each supported reference denotes the corresponding model observation, including the full subtype range. |
+| Resolve | Selected references, scope, correspondence convention and approved wording | A new alias for an existing reference leaves its interpretation unchanged. Preserve prior bindings or flag a conflict. |
+| Extend | Explicit definition and dependencies for a genuinely new predicate | Check the definition against the supported operations or expose the extra assumption. Approving a word cannot establish a semantic law. |
+| Interpret | A resolved template with its source bindings and output relations | Relate the author-approved reading to `meaning` of the resulting `Phrase`. Then reuse `compileCorrect`. |
+
+For example, choosing *funded by* instead of *owned by* changes the requirement. Choosing *receives funding from* for the same directed reference can preserve it. Store the selected reference with the requirement so that adding another synonym tomorrow cannot silently change yesterday’s proof obligation. Human review settles which reading was intended. Lean can check what follows from the recorded choice.
+
 ## When does one sentence need several properties?
 
 The [CDSE 0.2 catalogue](patterns/requirements.tsv) and [property map](patterns/results/groups.json) contain 17 sentences. Ten map to one obligation and seven to several. The 28 references identify 24 distinct obligations after sharing within each transformation. These are counts for this compiler and catalogue. They establish neither a minimum number of properties nor coverage on unseen languages.
@@ -99,6 +132,16 @@ There is a useful conditional result here. If both witnesses must belong to the 
 Consider *Every professor in a department becomes a staff account in that department’s group*. Swap the accounts of two departments. Each account still has a group and each group still has an account. Even the [target multiplicity](../examples/university2itsystem_concrete.dslt) of one group per account permits this swap. The check must retain the link between the original professor–department pair and the corresponding account–group pair.
 
 By contrast, if target conformance is established, that same multiplicity rules out an additional group for an account already linked correctly. A declared target bound is itself something a faulty transformation can violate. A compiler that relies on it must state whether conformance is assumed, proved separately or checked as part of the obligation.
+
+### Two different reasons to use metamodel facts
+
+The generated dictionary could supply predicates for writing requirements and evidence for deciding which decompositions apply. The latter requires an explicit chain from a declaration to a fact about the models being checked.
+
+There is already a useful precedent in [Factoring.lean](../../../lean/DSLTrans/Factoring.lean). For structural blocks with local links and traces and disjoint variable sets (`splitOK`), `split_exact` retains the obligation that witnesses in different blocks are distinct. If their allowed concrete class sets are disjoint across blocks, `factor_independent` proves that separate witnesses suffice. A generator could compute these class sets from a metamodel with a justified interpretation of inheritance. Comparing two class names alone would be unsound if their subtype ranges overlap.
+
+The relay example asks for the opposite guarantee. Separate witnesses there must **coincide** at the shared node. The disjoint-block theorem does not apply. A possible next theorem would use functionality of the specific representative relation and retain the other cross-block constraints. A functional association elsewhere in the metamodel says nothing about the uniqueness of a trace-based representative.
+
+This suggests a reusable division of work. Prove a decomposition once under explicit hypotheses, then check those hypotheses for each instantiation. If a hypothesis cannot be established, retain a joint property where expressible or report the unsupported case. Do not silently add an extra obligation that changes which transformations satisfy the sentence.
 
 ## What the structural approach changes
 
