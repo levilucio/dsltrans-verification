@@ -1,0 +1,38 @@
+Structural inventory (classes, declared attributes, associations)
+Petri 3 0 4
+Chart 4 0 2
+UMLConcrete 21 28 19
+JavaASTConcrete 24 36 18
+RelationalDB 8 9 9
+13 named patterns rebound after identifier renaming. P3 matches all five reference ASTs.
+PN: 16 executions, 256 incidence pairs. Positive preservation accepts 81 including 65 with extra arcs. Exact incidence accepts 16
+PN: all 16 extra-child outputs pass positive containment and fail only CDSE5.
+UJ: 9 attribute mutations escape all four link clauses. A copy operator detects 9/9.
+UJ: 3 executions. All 12 owner checks pass and all 12 disrupted owners are detected.
+UJ: both upper > 1 cases still pass the guarded field check after dropping the array trace.
+JR: owner T1 endpoint T1 JR09plus True independent endpoint check False
+JR: owner T1 endpoint T2 JR09plus True independent endpoint check True
+JR: owner T2 endpoint T1 JR09plus False independent endpoint check False
+JR: owner T2 endpoint T2 JR09plus False independent endpoint check True
+JR: both broad clauses fail on the mixed source. Plain-field owner checks pass on all four targets.
+baseline 1 [0] field projection accepted
+baseline 2 [0, 1] field projection duplicate
+baseline 3 [0, 1] field projection duplicate
+guard 1 [0] field projection accepted
+guard 2 [1] field projection accepted
+guard 3 [1] field projection accepted
+target [] typed, array, one array, strict: False False False False
+target [0] typed, array, one array, strict: True False False False
+target [1] typed, array, one array, strict: True True True True
+target [0, 1] typed, array, one array, strict: True True True False
+simple hr_dept UML-Java, Java-schema, endpoints: True True True
+simple sales_dept UML-Java, Java-schema, endpoints: True False False
+redirect hr_dept UML-Java, Java-schema, endpoints: False False True
+redirect sales_dept UML-Java, Java-schema, endpoints: False True False
+Java declarations: {'simple': 'hr.Department', 'qualified': 'hr.Department', 'redirect': 'sales.Department'}
+Java classes of indistinguishable artifacts: [['simple', 'qualified'], ['redirect']] [['simple'], ['qualified'], ['redirect']]
+SQL [] filtered, strict, insert: False False True
+SQL ['department'] filtered, strict, insert: True True True
+SQL ['employee'] filtered, strict, insert: False False False
+SQL ['department', 'employee'] filtered, strict, insert: True False False
+All checks passed.

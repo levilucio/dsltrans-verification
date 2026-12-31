@@ -1,0 +1,86 @@
+{
+  "arcs": [
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "State",
+      "name": "contains",
+      "reverse": false,
+      "start": "OrState"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": true,
+      "end": "OrState",
+      "name": "contains",
+      "reverse": true,
+      "start": "State"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "State",
+      "name": "next",
+      "reverse": false,
+      "start": "State"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "State",
+      "name": "next",
+      "reverse": true,
+      "start": "State"
+    }
+  ],
+  "classes": {
+    "Basic": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "Basic"
+      ],
+      "parent": "State"
+    },
+    "HyperEdge": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "HyperEdge"
+      ],
+      "parent": "State"
+    },
+    "OrState": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "OrState"
+      ],
+      "parent": "State"
+    },
+    "State": {
+      "abstract": true,
+      "attributes": {},
+      "concrete": [
+        "Basic",
+        "HyperEdge",
+        "OrState"
+      ],
+      "parent": null
+    }
+  },
+  "enums": {},
+  "name": "Chart"
+}

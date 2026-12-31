@@ -1,0 +1,401 @@
+{
+  "arcs": [
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Schema",
+      "name": "root",
+      "reverse": false,
+      "start": "Model"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Model",
+      "name": "root",
+      "reverse": true,
+      "start": "Schema"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Table",
+      "name": "tables",
+      "reverse": false,
+      "start": "Schema"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Schema",
+      "name": "tables",
+      "reverse": true,
+      "start": "Table"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Column",
+      "name": "columns",
+      "reverse": false,
+      "start": "Table"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Table",
+      "name": "columns",
+      "reverse": true,
+      "start": "Column"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": true,
+      "end": "PrimaryKey",
+      "name": "primaryKey",
+      "reverse": false,
+      "start": "Table"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Table",
+      "name": "primaryKey",
+      "reverse": true,
+      "start": "PrimaryKey"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "ForeignKey",
+      "name": "foreignKeys",
+      "reverse": false,
+      "start": "Table"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Table",
+      "name": "foreignKeys",
+      "reverse": true,
+      "start": "ForeignKey"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "UniqueConstraint",
+      "name": "uniqueConstraints",
+      "reverse": false,
+      "start": "Table"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Table",
+      "name": "uniqueConstraints",
+      "reverse": true,
+      "start": "UniqueConstraint"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Column",
+      "name": "keyColumns",
+      "reverse": false,
+      "start": "PrimaryKey"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "PrimaryKey",
+      "name": "keyColumns",
+      "reverse": true,
+      "start": "Column"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Column",
+      "name": "fkColumns",
+      "reverse": false,
+      "start": "ForeignKey"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "ForeignKey",
+      "name": "fkColumns",
+      "reverse": true,
+      "start": "Column"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Column",
+      "name": "uqColumns",
+      "reverse": false,
+      "start": "UniqueConstraint"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "UniqueConstraint",
+      "name": "uqColumns",
+      "reverse": true,
+      "start": "Column"
+    }
+  ],
+  "classes": {
+    "Column": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Column",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [
+            "",
+            "a",
+            "id",
+            "val",
+            "col",
+            "fk",
+            "fk1",
+            "fk2",
+            "fk_src",
+            "fk_tgt",
+            "fk_uq",
+            "discrim"
+          ],
+          "type": "String"
+        },
+        "type": {
+          "declared": "Column",
+          "default": null,
+          "int_range": null,
+          "name": "type",
+          "string_vocab": [
+            "",
+            "int",
+            "varchar",
+            "ref",
+            "discrim"
+          ],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Column"
+      ],
+      "parent": null
+    },
+    "ForeignKey": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "ForeignKey",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [
+            "",
+            "fk",
+            "fk1",
+            "fk2",
+            "fk_src",
+            "fk_tgt",
+            "fk_uq"
+          ],
+          "type": "String"
+        },
+        "referencedTable": {
+          "declared": "ForeignKey",
+          "default": null,
+          "int_range": null,
+          "name": "referencedTable",
+          "string_vocab": [
+            "",
+            "C",
+            "T1",
+            "T2"
+          ],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "ForeignKey"
+      ],
+      "parent": null
+    },
+    "Model": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "Model"
+      ],
+      "parent": null
+    },
+    "NotNullConstraint": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "NotNullConstraint",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [
+            "",
+            "nn"
+          ],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "NotNullConstraint"
+      ],
+      "parent": null
+    },
+    "PrimaryKey": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "PrimaryKey",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [
+            "",
+            "pk"
+          ],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "PrimaryKey"
+      ],
+      "parent": null
+    },
+    "Schema": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Schema",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [
+            "",
+            "Pkg1",
+            "Pkg2",
+            "Root"
+          ],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Schema"
+      ],
+      "parent": null
+    },
+    "Table": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Table",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [
+            "",
+            "C",
+            "T1",
+            "T2",
+            "J"
+          ],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Table"
+      ],
+      "parent": null
+    },
+    "UniqueConstraint": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "UniqueConstraint",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [
+            "",
+            "uq"
+          ],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "UniqueConstraint"
+      ],
+      "parent": null
+    }
+  },
+  "enums": {},
+  "name": "RelationalDB"
+}

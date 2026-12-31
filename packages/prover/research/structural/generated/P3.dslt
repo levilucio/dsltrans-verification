@@ -1,0 +1,56 @@
+property CDSE1 {
+precondition {
+any X : Place
+}
+postcondition exactly 1 Y {
+Y : Basic
+Y <--trace-- X
+}
+}
+
+property CDSE2 {
+precondition {
+any X : Place
+}
+postcondition exactly 1 Y {
+Y : OrState
+Y <--trace-- X
+}
+}
+
+property CDSE3 {
+precondition {
+any A : Place
+any B : Place
+}
+postcondition absent {
+O : OrState
+O <--trace-- A
+O <--trace-- B
+}
+}
+
+property CDSE4 {
+precondition {
+any P : Place
+}
+postcondition exactly 1 B {
+B : Basic
+O : OrState
+o0 : contains -- O.B
+B <--trace-- P
+O <--trace-- P
+}
+}
+
+property CDSE5 {
+precondition {
+any P : Place
+}
+postcondition exactly 1 S {
+S : State
+O : OrState
+o0 : contains -- O.S
+O <--trace-- P
+}
+}

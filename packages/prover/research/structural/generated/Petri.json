@@ -1,0 +1,120 @@
+{
+  "arcs": [
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Place",
+      "name": "places",
+      "reverse": false,
+      "start": "Net"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Net",
+      "name": "places",
+      "reverse": true,
+      "start": "Place"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Transition",
+      "name": "transitions",
+      "reverse": false,
+      "start": "Net"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Net",
+      "name": "transitions",
+      "reverse": true,
+      "start": "Transition"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Transition",
+      "name": "inputArc",
+      "reverse": false,
+      "start": "Place"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Place",
+      "name": "inputArc",
+      "reverse": true,
+      "start": "Transition"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Place",
+      "name": "outputArc",
+      "reverse": false,
+      "start": "Transition"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Transition",
+      "name": "outputArc",
+      "reverse": true,
+      "start": "Place"
+    }
+  ],
+  "classes": {
+    "Net": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "Net"
+      ],
+      "parent": null
+    },
+    "Place": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "Place"
+      ],
+      "parent": null
+    },
+    "Transition": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "Transition"
+      ],
+      "parent": null
+    }
+  },
+  "enums": {},
+  "name": "Petri"
+}

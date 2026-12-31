@@ -149,6 +149,16 @@ For a fixed interpretation and fixed assumptions, replacing a hand-written dicti
 
 A practical rule for the compiler is to keep dependent witnesses together by default and split only through an equivalence established for the chosen pattern. Record any assumptions used in that equivalence alongside the generated properties. Report missing observations, unresolved readings and unsupported verification constructs separately.
 
+## Why composition is fundamental and the property count is contingent
+
+Keep semantic composition and its inverse, sound decomposition, as first-class operations. Whether a sentence produces one property or five depends on the target language and the compiler. If a future backend directly expresses a total injective correspondence, *its own* could compile to one property. Its equivalence to per-source uniqueness together with non-sharing would still justify an alternative implementation and separate diagnostics.
+
+For fixed dictionary interpretation and assumptions, regard compilation as a relation between a reading and **any finite set of properties** satisfying the equivalence above. A singleton is a direct translation. Several sets may be equivalent. Failure to find a translation in one compiler does not establish inexpressibility. When alternatives exist, compare them on the same verdicts, including counterexamples, before measuring cutoff sizes, verification time, reuse and diagnostic value. A smaller set need not cost less to prove.
+
+A simple limit on decomposition follows by recombination. Fix Alice, Bob and two accounts X and Y. Both assignments (X,Y) and (Y,X) give each student their own account. Any conjunction of tests where each test sees only one student's assignment and the same fixed background must also accept (X,X). Alice's assignment passes in the first world and Bob's in the second. If all three worlds are admissible, non-sharing needs a joint observation or equivalent global evidence. Adding more tests with the same restricted view cannot help.
+
+This separates two forms of information loss. An observation can hide a distinction, as when only array fields are visible. A split can discard a dependence between otherwise visible observations, as when two students' choices must be compared. A useful research question is which observations must remain available **together**. A lower bound on observation scope alone gives no lower bound on the number of properties or on a verification cutoff.
+
 ## Proposed experiment
 
 1. Freeze a candidate template language and generator. Use the 42 working readings from the three-domain study for development. Reserve an unseen metamodel and independently authored requirements for transfer. Keep unsupported cases in the denominator.
@@ -157,3 +167,16 @@ A practical rule for the compiler is to keep dependent witnesses together by def
 4. Hold the interpretation fixed and compare proposed decompositions against an independent reading on small distinguishing outputs. Include the extra child, scalar plus array, split relay and swapped accounts. Separate structurally invalid targets from valid targets that violate the requirement. Finite tests can refute a proposed equivalence. General claims need a proof.
 
 A first test would regenerate the structural portion of the Petri net dictionary from the two metamodels, supply the representative choices explicitly and replay P3. Success requires recovering the five checks or a proved equivalent, including rejection of the extra child. This would test the dictionary proposal without changing the existing decomposition at the same time.
+
+## First experimental results · 31 December 2026
+
+[Reproduction, dictionaries and results](structural/README.md) · [42 readings with individual assessments](structural/readings.md)
+
+Seven readings had a direct encoding in the tested positive fragment of Rexford's templates, including one reading expressed by two clauses. That is a demonstrated lower bound on this catalogue. The remaining cases include six readings about later reduction stages, missing observations and untested language constructs. The [named clauses](structural/sentences.tsv) require explicit role choices. No synonym inference was necessary.
+
+- **Dictionary sufficiency.** The declared endpoint of `contains` recovered the broader State population. With the representative roles selected explicitly, the separate CDSE P3 expansion reproduced all five reference property ASTs. Only the broad count detected the added hyperedge in each of 16 outputs.
+- **Scope of the requirement.** Positive arc preservation accepted 81 of 256 input/output pairs. Sixty-five had additional arcs. Adding the two existing prohibitions selected exactly the 16 equal pairs. The stronger reading requires a decision by the author.
+- **Missing operators.** All structural owner checks survived nine changes to Java field names, static flags and class abstractness. A separate concrete test of a generic copy condition caught all nine using existing observations.
+- **Missing observations.** Java-to-relational placement was expressible for preselected fields. Adding an explicit relationship marker enabled an FK-owner check. That check was insensitive to a wrong referenced table. The marker and the endpoint comparison require their own justification.
+
+These finite checks support studying two axes independently. Vary the available observations while holding the logic fixed, then vary the logic on exactly the same observations. Neither an increase in property count nor a larger vocabulary alone measures success.

@@ -1,0 +1,1006 @@
+{
+  "arcs": [
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Package",
+      "name": "rootPackages",
+      "reverse": false,
+      "start": "Model"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Model",
+      "name": "rootPackages",
+      "reverse": true,
+      "start": "Package"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Classifier",
+      "name": "packagedElement",
+      "reverse": false,
+      "start": "Package"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Package",
+      "name": "packagedElement",
+      "reverse": true,
+      "start": "Classifier"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Package",
+      "name": "nestedPackage",
+      "reverse": false,
+      "start": "Package"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Package",
+      "name": "nestedPackage",
+      "reverse": true,
+      "start": "Package"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Property",
+      "name": "ownedAttribute",
+      "reverse": false,
+      "start": "Class"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Class",
+      "name": "ownedAttribute",
+      "reverse": true,
+      "start": "Property"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Operation",
+      "name": "ownedOperation",
+      "reverse": false,
+      "start": "Class"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Class",
+      "name": "ownedOperation",
+      "reverse": true,
+      "start": "Operation"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Operation",
+      "name": "interfaceOperation",
+      "reverse": false,
+      "start": "Interface"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Interface",
+      "name": "interfaceOperation",
+      "reverse": true,
+      "start": "Operation"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Parameter",
+      "name": "ownedParameter",
+      "reverse": false,
+      "start": "Operation"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Operation",
+      "name": "ownedParameter",
+      "reverse": true,
+      "start": "Parameter"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "EnumerationLiteral",
+      "name": "ownedLiteral",
+      "reverse": false,
+      "start": "Enumeration"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Enumeration",
+      "name": "ownedLiteral",
+      "reverse": true,
+      "start": "EnumerationLiteral"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Comment",
+      "name": "ownedComment",
+      "reverse": false,
+      "start": "Classifier"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "Classifier",
+      "name": "ownedComment",
+      "reverse": true,
+      "start": "Comment"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Classifier",
+      "name": "type",
+      "reverse": false,
+      "start": "Property"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Property",
+      "name": "type",
+      "reverse": true,
+      "start": "Classifier"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Classifier",
+      "name": "paramType",
+      "reverse": false,
+      "start": "Parameter"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Parameter",
+      "name": "paramType",
+      "reverse": true,
+      "start": "Classifier"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": false,
+      "end": "Classifier",
+      "name": "returnType",
+      "reverse": false,
+      "start": "Operation"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Operation",
+      "name": "returnType",
+      "reverse": true,
+      "start": "Classifier"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Class",
+      "name": "general",
+      "reverse": false,
+      "start": "Generalization"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Generalization",
+      "name": "general",
+      "reverse": true,
+      "start": "Class"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Class",
+      "name": "specific",
+      "reverse": false,
+      "start": "Generalization"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Generalization",
+      "name": "specific",
+      "reverse": true,
+      "start": "Class"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Interface",
+      "name": "contract",
+      "reverse": false,
+      "start": "InterfaceRealization"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "InterfaceRealization",
+      "name": "contract",
+      "reverse": true,
+      "start": "Interface"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Class",
+      "name": "implementingClass",
+      "reverse": false,
+      "start": "InterfaceRealization"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "InterfaceRealization",
+      "name": "implementingClass",
+      "reverse": true,
+      "start": "Class"
+    },
+    {
+      "bounds": [
+        2,
+        2
+      ],
+      "containment": false,
+      "end": "Property",
+      "name": "memberEnd",
+      "reverse": false,
+      "start": "Association"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Association",
+      "name": "memberEnd",
+      "reverse": true,
+      "start": "Property"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Classifier",
+      "name": "supplier",
+      "reverse": false,
+      "start": "Dependency"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Dependency",
+      "name": "supplier",
+      "reverse": true,
+      "start": "Classifier"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "Classifier",
+      "name": "client",
+      "reverse": false,
+      "start": "Dependency"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "Dependency",
+      "name": "client",
+      "reverse": true,
+      "start": "Classifier"
+    }
+  ],
+  "classes": {
+    "Association": {
+      "abstract": false,
+      "attributes": {
+        "isDerived": {
+          "declared": "Association",
+          "default": null,
+          "int_range": null,
+          "name": "isDerived",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "Association",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Association"
+      ],
+      "parent": null
+    },
+    "AssociationClass": {
+      "abstract": false,
+      "attributes": {
+        "isAbstract": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "isAbstract",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isFinal": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "isFinal",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "kind": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "kind",
+          "string_vocab": [],
+          "type": "ClassKind"
+        },
+        "layerTag": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "layerTag",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "name": {
+          "declared": "Classifier",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "priority": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "priority",
+          "string_vocab": [],
+          "type": "Int"
+        }
+      },
+      "concrete": [
+        "AssociationClass"
+      ],
+      "parent": "Class"
+    },
+    "Class": {
+      "abstract": false,
+      "attributes": {
+        "isAbstract": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "isAbstract",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isFinal": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "isFinal",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "kind": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "kind",
+          "string_vocab": [],
+          "type": "ClassKind"
+        },
+        "layerTag": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "layerTag",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "name": {
+          "declared": "Classifier",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "priority": {
+          "declared": "Class",
+          "default": null,
+          "int_range": null,
+          "name": "priority",
+          "string_vocab": [],
+          "type": "Int"
+        }
+      },
+      "concrete": [
+        "AssociationClass",
+        "Class"
+      ],
+      "parent": "Classifier"
+    },
+    "Classifier": {
+      "abstract": true,
+      "attributes": {
+        "name": {
+          "declared": "Classifier",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "AssociationClass",
+        "Class",
+        "DataType",
+        "Enumeration",
+        "Interface",
+        "PrimitiveType"
+      ],
+      "parent": null
+    },
+    "Comment": {
+      "abstract": false,
+      "attributes": {
+        "body": {
+          "declared": "Comment",
+          "default": null,
+          "int_range": null,
+          "name": "body",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Comment"
+      ],
+      "parent": null
+    },
+    "DataType": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Classifier",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "DataType",
+        "PrimitiveType"
+      ],
+      "parent": "Classifier"
+    },
+    "Dependency": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Dependency",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Dependency",
+        "Realization",
+        "Usage"
+      ],
+      "parent": null
+    },
+    "Enumeration": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Classifier",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Enumeration"
+      ],
+      "parent": "Classifier"
+    },
+    "EnumerationLiteral": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "EnumerationLiteral",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "EnumerationLiteral"
+      ],
+      "parent": null
+    },
+    "Feature": {
+      "abstract": true,
+      "attributes": {
+        "isStatic": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "isStatic",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Operation",
+        "Property"
+      ],
+      "parent": null
+    },
+    "Generalization": {
+      "abstract": false,
+      "attributes": {
+        "isSubstitutable": {
+          "declared": "Generalization",
+          "default": null,
+          "int_range": null,
+          "name": "isSubstitutable",
+          "string_vocab": [],
+          "type": "Bool"
+        }
+      },
+      "concrete": [
+        "Generalization"
+      ],
+      "parent": null
+    },
+    "Interface": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Classifier",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Interface"
+      ],
+      "parent": "Classifier"
+    },
+    "InterfaceRealization": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "InterfaceRealization"
+      ],
+      "parent": null
+    },
+    "Model": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Model",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Model"
+      ],
+      "parent": null
+    },
+    "Operation": {
+      "abstract": false,
+      "attributes": {
+        "isAbstract": {
+          "declared": "Operation",
+          "default": null,
+          "int_range": null,
+          "name": "isAbstract",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isQuery": {
+          "declared": "Operation",
+          "default": null,
+          "int_range": null,
+          "name": "isQuery",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isStatic": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "isStatic",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Operation"
+      ],
+      "parent": "Feature"
+    },
+    "Package": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Package",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Package"
+      ],
+      "parent": null
+    },
+    "Parameter": {
+      "abstract": false,
+      "attributes": {
+        "direction": {
+          "declared": "Parameter",
+          "default": null,
+          "int_range": null,
+          "name": "direction",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "name": {
+          "declared": "Parameter",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Parameter"
+      ],
+      "parent": null
+    },
+    "PrimitiveType": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Classifier",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "PrimitiveType"
+      ],
+      "parent": "DataType"
+    },
+    "Property": {
+      "abstract": false,
+      "attributes": {
+        "defaultValue": {
+          "declared": "Property",
+          "default": null,
+          "int_range": null,
+          "name": "defaultValue",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "isDerived": {
+          "declared": "Property",
+          "default": null,
+          "int_range": null,
+          "name": "isDerived",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isOrdered": {
+          "declared": "Property",
+          "default": null,
+          "int_range": null,
+          "name": "isOrdered",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isReadOnly": {
+          "declared": "Property",
+          "default": null,
+          "int_range": null,
+          "name": "isReadOnly",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isStatic": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "isStatic",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isUnique": {
+          "declared": "Property",
+          "default": null,
+          "int_range": null,
+          "name": "isUnique",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "lower": {
+          "declared": "Property",
+          "default": null,
+          "int_range": null,
+          "name": "lower",
+          "string_vocab": [],
+          "type": "Int"
+        },
+        "name": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "upper": {
+          "declared": "Property",
+          "default": null,
+          "int_range": null,
+          "name": "upper",
+          "string_vocab": [],
+          "type": "Int"
+        },
+        "visibility": {
+          "declared": "Feature",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Property"
+      ],
+      "parent": "Feature"
+    },
+    "Realization": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Dependency",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Realization"
+      ],
+      "parent": "Dependency"
+    },
+    "Usage": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Dependency",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Usage"
+      ],
+      "parent": "Dependency"
+    }
+  },
+  "enums": {
+    "ClassKind": [
+      "Entity",
+      "Service",
+      "ValueObject"
+    ]
+  },
+  "name": "UMLConcrete"
+}

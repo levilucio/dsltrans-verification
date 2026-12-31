@@ -1,0 +1,14 @@
+property JR09plus {
+  precondition {
+    any c : ClassDeclaration
+    any f : FieldDeclaration where f.hasManyToOne == true
+    direct l1 : bodyDeclarations -- c.f
+  }
+  postcondition {
+    w : Table
+    k : ForeignKey
+    w <--trace-- c
+    k <--trace-- f
+    l2 : foreignKeys -- w.k
+  }
+}

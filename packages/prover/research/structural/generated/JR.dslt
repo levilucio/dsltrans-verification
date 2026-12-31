@@ -1,0 +1,29 @@
+property JR05all {
+  precondition {
+    any c : ClassDeclaration
+    any f : FieldDeclaration
+    direct l1 : bodyDeclarations -- c.f
+  }
+  postcondition {
+    w : Table
+    col : Column
+    w <--trace-- c
+    col <--trace-- f
+    l2 : columns -- w.col
+  }
+}
+
+property JR05guard {
+  precondition {
+    any c : ClassDeclaration
+    any f : FieldDeclaration where f.isTransient == false
+    direct l1 : bodyDeclarations -- c.f
+  }
+  postcondition {
+    w : Table
+    col : Column
+    w <--trace-- c
+    col <--trace-- f
+    l2 : columns -- w.col
+  }
+}

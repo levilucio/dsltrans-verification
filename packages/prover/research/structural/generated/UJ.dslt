@@ -1,0 +1,69 @@
+property UJ04 {
+  precondition {
+    any c : Class
+    any p : Property
+    direct l1 : ownedAttribute -- c.p
+  }
+  postcondition {
+    w : ClassDeclaration
+    f : FieldDeclaration
+    w <--trace-- c
+    f <--trace-- p
+    l2 : bodyDeclarations -- w.f
+  }
+}
+
+property UJ09c {
+  precondition {
+    any c : Class
+    any op : Operation
+    direct l1 : ownedOperation -- c.op
+  }
+  postcondition {
+    w : ClassDeclaration
+    m : MethodDeclaration
+    w <--trace-- c
+    m <--trace-- op
+    l2 : bodyDeclarations -- w.m
+  }
+}
+
+property UJ09i {
+  precondition {
+    any i : Interface
+    any op : Operation
+    direct l1 : interfaceOperation -- i.op
+  }
+  postcondition {
+    w : InterfaceDeclaration
+    m : MethodDeclaration
+    w <--trace-- i
+    m <--trace-- op
+    l2 : bodyDeclarations -- w.m
+  }
+}
+
+property UJ12 {
+  precondition {
+    any e : Enumeration
+    any l : EnumerationLiteral
+    direct l1 : ownedLiteral -- e.l
+  }
+  postcondition {
+    w : EnumDeclaration
+    k : EnumConstant
+    w <--trace-- e
+    k <--trace-- l
+    l2 : enumConstants -- w.k
+  }
+}
+
+property UJ07weak {
+  precondition {
+    any p : Property where p.upper > 1
+  }
+  postcondition {
+    f : FieldDeclaration
+    f <--trace-- p
+  }
+}

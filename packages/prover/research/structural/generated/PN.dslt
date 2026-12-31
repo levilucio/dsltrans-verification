@@ -1,0 +1,62 @@
+property PN01 {
+  precondition {
+    any p : Place
+  }
+  postcondition {
+    b : Basic
+    b <--trace-- p
+  }
+}
+
+property PN04 {
+  precondition {
+    any t : Transition
+  }
+  postcondition {
+    h : HyperEdge
+    h <--trace-- t
+  }
+}
+
+property PN07 {
+  precondition {
+    any p : Place
+    any t : Transition
+    direct l1 : inputArc -- p.t
+  }
+  postcondition {
+    w : OrState
+    h : HyperEdge
+    w <--trace-- p
+    h <--trace-- t
+    l2 : next -- w.h
+  }
+}
+
+property PN08 {
+  precondition {
+    any t : Transition
+    any p : Place
+    direct l1 : outputArc -- t.p
+  }
+  postcondition {
+    w : HyperEdge
+    o : OrState
+    w <--trace-- t
+    o <--trace-- p
+    l2 : next -- w.o
+  }
+}
+
+property PN03weak {
+  precondition {
+    any p : Place
+  }
+  postcondition {
+    w : OrState
+    b : Basic
+    w <--trace-- p
+    b <--trace-- p
+    l2 : contains -- w.b
+  }
+}

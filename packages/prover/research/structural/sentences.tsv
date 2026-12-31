@@ -1,0 +1,14 @@
+id	sentence
+PN01	Every Place p becomes Basic b.
+PN04	Every Transition t becomes HyperEdge h.
+PN07	Every Transition t, linked from Place p by inputArc, becomes HyperEdge h, linked from OrState of p by next.
+PN08	Every Place p, linked from Transition t by outputArc, becomes OrState o, linked from HyperEdge of t by next.
+PN03weak	Every Place p becomes Basic b, linked from OrState of p by contains.
+UJ04	Every Property p, linked from Class c by ownedAttribute, becomes FieldDeclaration f, linked from ClassDeclaration of c by bodyDeclarations.
+UJ09c	Every Operation op, linked from Class c by ownedOperation, becomes MethodDeclaration m, linked from ClassDeclaration of c by bodyDeclarations.
+UJ09i	Every Operation op, linked from Interface i by interfaceOperation, becomes MethodDeclaration m, linked from InterfaceDeclaration of i by bodyDeclarations.
+UJ12	Every EnumerationLiteral l, linked from Enumeration e by ownedLiteral, becomes EnumConstant k, linked from EnumDeclaration of e by enumConstants.
+UJ07weak	Every Property p where upper > 1 becomes FieldDeclaration f.
+JR05all	Every FieldDeclaration f, linked from ClassDeclaration c by bodyDeclarations, becomes Column col, linked from Table of c by columns.
+JR05guard	Every FieldDeclaration f where isTransient == false, linked from ClassDeclaration c by bodyDeclarations, becomes Column col, linked from Table of c by columns.
+JR09plus	Every FieldDeclaration f where hasManyToOne == true, linked from ClassDeclaration c by bodyDeclarations, becomes ForeignKey k, linked from Table of c by foreignKeys.

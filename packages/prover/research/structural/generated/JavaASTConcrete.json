@@ -1,0 +1,997 @@
+{
+  "arcs": [
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": true,
+      "end": "PackageDeclaration",
+      "name": "package",
+      "reverse": false,
+      "start": "CompilationUnit"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "CompilationUnit",
+      "name": "package",
+      "reverse": true,
+      "start": "PackageDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "ImportDeclaration",
+      "name": "imports",
+      "reverse": false,
+      "start": "CompilationUnit"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "CompilationUnit",
+      "name": "imports",
+      "reverse": true,
+      "start": "ImportDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "TypeDeclaration",
+      "name": "types",
+      "reverse": false,
+      "start": "CompilationUnit"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "CompilationUnit",
+      "name": "types",
+      "reverse": true,
+      "start": "TypeDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "BodyDeclaration",
+      "name": "bodyDeclarations",
+      "reverse": false,
+      "start": "TypeDeclaration"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "TypeDeclaration",
+      "name": "bodyDeclarations",
+      "reverse": true,
+      "start": "BodyDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "SingleVariableDeclaration",
+      "name": "parameters",
+      "reverse": false,
+      "start": "MethodDeclaration"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "MethodDeclaration",
+      "name": "parameters",
+      "reverse": true,
+      "start": "SingleVariableDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "SingleVariableDeclaration",
+      "name": "constructorParams",
+      "reverse": false,
+      "start": "ConstructorDeclaration"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "ConstructorDeclaration",
+      "name": "constructorParams",
+      "reverse": true,
+      "start": "SingleVariableDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "EnumConstant",
+      "name": "enumConstants",
+      "reverse": false,
+      "start": "EnumDeclaration"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "EnumDeclaration",
+      "name": "enumConstants",
+      "reverse": true,
+      "start": "EnumConstant"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": true,
+      "end": "Annotation",
+      "name": "annotations",
+      "reverse": false,
+      "start": "BodyDeclaration"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "BodyDeclaration",
+      "name": "annotations",
+      "reverse": true,
+      "start": "Annotation"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": true,
+      "end": "Javadoc",
+      "name": "javadoc",
+      "reverse": false,
+      "start": "BodyDeclaration"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": true,
+      "end": "BodyDeclaration",
+      "name": "javadoc",
+      "reverse": true,
+      "start": "Javadoc"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "TypeReference",
+      "name": "fieldType",
+      "reverse": false,
+      "start": "FieldDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "FieldDeclaration",
+      "name": "fieldType",
+      "reverse": true,
+      "start": "TypeReference"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": false,
+      "end": "TypeReference",
+      "name": "returnType",
+      "reverse": false,
+      "start": "MethodDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "MethodDeclaration",
+      "name": "returnType",
+      "reverse": true,
+      "start": "TypeReference"
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "containment": false,
+      "end": "TypeReference",
+      "name": "parameterType",
+      "reverse": false,
+      "start": "SingleVariableDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "SingleVariableDeclaration",
+      "name": "parameterType",
+      "reverse": true,
+      "start": "TypeReference"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": false,
+      "end": "TypeReference",
+      "name": "superclass",
+      "reverse": false,
+      "start": "ClassDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "ClassDeclaration",
+      "name": "superclass",
+      "reverse": true,
+      "start": "TypeReference"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "TypeReference",
+      "name": "superInterfaces",
+      "reverse": false,
+      "start": "ClassDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "ClassDeclaration",
+      "name": "superInterfaces",
+      "reverse": true,
+      "start": "TypeReference"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "TypeReference",
+      "name": "extendedInterfaces",
+      "reverse": false,
+      "start": "InterfaceDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "InterfaceDeclaration",
+      "name": "extendedInterfaces",
+      "reverse": true,
+      "start": "TypeReference"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": false,
+      "end": "SetterSignature",
+      "name": "setterSignature",
+      "reverse": false,
+      "start": "MethodDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "MethodDeclaration",
+      "name": "setterSignature",
+      "reverse": true,
+      "start": "SetterSignature"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": false,
+      "end": "AddHelperSignature",
+      "name": "addHelperSignature",
+      "reverse": false,
+      "start": "MethodDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "MethodDeclaration",
+      "name": "addHelperSignature",
+      "reverse": true,
+      "start": "AddHelperSignature"
+    },
+    {
+      "bounds": [
+        0,
+        1
+      ],
+      "containment": false,
+      "end": "RemoveHelperSignature",
+      "name": "removeHelperSignature",
+      "reverse": false,
+      "start": "MethodDeclaration"
+    },
+    {
+      "bounds": [
+        0,
+        null
+      ],
+      "containment": false,
+      "end": "MethodDeclaration",
+      "name": "removeHelperSignature",
+      "reverse": true,
+      "start": "RemoveHelperSignature"
+    }
+  ],
+  "classes": {
+    "AddHelperSignature": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "AddHelperSignature"
+      ],
+      "parent": null
+    },
+    "Annotation": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Annotation",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Annotation",
+        "MarkerAnnotation",
+        "NormalAnnotation"
+      ],
+      "parent": null
+    },
+    "AnnotationDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "AnnotationDeclaration"
+      ],
+      "parent": "TypeDeclaration"
+    },
+    "BlockComment": {
+      "abstract": false,
+      "attributes": {
+        "text": {
+          "declared": "BlockComment",
+          "default": null,
+          "int_range": null,
+          "name": "text",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "BlockComment"
+      ],
+      "parent": null
+    },
+    "BodyDeclaration": {
+      "abstract": true,
+      "attributes": {},
+      "concrete": [
+        "ConstructorDeclaration",
+        "FieldDeclaration",
+        "MethodDeclaration"
+      ],
+      "parent": null
+    },
+    "ClassDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "isAbstract": {
+          "declared": "ClassDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isAbstract",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isFinal": {
+          "declared": "ClassDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isFinal",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "kind": {
+          "declared": "ClassDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "kind",
+          "string_vocab": [],
+          "type": "ClassKind"
+        },
+        "layerTag": {
+          "declared": "ClassDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "layerTag",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "name": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "priority": {
+          "declared": "ClassDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "priority",
+          "string_vocab": [],
+          "type": "Int"
+        },
+        "visibility": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "ClassDeclaration"
+      ],
+      "parent": "TypeDeclaration"
+    },
+    "CompilationUnit": {
+      "abstract": false,
+      "attributes": {
+        "fileName": {
+          "declared": "CompilationUnit",
+          "default": null,
+          "int_range": null,
+          "name": "fileName",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "CompilationUnit"
+      ],
+      "parent": null
+    },
+    "ConstructorDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "visibility": {
+          "declared": "ConstructorDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "ConstructorDeclaration"
+      ],
+      "parent": "BodyDeclaration"
+    },
+    "EnumConstant": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "EnumConstant",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "EnumConstant"
+      ],
+      "parent": null
+    },
+    "EnumDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "EnumDeclaration"
+      ],
+      "parent": "TypeDeclaration"
+    },
+    "FieldDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "isFinal": {
+          "declared": "FieldDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isFinal",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isStatic": {
+          "declared": "FieldDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isStatic",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isTransient": {
+          "declared": "FieldDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isTransient",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isVolatile": {
+          "declared": "FieldDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isVolatile",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "FieldDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "FieldDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "FieldDeclaration"
+      ],
+      "parent": "BodyDeclaration"
+    },
+    "ImportDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "isOnDemand": {
+          "declared": "ImportDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isOnDemand",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isStatic": {
+          "declared": "ImportDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isStatic",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "ImportDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "ImportDeclaration"
+      ],
+      "parent": null
+    },
+    "InterfaceDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "InterfaceDeclaration"
+      ],
+      "parent": "TypeDeclaration"
+    },
+    "Javadoc": {
+      "abstract": false,
+      "attributes": {
+        "comment": {
+          "declared": "Javadoc",
+          "default": null,
+          "int_range": null,
+          "name": "comment",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "Javadoc"
+      ],
+      "parent": null
+    },
+    "LineComment": {
+      "abstract": false,
+      "attributes": {
+        "text": {
+          "declared": "LineComment",
+          "default": null,
+          "int_range": null,
+          "name": "text",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "LineComment"
+      ],
+      "parent": null
+    },
+    "MarkerAnnotation": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Annotation",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "MarkerAnnotation"
+      ],
+      "parent": "Annotation"
+    },
+    "MethodDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "isAbstract": {
+          "declared": "MethodDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isAbstract",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isFinal": {
+          "declared": "MethodDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isFinal",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isStatic": {
+          "declared": "MethodDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isStatic",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isSynchronized": {
+          "declared": "MethodDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isSynchronized",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "MethodDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "MethodDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "MethodDeclaration"
+      ],
+      "parent": "BodyDeclaration"
+    },
+    "NormalAnnotation": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "Annotation",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "NormalAnnotation"
+      ],
+      "parent": "Annotation"
+    },
+    "PackageDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "name": {
+          "declared": "PackageDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "PackageDeclaration"
+      ],
+      "parent": null
+    },
+    "RemoveHelperSignature": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "RemoveHelperSignature"
+      ],
+      "parent": null
+    },
+    "SetterSignature": {
+      "abstract": false,
+      "attributes": {},
+      "concrete": [
+        "SetterSignature"
+      ],
+      "parent": null
+    },
+    "SingleVariableDeclaration": {
+      "abstract": false,
+      "attributes": {
+        "isFinal": {
+          "declared": "SingleVariableDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isFinal",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "isVarargs": {
+          "declared": "SingleVariableDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "isVarargs",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "SingleVariableDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "SingleVariableDeclaration"
+      ],
+      "parent": null
+    },
+    "TypeDeclaration": {
+      "abstract": true,
+      "attributes": {
+        "name": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        },
+        "visibility": {
+          "declared": "TypeDeclaration",
+          "default": null,
+          "int_range": null,
+          "name": "visibility",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "AnnotationDeclaration",
+        "ClassDeclaration",
+        "EnumDeclaration",
+        "InterfaceDeclaration"
+      ],
+      "parent": null
+    },
+    "TypeReference": {
+      "abstract": false,
+      "attributes": {
+        "arrayDimensions": {
+          "declared": "TypeReference",
+          "default": null,
+          "int_range": null,
+          "name": "arrayDimensions",
+          "string_vocab": [],
+          "type": "Int"
+        },
+        "isArray": {
+          "declared": "TypeReference",
+          "default": null,
+          "int_range": null,
+          "name": "isArray",
+          "string_vocab": [],
+          "type": "Bool"
+        },
+        "name": {
+          "declared": "TypeReference",
+          "default": null,
+          "int_range": null,
+          "name": "name",
+          "string_vocab": [],
+          "type": "String"
+        }
+      },
+      "concrete": [
+        "TypeReference"
+      ],
+      "parent": null
+    }
+  },
+  "enums": {
+    "ClassKind": [
+      "Entity",
+      "Service",
+      "ValueObject"
+    ]
+  },
+  "name": "JavaASTConcrete"
+}
